@@ -1,0 +1,106 @@
+- id: osint-framework
+  name: OSINT Framework
+  url: https://osintframework.com
+  category: frameworks
+  cost: free
+  description:
+    en: "The classic tree of OSINT tools by category."
+    fa: "درخت کلاسیک ابزارهای OSINT بر اساس دسته."
+- id: bellingcat-toolkit
+  name: Bellingcat Online Investigations Toolkit
+  url: https://bellingcat.gitbook.io/toolkit
+  category: frameworks
+  cost: free
+  description:
+    en: "Curated toolkit with notes on each tool's strengths and limitations."
+    fa: "مجموعه‌ابزار گزینش‌شده با توضیح نقاط قوت و محدودیت هر ابزار."
+- id: awesome-osint
+  name: Awesome OSINT
+  url: https://github.com/jivoi/awesome-osint
+  category: frameworks
+  cost: free
+  description:
+    en: "Huge community-maintained list of OSINT resources on GitHub."
+    fa: "فهرست بزرگ منابع OSINT که جامعه در گیت‌هاب نگه‌داری می‌کند."
+- id: spiderfoot
+  name: SpiderFoot
+  url: https://github.com/smicallef/spiderfoot
+  category: frameworks
+  cost: free
+  kind: cli
+  difficulty: expert
+  inputTypes: [domain, ip, email, username, name]
+  description:
+    en: "Automates 200+ OSINT modules against a target and graphs the results."
+    fa: "بیش از ۲۰۰ ماژول OSINT را خودکار روی یک هدف اجرا و نتایج را نموداری می‌کند."
+- id: maltego
+  name: Maltego
+  url: https://www.maltego.com
+  category: frameworks
+  cost: freemium
+  kind: app
+  signup: true
+  difficulty: expert
+  description:
+    en: "Link-analysis graph tool with data \"transforms\" from many providers."
+    fa: "ابزار تحلیل ارتباطات به‌صورت نمودار با «تبدیل‌های» داده از منابع مختلف."
+- id: theharvester
+  name: theHarvester
+  url: https://github.com/laramies/theHarvester
+  category: frameworks
+  cost: free
+  kind: cli
+  difficulty: intermediate
+  inputTypes: [domain]
+  description:
+    en: "Collects emails, subdomains, hosts and names for a domain from public sources."
+    fa: "ایمیل‌ها، زیردامنه‌ها، میزبان‌ها و نام‌ها را برای یک دامنه از منابع عمومی جمع می‌کند."
+- id: recon-ng
+  name: Recon-ng
+  url: https://github.com/lanmaster53/recon-ng
+  category: frameworks
+  cost: free
+  kind: cli
+  difficulty: expert
+  inputTypes: [domain, company]
+  description:
+    en: "Modular reconnaissance framework with a Metasploit-like interface."
+    fa: "چارچوب ماژولار شناسایی با رابطی شبیه متاسپلویت."
+- id: intelx
+  name: Intelligence X
+  url: https://intelx.io
+  category: frameworks
+  cost: freemium
+  api: true
+  difficulty: intermediate
+  inputTypes: [email, domain, ip, url, crypto, phone]
+  queryTemplate: https://intelx.io/?s={q}
+  description:
+    en: "Search engine over leaks, darknet, pastes and historical web data."
+    fa: "موتور جستجو روی نشت‌ها، دارک‌نت، پیست‌ها و داده‌ی تاریخی وب."
+- id: osint-industries
+  name: OSINT Industries
+  url: https://www.osint.industries
+  category: frameworks
+  cost: paid
+  difficulty: intermediate
+  inputTypes: [email, phone, username]
+  description:
+    en: "Commercial real-time lookup of accounts linked to an email, phone or username."
+    fa: "جستجوی تجاری و زنده‌ی حساب‌های مرتبط با ایمیل، تلفن یا نام کاربری."
+- id: osint-combine-tools
+  name: OSINT Combine tools
+  url: https://www.osintcombine.com/tools
+  category: frameworks
+  cost: free
+  description:
+    en: "Collection of free search helpers (social media, dark web, geolocation)."
+    fa: "مجموعه‌ای از ابزارهای کمکی رایگان جستجو (شبکه‌های اجتماعی، دارک‌وب، مکان‌یابی)."
+- id: quiztime
+  name: Quiztime
+  url: https://medium.com/quiztime
+  category: frameworks
+  cost: free
+  description:
+    en: "Daily geolocation and verification puzzles — the best way to practise."
+    fa: "معماهای روزانه‌ی مکان‌یابی و راستی‌آزمایی؛ بهترین راه برای تمرین."

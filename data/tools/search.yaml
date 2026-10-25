@@ -1,0 +1,139 @@
+- id: google
+  name: Google Search
+  url: https://www.google.com
+  category: search
+  cost: free
+  inputTypes: [keyword, name, username, email, phone, domain, company]
+  queryTemplate: https://www.google.com/search?q={q}
+  description:
+    en: "The biggest web index. Use operators like \"quotes\", site:, filetype: and -exclude to narrow results."
+    fa: "بزرگ‌ترین موتور جستجو. با عملگرهایی مثل «گیومه»، site:، filetype: و منفی نتایج را دقیق‌تر کنید."
+  howTo:
+    en: "Put exact phrases in quotes, e.g. \"john doe\" site:linkedin.com. Add -word to exclude noise."
+    fa: "عبارت دقیق را داخل گیومه بگذارید، مثلاً \"john doe\" site:linkedin.com. با -کلمه نتایج نامربوط را حذف کنید."
+- id: bing
+  name: Bing
+  url: https://www.bing.com
+  category: search
+  cost: free
+  inputTypes: [keyword, name, username, email, phone, domain]
+  queryTemplate: https://www.bing.com/search?q={q}
+  description:
+    en: "A separate index from Google — often finds pages Google misses. Supports ip: and filetype: operators."
+    fa: "فهرستی جدا از گوگل که اغلب صفحاتی را پیدا می‌کند که گوگل ندارد. از عملگرهای ip: و filetype: پشتیبانی می‌کند."
+- id: yandex
+  name: Yandex Search
+  url: https://yandex.com
+  category: search
+  cost: free
+  inputTypes: [keyword, name, username]
+  queryTemplate: https://yandex.com/search/?text={q}
+  description:
+    en: "Strong for Russian and Eastern European content, and less filtered than Western engines."
+    fa: "برای محتوای روسی و اروپای شرقی قوی است و فیلتر کمتری از موتورهای غربی دارد."
+- id: duckduckgo
+  name: DuckDuckGo
+  url: https://duckduckgo.com
+  category: search
+  cost: free
+  inputTypes: [keyword, name, username, domain]
+  queryTemplate: https://duckduckgo.com/?q={q}
+  description:
+    en: "Private search with no profiling — handy for neutral, non-personalised results."
+    fa: "جستجوی خصوصی بدون پروفایل‌سازی؛ نتایج بی‌طرف و غیرشخصی می‌دهد."
+- id: baidu
+  name: Baidu
+  url: https://www.baidu.com
+  category: search
+  cost: free
+  region: china
+  inputTypes: [keyword, company]
+  queryTemplate: https://www.baidu.com/s?wd={q}
+  description:
+    en: "China's main search engine — essential for Chinese-language sources and companies."
+    fa: "موتور جستجوی اصلی چین؛ برای منابع و شرکت‌های چینی ضروری است."
+- id: brave-search
+  name: Brave Search
+  url: https://search.brave.com
+  category: search
+  cost: free
+  inputTypes: [keyword, name, username]
+  queryTemplate: https://search.brave.com/search?q={q}
+  description:
+    en: "Independent index (not a Google/Bing wrapper), so it surfaces different results."
+    fa: "فهرست مستقل (نه کپی گوگل یا بینگ) و در نتیجه نتایج متفاوتی نشان می‌دهد."
+- id: startpage
+  name: Startpage
+  url: https://www.startpage.com
+  category: search
+  cost: free
+  inputTypes: [keyword]
+  queryTemplate: https://www.startpage.com/do/search?q={q}
+  description:
+    en: "Google results without tracking, plus an anonymous \"view\" proxy for opening pages."
+    fa: "نتایج گوگل بدون ردیابی، به‌همراه پراکسی ناشناس برای باز کردن صفحات."
+- id: mojeek
+  name: Mojeek
+  url: https://www.mojeek.com
+  category: search
+  cost: free
+  inputTypes: [keyword]
+  queryTemplate: https://www.mojeek.com/search?q={q}
+  description:
+    en: "Small independent crawler — useful for finding obscure pages big engines rank low."
+    fa: "خزنده‌ی مستقل کوچک؛ برای پیدا کردن صفحات کم‌دیده‌شده مفید است."
+- id: google-dorks-db
+  name: Exploit-DB Google Hacking Database
+  url: https://www.exploit-db.com/google-hacking-database
+  category: search
+  cost: free
+  difficulty: intermediate
+  description:
+    en: "Thousands of ready-made Google \"dorks\" for finding exposed files, panels and documents."
+    fa: "هزاران «دورک» آماده‌ی گوگل برای پیدا کردن فایل‌ها، پنل‌ها و اسناد افشاشده."
+- id: dorksearch
+  name: DorkSearch
+  url: https://dorksearch.com
+  category: search
+  cost: freemium
+  difficulty: intermediate
+  description:
+    en: "Builds advanced Google queries with a form, so you don't need to memorise operators."
+    fa: "جستجوهای پیشرفته‌ی گوگل را با یک فرم می‌سازد تا لازم نباشد عملگرها را حفظ کنید."
+- id: google-advanced
+  name: Google Advanced Search
+  url: https://www.google.com/advanced_search
+  category: search
+  cost: free
+  description:
+    en: "Google's own form for exact phrases, sites, languages, regions and dates — no operators needed."
+    fa: "فرم خود گوگل برای عبارت دقیق، سایت، زبان، منطقه و تاریخ؛ بدون نیاز به عملگر."
+- id: searxng
+  name: SearXNG (public instances)
+  url: https://searx.space
+  category: search
+  cost: free
+  difficulty: intermediate
+  description:
+    en: "Meta-search that queries many engines at once without tracking. Pick a public instance or self-host."
+    fa: "متاجستجو که هم‌زمان از چند موتور نتیجه می‌گیرد و ردیابی نمی‌کند. یک نسخه‌ی عمومی انتخاب کنید یا خودتان راه بیندازید."
+- id: google-news
+  name: Google News
+  url: https://news.google.com
+  category: search
+  cost: free
+  inputTypes: [keyword, name, company]
+  queryTemplate: https://news.google.com/search?q={q}
+  description:
+    en: "News coverage across thousands of outlets — good for timelines of a person, company or event."
+    fa: "پوشش خبری هزاران رسانه؛ برای ساختن خط زمانی یک فرد، شرکت یا رویداد مفید است."
+- id: gdelt
+  name: GDELT
+  url: https://www.gdeltproject.org
+  category: search
+  cost: free
+  api: true
+  difficulty: expert
+  description:
+    en: "Global database of news events in 100+ languages, updated every 15 minutes, with free analysis tools."
+    fa: "پایگاه داده‌ی جهانی رویدادهای خبری به بیش از ۱۰۰ زبان که هر ۱۵ دقیقه به‌روز می‌شود."

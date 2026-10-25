@@ -1,0 +1,13 @@
+node_modules
+.next
+db/*.sqlite*
+.env
+.env.local
+*.log
+public/maplibre-gl-worker.mjs
+data/aircraft/
+data/*.db
+apps/web/.next/
+apps/web/next-env.d.ts
+.DS_Store
+.claude-launch.tmp

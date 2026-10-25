@@ -1,0 +1,65 @@
+- id: investigate-username
+  input: username
+  title: { en: "Find everywhere a username is used", fa: "پیدا کردن همه‌جاهایی که یک نام کاربری استفاده شده" }
+  summary: { en: "People reuse handles. One username often leads to many accounts, photos and real names.", fa: "آدم‌ها نام کاربری را تکرار می‌کنند. یک نام کاربری اغلب به حساب‌ها، عکس‌ها و نام واقعی زیادی می‌رسد." }
+  steps:
+    - title: { en: "Check hundreds of sites at once", fa: "بررسی هم‌زمان صدها سایت" }
+      detail: { en: "Run the username through WhatsMyName. Open every hit — some are false positives.", fa: "نام کاربری را در WhatsMyName بزنید. همه‌ی نتایج را باز کنید؛ بعضی اشتباه‌اند." }
+      tools: [whatsmyname, instantusername, sherlock, maigret]
+    - title: { en: "Search the exact handle", fa: "جستجوی دقیق نام کاربری" }
+      detail: { en: "Search it in quotes on several engines to find forum posts, mentions and old profiles.", fa: "نام را داخل گیومه در چند موتور جستجو بگردید تا پست‌های انجمن و پروفایل‌های قدیمی پیدا شود." }
+      tools: [google, bing, yandex]
+    - title: { en: "Collect profile photos and reverse-search them", fa: "عکس‌های پروفایل را جمع و جستجوی معکوس کنید" }
+      detail: { en: "The same photo on different sites confirms it's one person, and may reveal a real name.", fa: "یک عکس در سایت‌های مختلف ثابت می‌کند یک نفر است و ممکن است نام واقعی را نشان دهد." }
+      tools: [google-lens, yandex-images, tineye]
+    - title: { en: "Look at deleted or older versions", fa: "نسخه‌های حذف‌شده یا قدیمی را ببینید" }
+      detail: { en: "Paste profile URLs into archives to see earlier bios, links and photos.", fa: "لینک پروفایل‌ها را در آرشیوها بزنید تا بیوگرافی، لینک‌ها و عکس‌های قبلی را ببینید." }
+      tools: [wayback, archive-today]
+- id: investigate-email
+  input: email
+  title: { en: "Investigate an email address", fa: "بررسی یک آدرس ایمیل" }
+  summary: { en: "An email reveals which services someone uses, and often their name and photo.", fa: "یک ایمیل نشان می‌دهد صاحبش از چه سرویس‌هایی استفاده می‌کند و اغلب نام و عکسش را." }
+  steps:
+    - title: { en: "Check breaches", fa: "بررسی نشت‌ها" }
+      detail: { en: "Each breach is a service the address signed up to, with a date.", fa: "هر نشت، سرویسی است که با این ایمیل ثبت‌نام شده، همراه با تاریخ." }
+      tools: [haveibeenpwned]
+    - title: { en: "Find linked accounts", fa: "پیدا کردن حساب‌های متصل" }
+      detail: { en: "These check sign-up and recovery pages without alerting the owner.", fa: "این ابزارها صفحه‌های ثبت‌نام و بازیابی را بدون خبردار کردن صاحب ایمیل بررسی می‌کنند." }
+      tools: [epieos, holehe, emailrep]
+    - title: { en: "Search the address and its username part", fa: "خود آدرس و بخش نام کاربری‌اش را جستجو کنید" }
+      detail: { en: "Search the full email in quotes, then run the part before @ as a username.", fa: "ایمیل کامل را داخل گیومه جستجو کنید و بخش قبل از @ را به‌عنوان نام کاربری بررسی کنید." }
+      tools: [google, bing, whatsmyname]
+    - title: { en: "If it's a company domain", fa: "اگر دامنه‌ی شرکتی است" }
+      detail: { en: "Look up the domain to learn who runs it and find colleagues' addresses.", fa: "دامنه را بررسی کنید تا بفهمید مال کیست و ایمیل همکاران را پیدا کنید." }
+      tools: [hunter, whois-icann]
+- id: investigate-phone
+  input: phone
+  title: { en: "Look up a phone number", fa: "بررسی یک شماره تلفن" }
+  summary: { en: "Find the country, carrier and any accounts or names linked to a number.", fa: "کشور، اپراتور و حساب‌ها یا نام‌های مرتبط با یک شماره را پیدا کنید." }
+  steps:
+    - title: { en: "Identify country and carrier", fa: "شناسایی کشور و اپراتور" }
+      detail: { en: "Use international format (+98…). Mobile vs. landline and the carrier narrow things down.", fa: "از قالب بین‌المللی (‎+98…) استفاده کنید. موبایل یا ثابت بودن و اپراتور دامنه را محدود می‌کند." }
+      tools: [numverify, phoneinfoga]
+    - title: { en: "Check caller-ID and messaging apps", fa: "بررسی شناسه‌ی تماس‌گیرنده و پیام‌رسان‌ها" }
+      detail: { en: "Caller-ID apps show names others saved it under. Saving the number in a research phone can reveal Telegram/WhatsApp profiles.", fa: "برنامه‌های شناسه‌ی تماس نامی را که دیگران ذخیره کرده‌اند نشان می‌دهند. ذخیره‌ی شماره در گوشی تحقیقاتی می‌تواند پروفایل تلگرام و واتساپ را نشان دهد." }
+      tools: [sync-me, epieos]
+    - title: { en: "Search every format", fa: "همه‌ی قالب‌ها را جستجو کنید" }
+      detail: { en: "Search with and without country code, spaces and dashes — ads and listings often include numbers.", fa: "با و بدون کد کشور، فاصله و خط تیره جستجو کنید؛ آگهی‌ها اغلب شماره دارند." }
+      tools: [google, bing]
+- id: investigate-name
+  input: name
+  title: { en: "Research a person by name", fa: "تحقیق درباره‌ی یک شخص با نام" }
+  summary: { en: "Start broad, then pin down the right person with a second detail (city, employer, photo).", fa: "از جستجوی کلی شروع کنید و با یک جزئیات دوم (شهر، محل کار، عکس) فرد درست را پیدا کنید." }
+  steps:
+    - title: { en: "Search the name with context", fa: "نام را همراه با زمینه جستجو کنید" }
+      detail: { en: "Use quotes and add a city or employer. Try Persian and Latin spellings.", fa: "از گیومه استفاده و شهر یا محل کار را اضافه کنید. املای فارسی و لاتین را امتحان کنید." }
+      tools: [google, bing, google-news]
+    - title: { en: "Check professional and social profiles", fa: "پروفایل‌های حرفه‌ای و اجتماعی را ببینید" }
+      detail: { en: "LinkedIn and Facebook are strongest for real names.", fa: "لینکدین و فیسبوک برای نام واقعی قوی‌ترند." }
+      tools: [linkedin, facebook-search]
+    - title: { en: "Companies, sanctions and leaks", fa: "شرکت‌ها، تحریم‌ها و اسناد افشاشده" }
+      detail: { en: "Officials and business people appear in registries and sanctions lists.", fa: "مقامات و تجار در ثبت شرکت‌ها و فهرست‌های تحریم دیده می‌شوند." }
+      tools: [opencorporates, opensanctions, icij-offshore]
+    - title: { en: "Iran-specific records", fa: "سوابق مخصوص ایران" }
+      detail: { en: "For people in Iran: company records, rights databases and prisoner records.", fa: "برای افراد داخل ایران: سوابق شرکتی، پایگاه‌های حقوق بشری و زندانیان." }
+      tools: [rasmio, iran-prison-atlas, iranrights-omid]

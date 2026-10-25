@@ -1,0 +1,37 @@
+{
+  "name": "osint-hub",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.0.0",
+  "scripts": {
+    "dev": "pnpm --filter web dev",
+    "build": "pnpm --filter web build",
+    "validate": "pnpm --filter @osint/schema validate",
+    "test": "vitest run",
+    "worker": "pnpm --filter worker start",
+    "check-links": "pnpm --filter worker check-links",
+    "ingest": "pnpm --filter worker ingest",
+    "reextract": "pnpm --filter worker reextract",
+    "ais": "pnpm --filter worker ais",
+    "sanctions": "pnpm --filter worker sanctions",
+    "aircraft-types": "pnpm --filter worker aircraft-types",
+    "sky": "pnpm --filter worker sky",
+    "aircraft-db": "pnpm --filter worker aircraft-db",
+    "ports": "pnpm --filter worker ports",
+    "satellites": "pnpm --filter worker satellites",
+    "world": "pnpm --filter worker world"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.0",
+    "vitest": "^5.0.5",
+    "tsx": "^4.23.15",
+    "@types/node": "^22.0.0"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "better-sqlite3",
+      "sharp",
+      "esbuild"
+    ]
+  }
+}

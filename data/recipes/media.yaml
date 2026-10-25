@@ -1,0 +1,54 @@
+- id: verify-image
+  input: image
+  title: { en: "Verify a photo: where and when was it taken?", fa: "راستی‌آزمایی عکس: کجا و کی گرفته شده؟" }
+  summary: { en: "Most fake photos are real photos from a different time or place. Find the original first.", fa: "بیشتر عکس‌های جعلی، عکس‌های واقعی از زمان یا مکان دیگری هستند. اول منبع اصلی را پیدا کنید." }
+  steps:
+    - title: { en: "Reverse search in several engines", fa: "جستجوی معکوس در چند موتور" }
+      detail: { en: "Each engine finds different matches. Sort TinEye by oldest to find the first appearance.", fa: "هر موتور نتایج متفاوتی پیدا می‌کند. در TinEye بر اساس قدیمی‌ترین مرتب کنید تا اولین انتشار را پیدا کنید." }
+      tools: [google-lens, yandex-images, bing-visual, tineye]
+    - title: { en: "Read the metadata", fa: "متادیتا را بخوانید" }
+      detail: { en: "Original files may contain date and GPS. Social media usually strips it.", fa: "فایل اصلی ممکن است تاریخ و GPS داشته باشد. شبکه‌های اجتماعی معمولاً حذفش می‌کنند." }
+      tools: [exif-viewer, exiftool]
+    - title: { en: "Find the location", fa: "مکان را پیدا کنید" }
+      detail: { en: "Note signs, shop names, mountains and road markings, then match them on maps and street imagery.", fa: "تابلوها، نام مغازه‌ها، کوه‌ها و خط‌کشی‌ها را یادداشت و روی نقشه و تصاویر خیابانی تطبیق دهید." }
+      tools: [google-maps, mapillary, neshan, geohints, bellingcat-osm-search]
+    - title: { en: "Check the time", fa: "زمان را بررسی کنید" }
+      detail: { en: "Shadow direction and weather must match the claimed date.", fa: "جهت سایه و هوا باید با تاریخ ادعاشده جور باشد." }
+      tools: [sun-calc, wolfram-weather]
+    - title: { en: "Look for manipulation", fa: "دنبال دستکاری بگردید" }
+      detail: { en: "Forensic filters and AI detectors give hints, never proof.", fa: "فیلترهای جرم‌شناسی و تشخیص هوش مصنوعی فقط نشانه می‌دهند، نه اثبات." }
+      tools: [forensically, fotoforensics, hive-ai-detect]
+- id: verify-video
+  input: video
+  title: { en: "Verify a video", fa: "راستی‌آزمایی ویدیو" }
+  summary: { en: "Save it first, then find its origin, location and date.", fa: "اول ذخیره‌اش کنید، بعد منبع، مکان و تاریخش را پیدا کنید." }
+  steps:
+    - title: { en: "Preserve it", fa: "نگهش دارید" }
+      detail: { en: "Download the video and archive the post — content gets deleted fast.", fa: "ویدیو را دانلود و پست را آرشیو کنید؛ محتوا سریع حذف می‌شود." }
+      tools: [yt-dlp, archive-today]
+    - title: { en: "Extract keyframes and reverse-search them", fa: "فریم‌های کلیدی را جدا و جستجوی معکوس کنید" }
+      detail: { en: "InVID splits the video into frames and searches them in one click.", fa: "InVID ویدیو را به فریم تبدیل و با یک کلیک جستجو می‌کند." }
+      tools: [invid, google-lens, yandex-images]
+    - title: { en: "Geolocate", fa: "مکان‌یابی" }
+      detail: { en: "Match landmarks to satellite and street imagery. Check whether others already geolocated it.", fa: "نشانه‌ها را با تصاویر ماهواره‌ای و خیابانی تطبیق دهید. ببینید دیگران قبلاً مکان‌یابی کرده‌اند یا نه." }
+      tools: [google-earth, mapillary, geoconfirmed, neshan]
+    - title: { en: "Confirm the date", fa: "تاریخ را تأیید کنید" }
+      detail: { en: "Compare with satellite images from before and after, weather and sun position.", fa: "با تصاویر ماهواره‌ای قبل و بعد، هوا و موقعیت خورشید مقایسه کنید." }
+      tools: [sentinel-eo-browser, sun-calc, nasa-firms]
+- id: investigate-coordinates
+  input: coordinates
+  title: { en: "What happened at this location?", fa: "در این مکان چه اتفاقی افتاده؟" }
+  summary: { en: "Use satellite archives, fire data and maps to understand a place and how it changed.", fa: "با آرشیو ماهواره‌ای، داده‌ی آتش و نقشه‌ها یک مکان و تغییراتش را بفهمید." }
+  steps:
+    - title: { en: "Identify the site", fa: "محل را شناسایی کنید" }
+      detail: { en: "Labels on community maps often name bases, factories and government sites.", fa: "برچسب‌های نقشه‌های جمعی اغلب نام پایگاه‌ها، کارخانه‌ها و مراکز دولتی را دارند." }
+      tools: [google-maps, wikimapia, openstreetmap]
+    - title: { en: "See recent changes from space", fa: "تغییرات اخیر را از فضا ببینید" }
+      detail: { en: "Compare Sentinel-2 images on different dates. Look for burn scars, new structures, craters.", fa: "تصاویر سنتینل ۲ در تاریخ‌های مختلف را مقایسه کنید. دنبال ردپای آتش، سازه‌ی جدید یا دهانه باشید." }
+      tools: [sentinel-eo-browser, nasa-worldview, google-earth-pro]
+    - title: { en: "Check fire and seismic signals", fa: "سیگنال‌های آتش و لرزه را بررسی کنید" }
+      detail: { en: "Heat detections or a shallow 'quake' can indicate an explosion.", fa: "شناسایی گرما یا «زلزله»ی کم‌عمق می‌تواند نشانه‌ی انفجار باشد." }
+      tools: [nasa-firms, irsc, emsc]
+    - title: { en: "Find reports and footage", fa: "گزارش‌ها و ویدیوها را پیدا کنید" }
+      detail: { en: "Check conflict maps and search social media for the place name in local language.", fa: "نقشه‌های درگیری را ببینید و نام محل را به زبان محلی در شبکه‌های اجتماعی جستجو کنید." }
+      tools: [liveuamap, geoconfirmed, x-search, vahidonline]

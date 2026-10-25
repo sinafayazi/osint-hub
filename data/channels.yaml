@@ -1,0 +1,7 @@
+# Public Telegram channels read through the t.me/s web preview.
+- handle: VahidOnline
+  name: { en: Vahid Online, fa: وحید آنلاین }
+  enabled: true
+- handle: shin_persian
+  name: { en: Shin, fa: شین }
+  enabled: true

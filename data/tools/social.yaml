@@ -1,0 +1,148 @@
+- id: x-search
+  name: X (Twitter) Advanced Search
+  url: https://x.com/search-advanced
+  category: social
+  cost: free
+  signup: true
+  inputTypes: [keyword, username]
+  queryTemplate: https://x.com/search?q={q}&f=live
+  description:
+    en: "Search posts by words, accounts, dates and location. Requires being logged in."
+    fa: "جستجوی پست‌ها بر اساس کلمه، حساب، تاریخ و مکان. نیاز به ورود به حساب دارد."
+  howTo:
+    en: "Use from:user, since:2025-01-01 until:2025-02-01, and near:\"Tehran\" within:15km to filter."
+    fa: "از from:user و since:2025-01-01 until:2025-02-01 و near:\"Tehran\" within:15km برای فیلتر استفاده کنید."
+- id: reddit-search
+  name: Reddit Search
+  url: https://www.reddit.com/search
+  category: social
+  cost: free
+  inputTypes: [keyword, username]
+  queryTemplate: https://www.reddit.com/search/?q={q}
+  description:
+    en: "Search Reddit posts and communities. Add site:reddit.com on Google for better coverage."
+    fa: "جستجو در پست‌ها و انجمن‌های ردیت. برای پوشش بهتر در گوگل site:reddit.com اضافه کنید."
+- id: facebook-search
+  name: Facebook Search
+  url: https://www.facebook.com/search/top
+  category: social
+  cost: free
+  signup: true
+  inputTypes: [name, keyword]
+  queryTemplate: https://www.facebook.com/search/top?q={q}
+  description:
+    en: "Find people, pages, groups and posts. Results depend heavily on privacy settings."
+    fa: "پیدا کردن افراد، صفحه‌ها، گروه‌ها و پست‌ها. نتایج به تنظیمات حریم خصوصی بستگی دارد."
+- id: instagram
+  name: Instagram
+  url: https://www.instagram.com
+  category: social
+  cost: free
+  signup: true
+  inputTypes: [username]
+  queryTemplate: https://www.instagram.com/{q}/
+  description:
+    en: "Open a profile directly by username. Check tagged photos and location tags for context."
+    fa: "باز کردن مستقیم پروفایل با نام کاربری. عکس‌های تگ‌شده و برچسب مکان را بررسی کنید."
+- id: tiktok-search
+  name: TikTok Search
+  url: https://www.tiktok.com
+  category: social
+  cost: free
+  inputTypes: [keyword, username]
+  queryTemplate: https://www.tiktok.com/search?q={q}
+  description:
+    en: "Search videos, sounds and accounts — often the first place eyewitness footage appears."
+    fa: "جستجوی ویدیوها، صداها و حساب‌ها؛ اغلب اولین جایی که ویدیوی شاهدان عینی منتشر می‌شود."
+- id: youtube-search
+  name: YouTube Search
+  url: https://www.youtube.com
+  category: social
+  cost: free
+  inputTypes: [keyword, name]
+  queryTemplate: https://www.youtube.com/results?search_query={q}
+  description:
+    en: "Search videos; use the Filters menu to sort by upload date when tracking a breaking event."
+    fa: "جستجوی ویدیو؛ برای رویدادهای تازه از منوی فیلتر بر اساس تاریخ آپلود مرتب کنید."
+- id: linkedin
+  name: LinkedIn
+  url: https://www.linkedin.com
+  category: social
+  cost: freemium
+  signup: true
+  inputTypes: [name, company]
+  queryTemplate: https://www.linkedin.com/search/results/all/?keywords={q}
+  description:
+    en: "Professional profiles and company staff lists — key for corporate research."
+    fa: "پروفایل‌های حرفه‌ای و فهرست کارکنان شرکت‌ها؛ برای تحقیق درباره‌ی شرکت‌ها کلیدی است."
+- id: bluesky-search
+  name: Bluesky Search
+  url: https://bsky.app/search
+  category: social
+  cost: free
+  inputTypes: [keyword, username]
+  queryTemplate: https://bsky.app/search?q={q}
+  description:
+    en: "Search the Bluesky network; posts and the follow graph are public by design."
+    fa: "جستجو در شبکه‌ی بلواسکای؛ پست‌ها و ارتباطات به‌صورت پیش‌فرض عمومی‌اند."
+- id: mastodon-search
+  name: Mastodon (Fediverse) search
+  url: https://mastodon.social/explore
+  category: social
+  cost: free
+  inputTypes: [keyword, username]
+  queryTemplate: https://mastodon.social/search?q={q}
+  description:
+    en: "Search the Fediverse from a large instance. Full-text search depends on each server."
+    fa: "جستجو در فدیورس از یک سرور بزرگ. جستجوی متن کامل به هر سرور بستگی دارد."
+- id: vk
+  name: VK
+  url: https://vk.com
+  category: social
+  cost: free
+  region: russia
+  inputTypes: [name, keyword]
+  queryTemplate: https://vk.com/search?c%5Bq%5D={q}
+  description:
+    en: "Russia's largest social network — important for Russian military and conflict research."
+    fa: "بزرگ‌ترین شبکه‌ی اجتماعی روسیه؛ برای تحقیق نظامی و درگیری‌های مرتبط با روسیه مهم است."
+- id: social-searcher
+  name: Social Searcher
+  url: https://www.social-searcher.com
+  category: social
+  cost: freemium
+  inputTypes: [keyword, name]
+  queryTemplate: https://www.social-searcher.com/search-users/?q={q}
+  description:
+    en: "Searches several social networks at once and shows mentions over time."
+    fa: "هم‌زمان چند شبکه‌ی اجتماعی را جستجو می‌کند و روند اشاره‌ها را نشان می‌دهد."
+- id: threads
+  name: Threads
+  url: https://www.threads.com
+  category: social
+  cost: free
+  inputTypes: [username, keyword]
+  queryTemplate: https://www.threads.com/search?q={q}
+  description:
+    en: "Meta's text network; profiles mirror Instagram usernames."
+    fa: "شبکه‌ی متنی متا؛ نام‌های کاربری همان نام‌های اینستاگرام هستند."
+- id: whopostedwhat
+  name: WhoPostedWhat
+  url: https://whopostedwhat.com
+  category: social
+  cost: free
+  difficulty: intermediate
+  inputTypes: [keyword]
+  description:
+    en: "Builds date-bounded keyword searches for Facebook posts."
+    fa: "جستجوی کلیدواژه با بازه‌ی زمانی برای پست‌های فیسبوک می‌سازد."
+- id: discord-servers
+  name: Disboard
+  url: https://disboard.org
+  category: social
+  cost: free
+  inputTypes: [keyword]
+  queryTemplate: https://disboard.org/search?keyword={q}
+  description:
+    en: "Directory of public Discord servers searchable by topic."
+    fa: "فهرست سرورهای عمومی دیسکورد که بر اساس موضوع قابل جستجو است."

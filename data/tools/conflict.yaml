@@ -1,0 +1,95 @@
+- id: liveuamap
+  name: Liveuamap
+  url: https://liveuamap.com
+  category: conflict
+  cost: freemium
+  description:
+    en: "Live map of conflict events from news and social media, with regional maps including Iran and the Middle East."
+    fa: "نقشه‌ی زنده‌ی رویدادهای درگیری از اخبار و شبکه‌های اجتماعی، با نقشه‌های منطقه‌ای از جمله ایران و خاورمیانه."
+- id: deepstatemap
+  name: DeepStateMap
+  url: https://deepstatemap.live
+  category: conflict
+  cost: free
+  description:
+    en: "Daily-updated front-line map of the war in Ukraine."
+    fa: "نقشه‌ی خط مقدم جنگ اوکراین با به‌روزرسانی روزانه."
+- id: isw
+  name: Institute for the Study of War
+  url: https://www.understandingwar.org
+  category: conflict
+  cost: free
+  description:
+    en: "Daily assessments and maps of Ukraine, the Middle East and Iran (with Critical Threats)."
+    fa: "ارزیابی‌ها و نقشه‌های روزانه‌ی اوکراین، خاورمیانه و ایران (به‌همراه Critical Threats)."
+- id: critical-threats
+  name: Critical Threats — Iran Update
+  url: https://www.criticalthreats.org
+  category: conflict
+  cost: free
+  region: iran
+  description:
+    en: "Daily \"Iran Update\" on Iran, its proxies and domestic unrest."
+    fa: "گزارش روزانه‌ی «Iran Update» درباره‌ی ایران، نیروهای نیابتی و ناآرامی‌های داخلی."
+- id: acled
+  name: ACLED
+  url: https://acleddata.com
+  category: conflict
+  cost: freemium
+  signup: true
+  api: true
+  difficulty: intermediate
+  description:
+    en: "Coded dataset of political violence and protest events worldwide, including Iran."
+    fa: "مجموعه‌داده‌ی کدگذاری‌شده‌ی خشونت سیاسی و اعتراضات در جهان، از جمله ایران."
+- id: ucdp
+  name: UCDP Conflict Data
+  url: https://ucdp.uu.se
+  category: conflict
+  cost: free
+  api: true
+  difficulty: intermediate
+  description:
+    en: "Uppsala's academic database of armed conflicts and fatalities since 1946."
+    fa: "پایگاه داده‌ی دانشگاهی اوپسالا درباره‌ی درگیری‌های مسلحانه و تلفات از ۱۹۴۶."
+- id: crisisgroup-crisiswatch
+  name: CrisisWatch
+  url: https://www.crisisgroup.org/crisiswatch
+  category: conflict
+  cost: free
+  description:
+    en: "Monthly conflict tracker for 70+ countries by International Crisis Group."
+    fa: "پایش ماهانه‌ی درگیری‌ها در بیش از ۷۰ کشور از گروه بین‌المللی بحران."
+- id: airwars
+  name: Airwars
+  url: https://airwars.org
+  category: conflict
+  cost: free
+  description:
+    en: "Documents civilian harm from air strikes in Syria, Iraq, Gaza, Yemen and beyond."
+    fa: "مستندسازی آسیب غیرنظامیان از حملات هوایی در سوریه، عراق، غزه، یمن و جاهای دیگر."
+- id: reliefweb
+  name: ReliefWeb
+  url: https://reliefweb.int
+  category: conflict
+  cost: free
+  api: true
+  description:
+    en: "UN humanitarian reports, maps and situation updates by country."
+    fa: "گزارش‌ها، نقشه‌ها و وضعیت بشردوستانه‌ی سازمان ملل به تفکیک کشور."
+- id: syria-livemap
+  name: Syria Liveuamap
+  url: https://syria.liveuamap.com
+  category: conflict
+  cost: freemium
+  description:
+    en: "Regional Liveuamap for Syria and its neighbours."
+    fa: "نقشه‌ی منطقه‌ای Liveuamap برای سوریه و همسایگانش."
+- id: cen4infores
+  name: Centre for Information Resilience — Eyes on
+  url: https://www.info-res.org
+  category: conflict
+  cost: free
+  description:
+    en: "Verified conflict incident maps (Russia-Ukraine, Sudan, Myanmar, Afghanistan)."
+    fa: "نقشه‌های رویدادهای تأییدشده‌ی درگیری (روسیه-اوکراین، سودان، میانمار، افغانستان)."

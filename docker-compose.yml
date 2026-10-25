@@ -1,0 +1,38 @@
+# Site + worker sharing one SQLite database, with Caddy in front for HTTPS.
+# Start: docker compose up -d --build     Logs: docker compose logs -f worker
+services:
+  web:
+    build: { context: ., target: web }
+    restart: unless-stopped
+    env_file: .env
+    environment: { DB_PATH: /data/osint.sqlite }
+    volumes:
+      - db:/data
+      - aircraft:/app/data/aircraft   # aircraft type list, downloaded weekly by the worker
+      - wmn:/app/data/wmn             # username-check site list, refreshed weekly by the worker
+    expose: ["3100"]                  # only Caddy talks to it
+  worker:
+    build: { context: ., target: worker }
+    restart: unless-stopped
+    env_file: .env
+    environment: { DB_PATH: /data/osint.sqlite }
+    volumes:
+      - db:/data
+      - aircraft:/app/data/aircraft
+      - wmn:/app/data/wmn
+  caddy:
+    image: caddy:2.8
+    restart: unless-stopped
+    ports: ["80:80", "443:443"]
+    environment:
+      # your address, e.g. 140-238-12-34.sslip.io (free, gets an HTTPS certificate) or your own domain; ":80" = plain HTTP
+      SITE_ADDRESS: ${SITE_ADDRESS:-:80}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+    depends_on: [web]
+volumes:
+  db:
+  aircraft:
+  wmn:
+  caddy_data:

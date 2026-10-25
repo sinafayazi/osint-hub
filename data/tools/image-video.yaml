@@ -1,0 +1,144 @@
+- id: google-lens
+  name: Google Lens
+  url: https://lens.google.com
+  category: image-video
+  cost: free
+  inputTypes: [image]
+  queryTemplate: https://lens.google.com/uploadbyurl?url={q}
+  description:
+    en: "Reverse image search — finds where a photo appears and identifies objects, places and text."
+    fa: "جستجوی معکوس عکس؛ پیدا می‌کند عکس کجا منتشر شده و اشیا، مکان‌ها و متن را تشخیص می‌دهد."
+  howTo:
+    en: "Paste an image link or upload a file. Crop to one distinctive object (a sign, a building) for better hits."
+    fa: "لینک عکس را بدهید یا فایل را آپلود کنید. روی یک بخش خاص (تابلو، ساختمان) برش بزنید تا نتیجه بهتر شود."
+- id: yandex-images
+  name: Yandex Images
+  url: https://yandex.com/images
+  category: image-video
+  cost: free
+  inputTypes: [image]
+  queryTemplate: https://yandex.com/images/search?rpt=imageview&url={q}
+  description:
+    en: "Often the best reverse search for faces and buildings, especially in Eastern Europe and Asia."
+    fa: "اغلب بهترین جستجوی معکوس برای چهره و ساختمان، به‌ویژه در اروپای شرقی و آسیا."
+- id: bing-visual
+  name: Bing Visual Search
+  url: https://www.bing.com/visualsearch
+  category: image-video
+  cost: free
+  inputTypes: [image]
+  queryTemplate: https://www.bing.com/images/search?view=detailv2&iss=sbi&q=imgurl:{q}
+  description:
+    en: "Bing's reverse image search — try it when Google and Yandex find nothing."
+    fa: "جستجوی معکوس عکس بینگ؛ وقتی گوگل و یاندکس چیزی پیدا نکردند امتحانش کنید."
+- id: tineye
+  name: TinEye
+  url: https://tineye.com
+  category: image-video
+  cost: free
+  inputTypes: [image]
+  queryTemplate: https://tineye.com/search?url={q}
+  description:
+    en: "Finds exact and edited copies of an image and can sort by oldest — great for finding the original."
+    fa: "نسخه‌های دقیق و ویرایش‌شده‌ی یک عکس را پیدا و بر اساس قدیمی‌ترین مرتب می‌کند؛ عالی برای یافتن منبع اصلی."
+- id: invid
+  name: InVID-WeVerify plugin
+  url: https://www.invid-project.eu/tools-and-services/invid-verification-plugin/
+  category: image-video
+  cost: free
+  kind: extension
+  difficulty: intermediate
+  inputTypes: [video, image]
+  description:
+    en: "Browser extension for verifying videos — keyframes, reverse search, metadata and forensic filters."
+    fa: "افزونه‌ی مرورگر برای راستی‌آزمایی ویدیو؛ فریم‌های کلیدی، جستجوی معکوس، متادیتا و فیلترهای جرم‌شناسی."
+- id: fotoforensics
+  name: FotoForensics
+  url: https://fotoforensics.com
+  category: image-video
+  cost: free
+  difficulty: intermediate
+  inputTypes: [image]
+  description:
+    en: "Error Level Analysis and metadata viewer to spot edited regions in a photo."
+    fa: "تحلیل سطح خطا (ELA) و نمایش متادیتا برای پیدا کردن بخش‌های دستکاری‌شده‌ی عکس."
+- id: forensically
+  name: Forensically
+  url: https://29a.ch/photo-forensics/
+  category: image-video
+  cost: free
+  difficulty: intermediate
+  inputTypes: [image]
+  description:
+    en: "Free in-browser photo forensics — clone detection, noise analysis, magnifier, metadata."
+    fa: "ابزار رایگان جرم‌شناسی عکس در مرورگر؛ تشخیص کپی، تحلیل نویز، ذره‌بین و متادیتا."
+- id: exif-viewer
+  name: Jimpl EXIF viewer
+  url: https://jimpl.com
+  category: image-video
+  cost: free
+  inputTypes: [image]
+  description:
+    en: "Reads photo metadata — camera, date and GPS coordinates if they weren't stripped."
+    fa: "متادیتای عکس را می‌خواند؛ دوربین، تاریخ و مختصات GPS در صورت حذف‌نشدن."
+- id: exiftool
+  name: ExifTool
+  url: https://exiftool.org
+  category: image-video
+  cost: free
+  kind: cli
+  difficulty: intermediate
+  inputTypes: [image, video]
+  description:
+    en: "The reference tool for reading and writing metadata in almost any file type."
+    fa: "ابزار مرجع برای خواندن و نوشتن متادیتا در تقریباً همه‌ی نوع فایل‌ها."
+- id: yt-dlp
+  name: yt-dlp
+  url: https://github.com/yt-dlp/yt-dlp
+  category: image-video
+  cost: free
+  kind: cli
+  difficulty: intermediate
+  inputTypes: [video, url]
+  description:
+    en: "Downloads video from YouTube, X, TikTok, Telegram and 1,000+ sites — preserve evidence before deletion."
+    fa: "ویدیو را از یوتیوب، ایکس، تیک‌تاک، تلگرام و بیش از ۱۰۰۰ سایت دانلود می‌کند؛ قبل از حذف شواهد را نگه دارید."
+- id: youtube-dataviewer
+  name: Amnesty YouTube DataViewer (via InVID)
+  url: https://citizenevidence.amnestyusa.org
+  category: image-video
+  cost: free
+  inputTypes: [video]
+  description:
+    en: "Shows a YouTube video's exact upload time and thumbnails for reverse searching."
+    fa: "زمان دقیق آپلود ویدیوی یوتیوب و تصاویر بندانگشتی برای جستجوی معکوس را نشان می‌دهد."
+- id: pimeyes
+  name: PimEyes
+  url: https://pimeyes.com
+  category: image-video
+  cost: paid
+  difficulty: intermediate
+  inputTypes: [image]
+  description:
+    en: "Face search engine. Powerful but invasive — use only with a legitimate purpose."
+    fa: "موتور جستجوی چهره. قدرتمند ولی تهاجمی؛ فقط با هدف مشروع استفاده کنید."
+- id: sun-calc
+  name: SunCalc
+  url: https://www.suncalc.org
+  category: image-video
+  cost: free
+  difficulty: intermediate
+  inputTypes: [coordinates]
+  description:
+    en: "Sun position and shadow direction for any place and time — verify when a photo was taken (chronolocation)."
+    fa: "موقعیت خورشید و جهت سایه برای هر مکان و زمان؛ بررسی زمان گرفتن عکس."
+- id: wolfram-weather
+  name: Wolfram Alpha (historic weather)
+  url: https://www.wolframalpha.com
+  category: image-video
+  cost: freemium
+  inputTypes: [keyword]
+  queryTemplate: https://www.wolframalpha.com/input?i={q}
+  description:
+    en: "Ask \"weather in Tehran on 2025-06-13\" to check if a video's weather matches its claimed date."
+    fa: "بپرسید «weather in Tehran on 2025-06-13» تا ببینید هوای ویدیو با تاریخ ادعاشده جور است یا نه."

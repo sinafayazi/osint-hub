@@ -1,0 +1,245 @@
+- id: vahidonline
+  name: Vahid Online (Telegram)
+  url: https://t.me/s/VahidOnline
+  category: iran
+  cost: free
+  region: iran
+  description:
+    en: "One of the most-followed Persian channels relaying citizen reports, videos and news from inside Iran."
+    fa: "یکی از پربیننده‌ترین کانال‌های فارسی که گزارش‌ها، ویدیوها و اخبار شهروندان از داخل ایران را بازنشر می‌کند."
+- id: hrana
+  name: HRANA (Human Rights Activists News Agency)
+  url: https://www.en-hrana.org
+  category: iran
+  cost: free
+  region: iran
+  description:
+    en: "Daily documentation of arrests, sentences, executions and protests in Iran, with annual statistics."
+    fa: "مستندسازی روزانه‌ی بازداشت‌ها، احکام، اعدام‌ها و اعتراضات در ایران به‌همراه آمار سالانه."
+- id: iranhr
+  name: Iran Human Rights (IHRNGO)
+  url: https://iranhr.net
+  category: iran
+  cost: free
+  region: iran
+  description:
+    en: "Tracks executions in Iran case by case — the reference source for execution counts."
+    fa: "اعدام‌ها در ایران را مورد به مورد ثبت می‌کند؛ منبع مرجع آمار اعدام."
+- id: hengaw
+  name: Hengaw
+  url: https://hengaw.net
+  category: iran
+  cost: free
+  region: iran
+  description:
+    en: "Human rights reporting focused on Kurdistan and Kurdish citizens, including kolbar killings."
+    fa: "گزارش حقوق بشری با تمرکز بر کردستان و شهروندان کرد، از جمله کشته‌شدن کولبران."
+- id: iranrights-omid
+  name: Boroumand Center — Omid Memorial
+  url: https://www.iranrights.org
+  category: iran
+  cost: free
+  region: iran
+  inputTypes: [name]
+  description:
+    en: "Searchable memorial of people executed or killed by the Islamic Republic since 1979."
+    fa: "یادنامه‌ی قابل جستجوی افرادی که از ۱۳۵۷ به دست جمهوری اسلامی اعدام یا کشته شده‌اند."
+- id: iran-prison-atlas
+  name: Iran Prison Atlas
+  url: https://ipa.united4iran.org
+  category: iran
+  cost: free
+  region: iran
+  inputTypes: [name]
+  description:
+    en: "Database of political prisoners, the judges who sentenced them and the prisons holding them."
+    fa: "پایگاه داده‌ی زندانیان سیاسی، قضاتی که حکمشان را دادند و زندان‌هایی که در آن‌اند."
+- id: filterwatch
+  name: Filterwatch
+  url: https://filter.watch
+  category: iran
+  cost: free
+  region: iran
+  description:
+    en: "Research and monthly reports on internet censorship and shutdowns in Iran."
+    fa: "پژوهش و گزارش ماهانه درباره‌ی سانسور و قطعی اینترنت در ایران."
+- id: ooni-iran
+  name: OONI Explorer — Iran
+  url: https://explorer.ooni.org/country/IR
+  category: iran
+  cost: free
+  api: true
+  region: iran
+  inputTypes: [domain]
+  description:
+    en: "Network measurements showing which sites and apps are blocked in Iran, and since when."
+    fa: "سنجش‌های شبکه که نشان می‌دهد چه سایت‌ها و برنامه‌هایی در ایران مسدودند و از چه زمانی."
+- id: irsc
+  name: Iranian Seismological Center (IRSC)
+  url: http://irsc.ut.ac.ir
+  category: iran
+  cost: free
+  region: iran
+  geofenced: true
+  difficulty: intermediate
+  description:
+    en: "Iran's earthquake catalogue. Shallow \"quakes\" near military sites can be explosions — cross-check with FIRMS."
+    fa: "فهرست زلزله‌های ایران. «زلزله»‌های کم‌عمق نزدیک سایت‌های نظامی ممکن است انفجار باشند؛ با FIRMS مقایسه کنید."
+- id: emsc
+  name: EMSC earthquakes
+  url: https://www.emsc-csem.org
+  category: iran
+  cost: free
+  api: true
+  description:
+    en: "Fast global seismic reports plus eyewitness \"felt\" reports — useful for detecting large blasts."
+    fa: "گزارش‌های سریع لرزه‌ای جهانی و گزارش‌های «احساس‌شده»ی مردم؛ برای تشخیص انفجارهای بزرگ مفید است."
+- id: rasmio
+  name: Rasmio
+  url: https://rasmio.com
+  category: iran
+  cost: freemium
+  region: iran
+  geofenced: true
+  inputTypes: [company, name]
+  description:
+    en: "Iranian company registry data — directors, shareholders and official gazette notices."
+    fa: "داده‌ی ثبت شرکت‌های ایرانی؛ مدیران، سهام‌داران و آگهی‌های روزنامه‌ی رسمی."
+- id: rrk
+  name: Official Gazette of Iran (rrk.ir)
+  url: https://www.rrk.ir
+  category: iran
+  cost: free
+  region: iran
+  geofenced: true
+  inputTypes: [company]
+  description:
+    en: "Iran's official gazette — company registrations, board changes and laws."
+    fa: "روزنامه‌ی رسمی کشور؛ ثبت شرکت‌ها، تغییرات هیئت‌مدیره و قوانین."
+- id: codal
+  name: Codal
+  url: https://www.codal.ir
+  category: iran
+  cost: free
+  region: iran
+  geofenced: true
+  inputTypes: [company]
+  description:
+    en: "Disclosures of companies listed on the Tehran Stock Exchange — ownership and financials."
+    fa: "افشای اطلاعات شرکت‌های بورسی تهران؛ ترکیب سهام‌داران و صورت‌های مالی."
+- id: neshan
+  name: Neshan Maps
+  url: https://neshan.org/maps
+  category: iran
+  cost: free
+  region: iran
+  geofenced: true
+  inputTypes: [coordinates, keyword]
+  description:
+    en: "Iranian map app with detailed local business and street names in Persian."
+    fa: "نقشه‌ی ایرانی با نام دقیق کسب‌وکارها و خیابان‌ها به فارسی."
+- id: balad
+  name: Balad Maps
+  url: https://balad.ir
+  category: iran
+  cost: free
+  region: iran
+  geofenced: true
+  inputTypes: [coordinates, keyword]
+  description:
+    en: "Another Iranian map with user photos of places — helpful for geolocating Iranian footage."
+    fa: "نقشه‌ی ایرانی دیگری با عکس‌های کاربران از اماکن؛ برای مکان‌یابی ویدیوهای ایران مفید است."
+- id: iranwatch
+  name: Iran Watch
+  url: https://www.iranwatch.org
+  category: iran
+  cost: free
+  region: iran
+  inputTypes: [company, name]
+  description:
+    en: "Database of Iranian entities and suppliers linked to missile, nuclear and military programmes."
+    fa: "پایگاه داده‌ی نهادها و تأمین‌کنندگان ایرانی مرتبط با برنامه‌های موشکی، هسته‌ای و نظامی."
+- id: iran-primer
+  name: The Iran Primer (USIP)
+  url: https://iranprimer.usip.org
+  category: iran
+  cost: free
+  region: iran
+  description:
+    en: "Background explainers on Iran's politics, military, proxies and economy."
+    fa: "توضیحات زمینه‌ای درباره‌ی سیاست، ارتش، نیروهای نیابتی و اقتصاد ایران."
+- id: amar
+  name: Statistical Centre of Iran
+  url: https://www.amar.org.ir
+  category: iran
+  cost: free
+  region: iran
+  geofenced: true
+  description:
+    en: "Official population, economic and census statistics by province."
+    fa: "آمار رسمی جمعیت، اقتصاد و سرشماری به تفکیک استان."
+- id: iranwire
+  name: IranWire
+  url: https://iranwire.com
+  category: iran
+  cost: free
+  region: iran
+  description:
+    en: "Independent citizen-journalism site covering Iran in English and Persian."
+    fa: "سایت مستقل روزنامه‌نگاری شهروندی درباره‌ی ایران به انگلیسی و فارسی."
+- id: bbc-persian
+  name: BBC Persian
+  url: https://www.bbc.com/persian
+  category: iran
+  cost: free
+  region: iran
+  description:
+    en: "Major Persian-language news outlet with a verification desk."
+    fa: "رسانه‌ی خبری بزرگ فارسی‌زبان با بخش راستی‌آزمایی."
+- id: iran-international
+  name: Iran International
+  url: https://www.iranintl.com
+  category: iran
+  cost: free
+  region: iran
+  description:
+    en: "Persian/English news channel widely used for breaking reports and leaked documents."
+    fa: "شبکه‌ی خبری فارسی و انگلیسی که برای اخبار فوری و اسناد افشاشده پرکاربرد است."
+- id: radiofarda
+  name: Radio Farda
+  url: https://www.radiofarda.com
+  category: iran
+  cost: free
+  region: iran
+  description:
+    en: "RFE/RL's Persian service with an extensive archive."
+    fa: "بخش فارسی رادیو اروپای آزاد با آرشیو گسترده."
+- id: factnameh
+  name: Factnameh
+  url: https://factnameh.com
+  category: iran
+  cost: free
+  region: iran
+  description:
+    en: "Persian-language fact-checking of claims by officials and viral content."
+    fa: "راستی‌آزمایی فارسی ادعاهای مقامات و محتوای پربازدید."
+- id: irna-archive
+  name: IRNA (state news agency)
+  url: https://www.irna.ir
+  category: iran
+  cost: free
+  region: iran
+  geofenced: true
+  description:
+    en: "Official state news — useful for the government's own version of events and dates."
+    fa: "خبرگزاری رسمی دولت؛ برای روایت رسمی حکومت از رویدادها و تاریخ‌ها مفید است."
+- id: iran-flights-ika
+  name: Imam Khomeini Airport flight board
+  url: https://www.ikac.ir
+  category: iran
+  cost: free
+  region: iran
+  geofenced: true
+  description:
+    en: "Official arrivals/departures for Tehran IKA — cancellations can signal airspace closures."
+    fa: "پروازهای ورودی و خروجی رسمی فرودگاه امام؛ لغو پروازها می‌تواند نشانه‌ی بسته‌شدن حریم هوایی باشد."

@@ -1,0 +1,117 @@
+- id: oryx
+  name: Oryx
+  url: https://www.oryxspioenkop.com
+  category: military
+  cost: free
+  description:
+    en: "Visually confirmed equipment losses (every item linked to a photo), plus deep-dives on regional militaries including Iran."
+    fa: "تلفات تجهیزات تأییدشده با عکس (هر مورد با لینک عکس)، به‌همراه بررسی ارتش‌های منطقه از جمله ایران."
+- id: janes
+  name: Janes
+  url: https://www.janes.com
+  category: military
+  cost: paid
+  description:
+    en: "The industry reference for military equipment, orders of battle and defence news."
+    fa: "مرجع صنعتی تجهیزات نظامی، آرایش نیروها و اخبار دفاعی."
+- id: globalsecurity
+  name: GlobalSecurity.org
+  url: https://www.globalsecurity.org
+  category: military
+  cost: free
+  description:
+    en: "Free encyclopedia of military forces, bases, weapons programmes and facilities."
+    fa: "دانشنامه‌ی رایگان نیروهای نظامی، پایگاه‌ها، برنامه‌های تسلیحاتی و تأسیسات."
+- id: csis-missile-threat
+  name: CSIS Missile Threat
+  url: https://missilethreat.csis.org
+  category: military
+  cost: free
+  description:
+    en: "Profiles of missiles by country — range, payload and status, including Iran's arsenal."
+    fa: "مشخصات موشک‌ها به تفکیک کشور؛ برد، کلاهک و وضعیت، از جمله زرادخانه‌ی ایران."
+- id: iiss-military-balance
+  name: IISS Military Balance
+  url: https://www.iiss.org/publications/the-military-balance/
+  category: military
+  cost: paid
+  description:
+    en: "Annual assessment of every country's armed forces and defence spending."
+    fa: "ارزیابی سالانه‌ی نیروهای مسلح و بودجه‌ی دفاعی همه‌ی کشورها."
+- id: sipri-databases
+  name: SIPRI Databases
+  url: https://www.sipri.org/databases
+  category: military
+  cost: free
+  api: false
+  description:
+    en: "Arms transfers, military spending and nuclear forces data going back decades."
+    fa: "داده‌ی انتقال سلاح، هزینه‌های نظامی و نیروهای هسته‌ای از چند دهه پیش."
+- id: nti
+  name: NTI Country Profiles
+  url: https://www.nti.org/countries/
+  category: military
+  cost: free
+  description:
+    en: "Nuclear, chemical, biological and missile programmes by country, with facility details."
+    fa: "برنامه‌های هسته‌ای، شیمیایی، زیستی و موشکی هر کشور با جزئیات تأسیسات."
+- id: isis-online
+  name: Institute for Science and International Security
+  url: https://isis-online.org
+  category: military
+  cost: free
+  description:
+    en: "Satellite-imagery analysis of nuclear sites, with a large archive on Iran's facilities."
+    fa: "تحلیل تصاویر ماهواره‌ای سایت‌های هسته‌ای با آرشیو بزرگ درباره‌ی تأسیسات ایران."
+- id: armamentresearch
+  name: Armament Research Services (ARES)
+  url: https://armamentresearch.com
+  category: military
+  cost: free
+  difficulty: intermediate
+  description:
+    en: "Reports on identifying small arms, munitions and their markings."
+    fa: "گزارش‌هایی درباره‌ی شناسایی سلاح‌های سبک، مهمات و نشانه‌گذاری‌هایشان."
+- id: cat-uxo
+  name: CAT-UXO
+  url: https://cat-uxo.com
+  category: military
+  cost: free
+  difficulty: intermediate
+  description:
+    en: "Identification guide for munitions and unexploded ordnance from photos."
+    fa: "راهنمای شناسایی مهمات و مهمات منفجرنشده از روی عکس."
+- id: militarytimes-aircraft-id
+  name: Aircraft recognition (Scramble DB)
+  url: https://www.scramble.nl/database
+  category: military
+  cost: freemium
+  description:
+    en: "Military aircraft registration database — identify units and serials."
+    fa: "پایگاه داده‌ی ثبت هواپیماهای نظامی؛ شناسایی یگان‌ها و شماره‌سریال‌ها."
+- id: navy-fleet-tracker
+  name: USNI Fleet Tracker
+  url: https://news.usni.org/category/fleet-tracker
+  category: military
+  cost: free
+  description:
+    en: "Weekly positions of US Navy carrier groups and amphibious ships worldwide."
+    fa: "موقعیت هفتگی ناوهای هواپیمابر و ناوهای آبی‌خاکی نیروی دریایی آمریکا در جهان."
+- id: warspotting
+  name: WarSpotting
+  url: https://ukr.warspotting.net
+  category: military
+  cost: free
+  api: true
+  description:
+    en: "Geolocated, photo-verified equipment losses in Ukraine with an open API."
+    fa: "تلفات تجهیزات در اوکراین با مکان‌یابی و تأیید عکس، با API باز."
+- id: lostarmour
+  name: LostArmour
+  url: https://lostarmour.info
+  category: military
+  cost: free
+  region: russia
+  description:
+    en: "Russian-side database of equipment losses — useful to cross-check against Oryx."
+    fa: "پایگاه داده‌ی تلفات تجهیزات از سمت روسیه؛ برای مقایسه با Oryx مفید است."

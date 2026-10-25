@@ -1,0 +1,41 @@
+{
+  "name": "web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "copy-worker": "node -e \"require('fs').copyFileSync(require.resolve('maplibre-gl/dist/maplibre-gl-worker.mjs'),'public/maplibre-gl-worker.mjs')\"",
+    "predev": "pnpm copy-worker",
+    "prebuild": "pnpm copy-worker",
+    "dev": "next dev -p 3100",
+    "build": "next build",
+    "start": "next start -p 3100"
+  },
+  "dependencies": {
+    "@deck.gl/core": "9.4.0",
+    "@deck.gl/layers": "9.4.0",
+    "@deck.gl/mapbox": "9.4.0",
+    "@deck.gl/mesh-layers": "9.4.0",
+    "@osint/db": "workspace:*",
+    "@osint/schema": "workspace:*",
+    "exifr": "^7.1.3",
+    "flag-icons": "^7.6.0",
+    "libphonenumber-js": "^1.13.15",
+    "lucide-react": "^1.59.0",
+    "maplibre-gl": "^6.15.0",
+    "next": "^16.4.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "satellite.js": "7.1.0",
+    "server-only": "^0.0.1",
+    "suncalc": "^2.1.1",
+    "worker": "workspace:*"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.3",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@types/suncalc": "^1.9.2",
+    "tailwindcss": "^4.3.3"
+  }
+}

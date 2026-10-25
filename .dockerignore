@@ -1,0 +1,7 @@
+node_modules
+**/node_modules
+**/.next
+db
+.env
+.git
+apps/web/public/maplibre-gl-worker.mjs

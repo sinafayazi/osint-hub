@@ -1,0 +1,99 @@
+- id: adsb-exchange
+  name: ADS-B Exchange
+  url: https://globe.adsbexchange.com
+  category: aviation
+  cost: freemium
+  inputTypes: [aircraft]
+  queryTemplate: https://globe.adsbexchange.com/?icao={q}
+  description:
+    en: "Unfiltered flight tracking — shows military and government aircraft that other trackers hide."
+    fa: "ردیابی پرواز بدون فیلتر؛ هواپیماهای نظامی و دولتی را که ردیاب‌های دیگر پنهان می‌کنند نشان می‌دهد."
+  howTo:
+    en: "Use the \"U\" key to show military only. Search by ICAO hex code for a specific airframe."
+    fa: "با کلید U فقط نظامی‌ها را ببینید. برای یک هواپیمای خاص با کد هگز ICAO جستجو کنید."
+- id: adsb-fi
+  name: adsb.fi
+  url: https://globe.adsb.fi
+  category: aviation
+  cost: free
+  api: true
+  inputTypes: [aircraft]
+  queryTemplate: https://globe.adsb.fi/?icao={q}
+  description:
+    en: "Community-run unfiltered ADS-B map with a free API."
+    fa: "نقشه‌ی ADS-B بدون فیلتر که جامعه اداره‌اش می‌کند، با API رایگان."
+- id: adsb-lol
+  name: adsb.lol
+  url: https://adsb.lol
+  category: aviation
+  cost: free
+  api: true
+  inputTypes: [aircraft]
+  description:
+    en: "Open, unfiltered flight data with a free API and daily data dumps."
+    fa: "داده‌ی پرواز باز و بدون فیلتر با API رایگان و خروجی روزانه."
+- id: flightradar24
+  name: Flightradar24
+  url: https://www.flightradar24.com
+  category: aviation
+  cost: freemium
+  inputTypes: [aircraft]
+  queryTemplate: https://www.flightradar24.com/data/aircraft/{q}
+  description:
+    en: "The most popular flight tracker; strong on commercial flights and playback history."
+    fa: "محبوب‌ترین ردیاب پرواز؛ برای پروازهای تجاری و بازپخش تاریخچه قوی است."
+- id: opensky
+  name: OpenSky Network
+  url: https://opensky-network.org
+  category: aviation
+  cost: free
+  api: true
+  difficulty: intermediate
+  inputTypes: [aircraft]
+  description:
+    en: "Research-grade flight data with a free API and historical database for academics."
+    fa: "داده‌ی پرواز در سطح پژوهشی با API رایگان و پایگاه داده‌ی تاریخی برای دانشگاهیان."
+- id: itamilradar
+  name: ItaMilRadar
+  url: https://www.itamilradar.com
+  category: aviation
+  cost: free
+  description:
+    en: "Daily reports on military flights over the Mediterranean and Middle East."
+    fa: "گزارش‌های روزانه از پروازهای نظامی بر فراز مدیترانه و خاورمیانه."
+- id: planespotters
+  name: Planespotters.net
+  url: https://www.planespotters.net
+  category: aviation
+  cost: free
+  inputTypes: [aircraft]
+  queryTemplate: https://www.planespotters.net/search?q={q}
+  description:
+    en: "Airframe histories and photos by registration — who owned a plane and when."
+    fa: "سابقه و عکس هواپیماها با شماره‌ی ثبت؛ چه کسی و چه زمانی مالک هواپیما بوده."
+- id: faa-registry
+  name: FAA Aircraft Registry
+  url: https://registry.faa.gov/aircraftinquiry
+  category: aviation
+  cost: free
+  inputTypes: [aircraft]
+  description:
+    en: "Owner details for US-registered (N-number) aircraft."
+    fa: "اطلاعات مالک هواپیماهای ثبت‌شده در آمریکا (شماره‌های N)."
+- id: notams
+  name: FAA NOTAM Search
+  url: https://notams.aim.faa.gov/notamSearch/
+  category: aviation
+  cost: free
+  difficulty: intermediate
+  description:
+    en: "Notices to Air Missions — airspace closures often signal military exercises or strikes."
+    fa: "اطلاعیه‌های هوانوردی (NOTAM)؛ بسته‌شدن حریم هوایی اغلب نشانه‌ی رزمایش یا حمله است."
+- id: safe-airspace
+  name: Safe Airspace
+  url: https://safeairspace.net
+  category: aviation
+  cost: free
+  description:
+    en: "Conflict-zone airspace risk map with warnings issued by countries."
+    fa: "نقشه‌ی خطر حریم هوایی مناطق درگیری با هشدارهای صادرشده توسط کشورها."

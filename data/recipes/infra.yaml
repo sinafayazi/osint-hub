@@ -1,0 +1,45 @@
+- id: investigate-domain
+  input: domain
+  title: { en: "Who is behind a website?", fa: "چه کسی پشت یک وب‌سایت است؟" }
+  summary: { en: "Registration, hosting history and shared tracking codes connect sites to owners.", fa: "اطلاعات ثبت، تاریخچه‌ی میزبانی و کدهای ردیابی مشترک سایت‌ها را به مالکان وصل می‌کند." }
+  steps:
+    - title: { en: "Registration data", fa: "اطلاعات ثبت" }
+      detail: { en: "Check current WHOIS, then historical WHOIS from before privacy protection was added.", fa: "WHOIS فعلی و سپس WHOIS تاریخی قبل از فعال‌شدن حریم خصوصی را ببینید." }
+      tools: [whois-icann, whoxy]
+    - title: { en: "Hosting and subdomains", fa: "میزبانی و زیردامنه‌ها" }
+      detail: { en: "Historic DNS can reveal the real server; certificates reveal hidden subdomains.", fa: "DNS تاریخی می‌تواند سرور واقعی را نشان دهد؛ گواهی‌ها زیردامنه‌های پنهان را." }
+      tools: [securitytrails, crtsh, viewdns]
+    - title: { en: "Find sibling sites", fa: "سایت‌های هم‌خانواده را پیدا کنید" }
+      detail: { en: "Shared analytics IDs or the same server link sites run by one operator.", fa: "شناسه‌ی آنالیتیکس مشترک یا سرور یکسان، سایت‌های یک گرداننده را به هم وصل می‌کند." }
+      tools: [builtwith, dnslytics, viewdns]
+    - title: { en: "History and safety", fa: "تاریخچه و امنیت" }
+      detail: { en: "See old versions and scan it safely without visiting.", fa: "نسخه‌های قدیمی را ببینید و بدون بازدید مستقیم با امنیت اسکنش کنید." }
+      tools: [wayback, urlscan, virustotal]
+- id: investigate-ip
+  input: ip
+  title: { en: "Investigate an IP address", fa: "بررسی یک آدرس IP" }
+  summary: { en: "Who owns it, what runs on it and what else is hosted there.", fa: "مال کیست، چه سرویسی رویش اجراست و چه چیزهای دیگری آنجا میزبانی می‌شود." }
+  steps:
+    - title: { en: "Owner and location", fa: "مالک و موقعیت" }
+      detail: { en: "Find the network (ASN) and whether it's a VPN or data centre.", fa: "شبکه (ASN) و اینکه VPN یا دیتاسنتر است را پیدا کنید." }
+      tools: [ipinfo, bgp-he]
+    - title: { en: "Open services", fa: "سرویس‌های باز" }
+      detail: { en: "Scanners show ports, banners and certificates on the host.", fa: "اسکنرها پورت‌ها، بنرها و گواهی‌های روی میزبان را نشان می‌دهند." }
+      tools: [shodan, censys]
+    - title: { en: "Other sites on it", fa: "سایت‌های دیگر روی آن" }
+      detail: { en: "Reverse IP lists domains sharing the server.", fa: "IP معکوس دامنه‌هایی را که روی همان سرورند فهرست می‌کند." }
+      tools: [viewdns, virustotal]
+- id: investigate-url
+  input: url
+  title: { en: "Check a suspicious link", fa: "بررسی یک لینک مشکوک" }
+  summary: { en: "Never open a suspicious link directly — let a sandbox open it for you.", fa: "هیچ‌وقت لینک مشکوک را مستقیم باز نکنید؛ بگذارید یک سندباکس برایتان بازش کند." }
+  steps:
+    - title: { en: "Scan in a sandbox", fa: "اسکن در سندباکس" }
+      detail: { en: "See a screenshot, redirects and where it really goes.", fa: "اسکرین‌شات، تغییر مسیرها و مقصد واقعی را ببینید." }
+      tools: [urlscan, virustotal]
+    - title: { en: "Check the domain behind it", fa: "دامنه‌ی پشتش را بررسی کنید" }
+      detail: { en: "A domain registered last week is a red flag.", fa: "دامنه‌ای که هفته‌ی پیش ثبت شده، علامت خطر است." }
+      tools: [whois-icann, crtsh]
+    - title: { en: "Preserve it", fa: "نگهش دارید" }
+      detail: { en: "Archive the page as evidence.", fa: "صفحه را به‌عنوان شاهد آرشیو کنید." }
+      tools: [archive-today, wayback]

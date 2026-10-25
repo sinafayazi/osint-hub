@@ -1,0 +1,135 @@
+- id: google-maps
+  name: Google Maps / Street View
+  url: https://www.google.com/maps
+  category: geolocation
+  cost: free
+  inputTypes: [coordinates, keyword, company]
+  queryTemplate: https://www.google.com/maps/search/{q}
+  description:
+    en: "Satellite view, Street View and user photos — the base layer for most geolocation."
+    fa: "نمای ماهواره، استریت‌ویو و عکس‌های کاربران؛ پایه‌ی اغلب مکان‌یابی‌ها."
+- id: google-earth
+  name: Google Earth Web
+  url: https://earth.google.com/web/
+  category: geolocation
+  cost: free
+  inputTypes: [coordinates]
+  description:
+    en: "3D terrain and buildings — match mountain ridgelines and skylines from photos."
+    fa: "زمین و ساختمان‌های سه‌بعدی؛ تطبیق خط‌الرأس کوه‌ها و افق شهر با عکس‌ها."
+- id: google-earth-pro
+  name: Google Earth Pro (desktop)
+  url: https://www.google.com/earth/about/versions/
+  category: geolocation
+  cost: free
+  kind: app
+  difficulty: intermediate
+  description:
+    en: "Desktop version with historical imagery — see how a site looked years ago."
+    fa: "نسخه‌ی دسکتاپ با تصاویر تاریخی؛ ببینید یک مکان سال‌ها پیش چطور بوده."
+- id: bing-maps
+  name: Bing Maps
+  url: https://www.bing.com/maps
+  category: geolocation
+  cost: free
+  inputTypes: [coordinates, keyword]
+  queryTemplate: https://www.bing.com/maps?q={q}
+  description:
+    en: "Different satellite imagery dates than Google, plus bird's-eye oblique views in some areas."
+    fa: "تصاویر ماهواره‌ای با تاریخ متفاوت از گوگل و در برخی مناطق نمای مایل از بالا."
+- id: yandex-maps
+  name: Yandex Maps
+  url: https://yandex.com/maps
+  category: geolocation
+  cost: free
+  inputTypes: [coordinates, keyword]
+  queryTemplate: https://yandex.com/maps/?text={q}
+  description:
+    en: "Street-level panoramas and imagery strong in Russia, Ukraine and Central Asia."
+    fa: "پانوراماهای خیابانی و تصاویر قوی در روسیه، اوکراین و آسیای میانه."
+- id: openstreetmap
+  name: OpenStreetMap
+  url: https://www.openstreetmap.org
+  category: geolocation
+  cost: free
+  inputTypes: [coordinates, keyword]
+  queryTemplate: https://www.openstreetmap.org/search?query={q}
+  description:
+    en: "Community map with detailed tags (mosques, power lines, military areas) you can query."
+    fa: "نقشه‌ی جمعی با برچسب‌های دقیق (مسجد، خطوط برق، مناطق نظامی) که قابل جستجوست."
+- id: overpass-turbo
+  name: Overpass Turbo
+  url: https://overpass-turbo.eu
+  category: geolocation
+  cost: free
+  difficulty: expert
+  description:
+    en: "Query OpenStreetMap — e.g. \"every church within 200m of a railway in this area\" to narrow a location."
+    fa: "پرس‌وجو روی OpenStreetMap؛ مثلاً «همه‌ی کلیساهای نزدیک ۲۰۰ متری راه‌آهن در این منطقه» برای یافتن مکان."
+- id: bellingcat-osm-search
+  name: Bellingcat OSM Search
+  url: https://osm-search.bellingcat.com
+  category: geolocation
+  cost: free
+  difficulty: intermediate
+  description:
+    en: "Friendly form over OpenStreetMap — find places where features you see in a photo appear together."
+    fa: "فرم ساده روی OpenStreetMap؛ مکان‌هایی را پیدا کنید که عوارض دیده‌شده در عکس کنار هم هستند."
+- id: mapillary
+  name: Mapillary
+  url: https://www.mapillary.com/app
+  category: geolocation
+  cost: free
+  inputTypes: [coordinates]
+  description:
+    en: "Crowd-sourced street-level photos — covers many places Google Street View doesn't, including parts of Iran."
+    fa: "عکس‌های خیابانی جمع‌سپاری‌شده؛ جاهایی را پوشش می‌دهد که استریت‌ویوی گوگل ندارد، از جمله بخش‌هایی از ایران."
+- id: kartaview
+  name: KartaView
+  url: https://kartaview.org/map
+  category: geolocation
+  cost: free
+  description:
+    en: "Another open street-level imagery collection; check it when Mapillary has gaps."
+    fa: "مجموعه‌ی باز دیگری از تصاویر خیابانی؛ وقتی Mapillary خالی است ببینید."
+- id: geohints
+  name: GeoHints
+  url: https://geohints.com
+  category: geolocation
+  cost: free
+  description:
+    en: "Visual clues by country — bollards, road lines, plates, poles — to guess where a photo is from."
+    fa: "سرنخ‌های تصویری هر کشور؛ تیرک‌ها، خط‌کشی جاده، پلاک‌ها و تیرهای برق برای حدس زدن مکان عکس."
+- id: peakvisor
+  name: PeakVisor
+  url: https://peakvisor.com
+  category: geolocation
+  cost: freemium
+  description:
+    en: "Identifies mountain peaks from a viewpoint — match the skyline in a photo."
+    fa: "قله‌ها را از یک نقطه‌ی دید شناسایی می‌کند؛ برای تطبیق افق کوه‌ها در عکس."
+- id: wikimapia
+  name: Wikimapia
+  url: https://wikimapia.org
+  category: geolocation
+  cost: free
+  description:
+    en: "User-annotated map — often labels military bases, factories and government buildings."
+    fa: "نقشه‌ای با توضیحات کاربران؛ اغلب پایگاه‌های نظامی، کارخانه‌ها و ساختمان‌های دولتی را برچسب زده."
+- id: geoconfirmed
+  name: GeoConfirmed
+  url: https://geoconfirmed.org
+  category: geolocation
+  cost: free
+  description:
+    en: "Volunteer-geolocated conflict videos and photos on a map, with sources (Ukraine, Gaza, Middle East and more)."
+    fa: "ویدیوها و عکس‌های درگیری که داوطلبان مکان‌یابی کرده‌اند، روی نقشه و با منبع."
+- id: what3words-coords
+  name: LatLong.net converter
+  url: https://www.latlong.net
+  category: geolocation
+  cost: free
+  inputTypes: [coordinates, keyword]
+  description:
+    en: "Convert addresses to coordinates and between coordinate formats (DMS ↔ decimal)."
+    fa: "تبدیل آدرس به مختصات و تبدیل بین قالب‌های مختصات (درجه-دقیقه-ثانیه ↔ اعشاری)."

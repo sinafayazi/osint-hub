@@ -1,0 +1,32 @@
+{
+  "name": "worker",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "tsx src/main.ts",
+    "check-links": "tsx src/main.ts links",
+    "ingest": "tsx src/main.ts ingest",
+    "reextract": "tsx src/main.ts reextract",
+    "ais": "tsx src/main.ts ais",
+    "sanctions": "tsx src/main.ts sanctions",
+    "wmn": "tsx src/main.ts wmn",
+    "aircraft-types": "tsx src/main.ts aircraft-types",
+    "sky": "tsx src/main.ts sky",
+    "aircraft-db": "tsx src/main.ts aircraft-db",
+    "ports": "tsx src/main.ts ports",
+    "satellites": "tsx src/main.ts satellites",
+    "world": "tsx src/main.ts world"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.135.0",
+    "@osint/db": "workspace:*",
+    "@osint/schema": "workspace:*",
+    "cheerio": "^1.2.0",
+    "ws": "^8.22.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/ws": "^8.18.2"
+  }
+}

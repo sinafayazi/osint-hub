@@ -1,0 +1,63 @@
+- id: bellingcat-guides
+  name: Bellingcat Guides
+  url: https://www.bellingcat.com/category/resources/how-tos/
+  category: verification
+  cost: free
+  description:
+    en: "Step-by-step tutorials from Bellingcat on geolocation, flight tracking and more."
+    fa: "آموزش‌های قدم‌به‌قدم بلینگ‌کت درباره‌ی مکان‌یابی، ردیابی پرواز و غیره."
+- id: first-draft-verification
+  name: Verification Handbook
+  url: https://datajournalism.com/read/handbook/verification-3
+  category: verification
+  cost: free
+  description:
+    en: "Free handbook on verifying user-generated content during breaking news."
+    fa: "کتاب رایگان راستی‌آزمایی محتوای کاربران در اخبار فوری."
+- id: google-factcheck
+  name: Google Fact Check Explorer
+  url: https://toolbox.google.com/factcheck/explorer
+  category: verification
+  cost: free
+  inputTypes: [keyword, image]
+  queryTemplate: https://toolbox.google.com/factcheck/explorer/search/{q}
+  description:
+    en: "Search fact-checks from outlets worldwide on a claim or image."
+    fa: "جستجو در راستی‌آزمایی‌های رسانه‌های جهان درباره‌ی یک ادعا یا عکس."
+- id: snopes
+  name: Snopes
+  url: https://www.snopes.com
+  category: verification
+  cost: free
+  inputTypes: [keyword]
+  queryTemplate: https://www.snopes.com/search/?q={q}
+  description:
+    en: "Long-running fact-checking site for viral claims."
+    fa: "سایت قدیمی راستی‌آزمایی ادعاهای پرطرفدار."
+- id: hive-ai-detect
+  name: Hive AI-generated content detection
+  url: https://hivemoderation.com/ai-generated-content-detection
+  category: verification
+  cost: free
+  inputTypes: [image]
+  description:
+    en: "Estimates whether an image or text was AI-generated. Treat as a hint, never proof."
+    fa: "احتمال ساخته‌شدن عکس یا متن با هوش مصنوعی را تخمین می‌زند. فقط یک نشانه است، نه اثبات."
+- id: whois-bot-sentinel
+  name: Botometer
+  url: https://botometer.osome.iu.edu
+  category: verification
+  cost: free
+  inputTypes: [username]
+  description:
+    en: "Scores how bot-like a social media account behaves."
+    fa: "میزان ربات‌بودن رفتار یک حساب شبکه‌ی اجتماعی را امتیاز می‌دهد."
+- id: archive-sentinel
+  name: Berkeley Protocol
+  url: https://www.ohchr.org/en/publications/policy-and-methodological-publications/berkeley-protocol-digital-open-source
+  category: verification
+  cost: free
+  difficulty: intermediate
+  description:
+    en: "UN standard for collecting digital open-source evidence that holds up legally."
+    fa: "استاندارد سازمان ملل برای جمع‌آوری شواهد دیجیتال منبع‌باز که از نظر حقوقی معتبر باشد."

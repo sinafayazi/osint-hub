@@ -1,0 +1,73 @@
+- id: track-aircraft
+  input: aircraft
+  title: { en: "Track an aircraft (including military)", fa: "ردیابی هواپیما (از جمله نظامی)" }
+  summary: { en: "Unfiltered ADS-B trackers show flights that commercial trackers hide.", fa: "ردیاب‌های بدون فیلتر ADS-B پروازهایی را نشان می‌دهند که ردیاب‌های تجاری پنهان می‌کنند." }
+  steps:
+    - title: { en: "Identify the airframe", fa: "هواپیما را شناسایی کنید" }
+      detail: { en: "From a tail number or callsign, find the ICAO hex code, type and owner.", fa: "از شماره‌ی دم یا کال‌ساین، کد هگز ICAO، نوع و مالک را پیدا کنید." }
+      tools: [planespotters, faa-registry, militarytimes-aircraft-id]
+    - title: { en: "Find it live and in history", fa: "زنده و در تاریخچه پیدایش کنید" }
+      detail: { en: "Search the hex code on unfiltered trackers and replay past days.", fa: "کد هگز را در ردیاب‌های بدون فیلتر جستجو و روزهای قبل را بازپخش کنید." }
+      tools: [adsb-exchange, adsb-fi, flightradar24]
+    - title: { en: "Context", fa: "زمینه" }
+      detail: { en: "Airspace closures and NOTAMs explain unusual routes.", fa: "بسته‌شدن حریم هوایی و NOTAMها مسیرهای غیرعادی را توضیح می‌دهند." }
+      tools: [notams, safe-airspace, itamilradar, gpsjam]
+- id: track-vessel
+  input: vessel
+  title: { en: "Track a ship", fa: "ردیابی کشتی" }
+  summary: { en: "Follow positions, owners and gaps where the ship went dark.", fa: "موقعیت‌ها، مالکان و فاصله‌هایی که کشتی «تاریک» شده را دنبال کنید." }
+  steps:
+    - title: { en: "Find the ship", fa: "کشتی را پیدا کنید" }
+      detail: { en: "Search by name, then note the IMO number — names change, IMO doesn't.", fa: "با نام جستجو کنید و شماره‌ی IMO را یادداشت کنید؛ نام عوض می‌شود ولی IMO نه." }
+      tools: [marinetraffic, vesselfinder, myshiptracking]
+    - title: { en: "Ownership and flag history", fa: "سابقه‌ی مالکیت و پرچم" }
+      detail: { en: "Frequent flag or owner changes are typical of sanctions evasion.", fa: "تغییر مکرر پرچم یا مالک، نشانه‌ی رایج دور زدن تحریم است." }
+      tools: [equasis, opensanctions, ofac-search]
+    - title: { en: "Dark activity", fa: "فعالیت تاریک" }
+      detail: { en: "Satellite radar detects ships with AIS off; trackers flag Iranian oil shipments.", fa: "رادار ماهواره‌ای کشتی‌های با AIS خاموش را پیدا می‌کند؛ ردیاب‌ها محموله‌های نفت ایران را مشخص می‌کنند." }
+      tools: [global-fishing-watch, tankertrackers, unitedagainstnucleariran-tankers]
+- id: investigate-company
+  input: company
+  title: { en: "Map a company and its owners", fa: "نقشه‌ی یک شرکت و مالکانش" }
+  summary: { en: "Follow directors and shareholders across registries, leaks and sanctions lists.", fa: "مدیران و سهام‌داران را در ثبت‌ها، اسناد افشاشده و فهرست‌های تحریم دنبال کنید." }
+  steps:
+    - title: { en: "Registry records", fa: "سوابق ثبتی" }
+      detail: { en: "Find registration, directors and addresses. For Iranian firms use local registries.", fa: "ثبت، مدیران و آدرس‌ها را پیدا کنید. برای شرکت‌های ایرانی از منابع داخلی استفاده کنید." }
+      tools: [opencorporates, uk-companies-house, rasmio, rrk, codal]
+    - title: { en: "Sanctions and leaks", fa: "تحریم‌ها و اسناد افشاشده" }
+      detail: { en: "Check the company and every director.", fa: "شرکت و همه‌ی مدیرانش را بررسی کنید." }
+      tools: [opensanctions, ofac-search, icij-offshore, occrp-aleph, iranwatch]
+    - title: { en: "Trade and networks", fa: "تجارت و شبکه‌ها" }
+      detail: { en: "Shipping records and relationship maps show partners.", fa: "سوابق حمل‌ونقل و نقشه‌های ارتباطی شرکا را نشان می‌دهند." }
+      tools: [importyeti, littlesis, gleif]
+- id: investigate-telegram
+  input: telegram
+  title: { en: "Investigate a Telegram channel", fa: "بررسی یک کانال تلگرام" }
+  summary: { en: "Who runs it, how it grows and who it copies from.", fa: "چه کسی آن را اداره می‌کند، چطور رشد می‌کند و از چه کسی کپی می‌کند." }
+  steps:
+    - title: { en: "Read it without an account", fa: "بدون حساب بخوانیدش" }
+      detail: { en: "Open t.me/s/name in the browser to read and search posts.", fa: "t.me/s/نام را در مرورگر باز کنید تا پست‌ها را بخوانید و جستجو کنید." }
+      tools: [telegram-web-preview]
+    - title: { en: "Stats and links", fa: "آمار و ارتباطات" }
+      detail: { en: "Growth spikes suggest bought followers; mention graphs show which channels it reposts.", fa: "جهش ناگهانی رشد یعنی احتمالاً عضو خریداری‌شده؛ نمودار ارجاع نشان می‌دهد از کدام کانال‌ها بازنشر می‌کند." }
+      tools: [tgstat, telemetr]
+    - title: { en: "Search across Telegram", fa: "جستجو در کل تلگرام" }
+      detail: { en: "Find where its content and admins appear elsewhere.", fa: "ببینید محتوا و ادمین‌هایش کجاهای دیگر دیده می‌شوند." }
+      tools: [telegago, lyzem]
+    - title: { en: "Archive it", fa: "آرشیوش کنید" }
+      detail: { en: "For deep analysis, export the whole channel (needs a Telegram API key).", fa: "برای تحلیل عمیق، کل کانال را خروجی بگیرید (نیاز به کلید API تلگرام)." }
+      tools: [telepathy, tg-archive]
+- id: trace-crypto
+  input: crypto
+  title: { en: "Trace a crypto address", fa: "ردیابی یک آدرس رمزارز" }
+  summary: { en: "Follow the money and check whether the address is flagged.", fa: "پول را دنبال کنید و ببینید آدرس پرچم‌گذاری شده یا نه." }
+  steps:
+    - title: { en: "Look up the address", fa: "آدرس را بررسی کنید" }
+      detail: { en: "Bitcoin and Ethereum in Blockchair/Etherscan; USDT is often on Tron.", fa: "بیت‌کوین و اتریوم در Blockchair و Etherscan؛ تتر اغلب روی ترون است." }
+      tools: [blockchair, etherscan, tronscan]
+    - title: { en: "Check reputation", fa: "اعتبار را بررسی کنید" }
+      detail: { en: "Scam reports and sanctions lists.", fa: "گزارش‌های کلاهبرداری و فهرست‌های تحریم." }
+      tools: [chainabuse, opensanctions]
+    - title: { en: "Follow the flow", fa: "جریان پول را دنبال کنید" }
+      detail: { en: "Graph tools show where funds go — usually to an exchange.", fa: "ابزارهای نموداری نشان می‌دهند پول کجا می‌رود؛ معمولاً به یک صرافی." }
+      tools: [breadcrumbs, walletexplorer]

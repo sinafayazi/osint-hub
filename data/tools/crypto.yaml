@@ -1,0 +1,62 @@
+- id: blockchair
+  name: Blockchair
+  url: https://blockchair.com
+  category: crypto
+  cost: freemium
+  api: true
+  inputTypes: [crypto]
+  queryTemplate: https://blockchair.com/search?q={q}
+  description:
+    en: "Explorer for Bitcoin, Ethereum and 40+ chains — look up any address or transaction."
+    fa: "مرورگر بیت‌کوین، اتریوم و بیش از ۴۰ زنجیره؛ هر آدرس یا تراکنش را بررسی کنید."
+- id: etherscan
+  name: Etherscan
+  url: https://etherscan.io
+  category: crypto
+  cost: free
+  api: true
+  inputTypes: [crypto]
+  queryTemplate: https://etherscan.io/search?q={q}
+  description:
+    en: "Ethereum explorer with address labels (exchanges, scams, sanctioned wallets)."
+    fa: "مرورگر اتریوم با برچسب آدرس‌ها (صرافی‌ها، کلاهبرداری‌ها، کیف‌پول‌های تحریمی)."
+- id: tronscan
+  name: Tronscan
+  url: https://tronscan.org
+  category: crypto
+  cost: free
+  inputTypes: [crypto]
+  description:
+    en: "Tron explorer — most USDT transfers in the region move on Tron."
+    fa: "مرورگر ترون؛ بیشتر انتقال‌های تتر در منطقه روی ترون انجام می‌شود."
+- id: breadcrumbs
+  name: Breadcrumbs
+  url: https://www.breadcrumbs.app
+  category: crypto
+  cost: freemium
+  signup: true
+  difficulty: intermediate
+  inputTypes: [crypto]
+  description:
+    en: "Visual graph to follow funds across wallets."
+    fa: "نمودار تصویری برای دنبال کردن پول بین کیف‌پول‌ها."
+- id: walletexplorer
+  name: WalletExplorer
+  url: https://www.walletexplorer.com
+  category: crypto
+  cost: free
+  difficulty: intermediate
+  inputTypes: [crypto]
+  queryTemplate: https://www.walletexplorer.com/?q={q}
+  description:
+    en: "Groups Bitcoin addresses into wallets and labels known services."
+    fa: "آدرس‌های بیت‌کوین را در کیف‌پول‌ها گروه‌بندی و سرویس‌های شناخته‌شده را برچسب می‌زند."
+- id: chainabuse
+  name: Chainabuse
+  url: https://www.chainabuse.com
+  category: crypto
+  cost: free
+  inputTypes: [crypto, domain]
+  description:
+    en: "Community reports of scam and fraud addresses."
+    fa: "گزارش‌های کاربران درباره‌ی آدرس‌های کلاهبرداری."

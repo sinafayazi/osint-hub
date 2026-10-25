@@ -1,0 +1,70 @@
+- id: tor-browser
+  name: Tor Browser
+  url: https://www.torproject.org
+  category: opsec
+  cost: free
+  kind: app
+  description:
+    en: "Browse anonymously and reach .onion sites. Essential when researching from a risky location."
+    fa: "مرور ناشناس و دسترسی به سایت‌های ‎.onion؛ برای تحقیق از یک مکان پرخطر ضروری است."
+- id: tails
+  name: Tails
+  url: https://tails.net
+  category: opsec
+  cost: free
+  kind: app
+  difficulty: intermediate
+  description:
+    en: "Amnesic operating system from a USB stick — leaves no trace on the computer."
+    fa: "سیستم‌عامل فراموش‌کار روی فلش USB که هیچ ردی روی کامپیوتر نمی‌گذارد."
+- id: browserleaks
+  name: BrowserLeaks
+  url: https://browserleaks.com
+  category: opsec
+  cost: free
+  description:
+    en: "Check what your browser reveals — IP, WebRTC leaks, fingerprint."
+    fa: "بررسی اینکه مرورگرتان چه چیزهایی را لو می‌دهد؛ IP، نشت WebRTC و اثر انگشت مرورگر."
+- id: eff-cover-your-tracks
+  name: Cover Your Tracks (EFF)
+  url: https://coveryourtracks.eff.org
+  category: opsec
+  cost: free
+  description:
+    en: "Tests how unique and trackable your browser fingerprint is."
+    fa: "آزمایش اینکه اثر انگشت مرورگر شما چقدر یکتا و قابل ردیابی است."
+- id: ssd-eff
+  name: Surveillance Self-Defense
+  url: https://ssd.eff.org
+  category: opsec
+  cost: free
+  description:
+    en: "EFF's guides to protecting yourself from surveillance, also available in Persian."
+    fa: "راهنمای EFF برای محافظت از خود در برابر نظارت، به فارسی هم موجود است."
+- id: metadata-cleaner
+  name: Metadata Cleaner
+  url: https://metadatacleaner.romainvigier.fr
+  category: opsec
+  cost: free
+  kind: app
+  description:
+    en: "Strips metadata (GPS, device) from photos and documents before you share them."
+    fa: "متادیتا (GPS، دستگاه) را قبل از اشتراک از عکس‌ها و اسناد پاک می‌کند."
+- id: asl19-amnesty
+  name: ASL19 / Digital security for Iranians
+  url: https://asl19.org
+  category: opsec
+  cost: free
+  region: iran
+  description:
+    en: "Digital security and circumvention resources tailored for people in Iran."
+    fa: "منابع امنیت دیجیتال و دور زدن فیلترینگ ویژه‌ی کاربران داخل ایران."
+- id: sock-puppet-guide
+  name: Sock puppet creation guide (OSINT Curious)
+  url: https://osintcurio.us/2018/12/27/the-puppeteer/
+  category: opsec
+  cost: free
+  difficulty: intermediate
+  description:
+    en: "How to build research accounts that don't link back to you."
+    fa: "چطور حساب‌های تحقیقاتی بسازید که به شما وصل نشوند."

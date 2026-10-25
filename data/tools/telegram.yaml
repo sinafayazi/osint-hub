@@ -1,0 +1,70 @@
+- id: tgstat
+  name: TGStat
+  url: https://tgstat.com
+  category: telegram
+  cost: freemium
+  inputTypes: [telegram, keyword]
+  queryTemplate: https://tgstat.com/search?q={q}
+  description:
+    en: "Telegram channel catalogue and analytics, with a strong Iranian/Persian section (tgstat.ir)."
+    fa: "فهرست و آمار کانال‌های تلگرام، با بخش قوی ایرانی و فارسی."
+- id: telemetr
+  name: Telemetr
+  url: https://telemetr.io
+  category: telegram
+  cost: freemium
+  inputTypes: [telegram, keyword]
+  description:
+    en: "Channel stats, growth and mentions — see who reposts whom."
+    fa: "آمار، رشد و ارجاع‌های کانال؛ ببینید چه کسی از چه کسی بازنشر می‌کند."
+- id: telegram-web-preview
+  name: Telegram web preview (t.me/s)
+  url: https://t.me
+  category: telegram
+  cost: free
+  inputTypes: [telegram]
+  queryTemplate: https://t.me/s/{q}
+  description:
+    en: "Read any public channel in the browser without an account — just open t.me/s/channelname."
+    fa: "هر کانال عمومی را بدون حساب در مرورگر بخوانید؛ کافی است t.me/s/نام‌کانال را باز کنید."
+- id: telegago
+  name: Telegago
+  url: https://cse.google.com/cse?cx=006368593537057042503:efxu7xprihg
+  category: telegram
+  cost: free
+  inputTypes: [keyword]
+  description:
+    en: "Google custom search across public Telegram channels and groups."
+    fa: "جستجوی سفارشی گوگل در کانال‌ها و گروه‌های عمومی تلگرام."
+- id: telepathy
+  name: Telepathy
+  url: https://github.com/proseltd/Telepathy-Community
+  category: telegram
+  cost: free
+  kind: cli
+  difficulty: expert
+  inputTypes: [telegram]
+  description:
+    en: "Archives a channel's messages, members and forwards for analysis (needs a Telegram API key)."
+    fa: "پیام‌ها، اعضا و بازنشرهای یک کانال را برای تحلیل آرشیو می‌کند (نیاز به کلید API تلگرام)."
+- id: tg-archive
+  name: tg-archive
+  url: https://github.com/knadh/tg-archive
+  category: telegram
+  cost: free
+  kind: cli
+  difficulty: expert
+  inputTypes: [telegram]
+  description:
+    en: "Exports a Telegram group into a static, searchable website."
+    fa: "یک گروه تلگرام را به یک وب‌سایت ثابت و قابل جستجو تبدیل می‌کند."
+- id: lyzem
+  name: Lyzem
+  url: https://lyzem.com
+  category: telegram
+  cost: free
+  inputTypes: [keyword]
+  queryTemplate: https://lyzem.com/search?q={q}
+  description:
+    en: "Search engine for Telegram messages and channels."
+    fa: "موتور جستجوی پیام‌ها و کانال‌های تلگرام."

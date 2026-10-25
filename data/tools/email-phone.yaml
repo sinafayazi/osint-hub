@@ -1,0 +1,117 @@
+- id: haveibeenpwned
+  name: Have I Been Pwned
+  url: https://haveibeenpwned.com
+  category: email-phone
+  cost: free
+  api: true
+  inputTypes: [email, phone]
+  description:
+    en: "Shows which data breaches an email address appeared in — reveals which services it was used on."
+    fa: "نشان می‌دهد یک ایمیل در کدام نشت‌های داده بوده؛ یعنی در چه سرویس‌هایی استفاده شده."
+  howTo:
+    en: "Enter the email. Each breach listed is a service the address was registered on, with the year."
+    fa: "ایمیل را وارد کنید. هر نشت، سرویسی است که ایمیل در آن ثبت شده بوده، به‌همراه سال."
+- id: epieos
+  name: Epieos
+  url: https://epieos.com
+  category: email-phone
+  cost: freemium
+  inputTypes: [email, phone]
+  description:
+    en: "Finds Google account info, linked services and public profiles from an email or phone number."
+    fa: "از روی ایمیل یا شماره تلفن، اطلاعات حساب گوگل، سرویس‌های متصل و پروفایل‌های عمومی را پیدا می‌کند."
+- id: holehe
+  name: Holehe
+  url: https://github.com/megadose/holehe
+  category: email-phone
+  cost: free
+  kind: cli
+  difficulty: intermediate
+  inputTypes: [email]
+  description:
+    en: "Checks 120+ sites to see if an email is registered, using password-reset flows (no alerts sent)."
+    fa: "با بررسی فرایند بازیابی رمز در بیش از ۱۲۰ سایت، ثبت‌شدن ایمیل را چک می‌کند (بدون ارسال هشدار)."
+- id: hunter
+  name: Hunter.io
+  url: https://hunter.io
+  category: email-phone
+  cost: freemium
+  signup: true
+  api: true
+  inputTypes: [domain, email]
+  description:
+    en: "Finds email addresses at a company domain and their naming pattern; also verifies emails."
+    fa: "ایمیل‌های یک دامنه‌ی شرکتی و الگوی ساخت آن‌ها را پیدا و ایمیل‌ها را تأیید می‌کند."
+- id: emailrep
+  name: EmailRep
+  url: https://emailrep.io
+  category: email-phone
+  cost: freemium
+  api: true
+  inputTypes: [email]
+  description:
+    en: "Reputation score for an email — age, breaches, social profiles and whether it looks disposable."
+    fa: "امتیاز اعتبار ایمیل؛ سن، نشت‌ها، پروفایل‌های اجتماعی و اینکه موقتی به نظر می‌رسد یا نه."
+- id: email-verifier
+  name: Verifalia (free verifier)
+  url: https://verifalia.com/validate-email
+  category: email-phone
+  cost: freemium
+  inputTypes: [email]
+  description:
+    en: "Checks whether a mailbox exists without sending an email."
+    fa: "بدون فرستادن ایمیل بررسی می‌کند که صندوق پستی وجود دارد یا نه."
+- id: phoneinfoga
+  name: PhoneInfoga
+  url: https://github.com/sundowndev/phoneinfoga
+  category: email-phone
+  cost: free
+  kind: cli
+  difficulty: intermediate
+  inputTypes: [phone]
+  description:
+    en: "Gathers country, carrier and line type for a phone number, then runs search-engine footprinting."
+    fa: "کشور، اپراتور و نوع خط یک شماره را پیدا می‌کند و سپس ردپای آن را در موتورهای جستجو می‌گردد."
+- id: numverify
+  name: Numverify
+  url: https://numverify.com
+  category: email-phone
+  cost: freemium
+  signup: true
+  api: true
+  inputTypes: [phone]
+  description:
+    en: "Validates international numbers and returns country, carrier and line type."
+    fa: "شماره‌های بین‌المللی را تأیید و کشور، اپراتور و نوع خط را برمی‌گرداند."
+- id: sync-me
+  name: Sync.me
+  url: https://sync.me
+  category: email-phone
+  cost: freemium
+  inputTypes: [phone]
+  description:
+    en: "Caller-ID lookup showing the name others saved a number under."
+    fa: "شناسایی تماس‌گیرنده؛ نامی که دیگران شماره را با آن ذخیره کرده‌اند."
+- id: ghunt
+  name: GHunt
+  url: https://github.com/mxrch/GHunt
+  category: email-phone
+  cost: free
+  kind: cli
+  difficulty: expert
+  inputTypes: [email]
+  description:
+    en: "Investigates Google accounts from a Gmail address — profile photo, reviews, public calendar and more."
+    fa: "بررسی حساب گوگل از روی آدرس جیمیل؛ عکس پروفایل، نظرات در نقشه، تقویم عمومی و غیره."
+- id: dehashed
+  name: DeHashed
+  url: https://dehashed.com
+  category: email-phone
+  cost: paid
+  signup: true
+  api: true
+  difficulty: expert
+  inputTypes: [email, username, phone, name, domain]
+  description:
+    en: "Search engine over breach data — find what else is linked to an email, username or phone."
+    fa: "موتور جستجو روی داده‌های نشت‌شده؛ پیدا کردن اطلاعات مرتبط با یک ایمیل، نام کاربری یا تلفن."

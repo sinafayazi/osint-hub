@@ -1,0 +1,76 @@
+- id: marinetraffic
+  name: MarineTraffic
+  url: https://www.marinetraffic.com
+  category: maritime
+  cost: freemium
+  inputTypes: [vessel]
+  description:
+    en: "Live ship positions from AIS, port calls and vessel details by name, MMSI or IMO."
+    fa: "موقعیت زنده‌ی کشتی‌ها از AIS، ورود به بنادر و مشخصات کشتی با نام، MMSI یا IMO."
+  howTo:
+    en: "Search the ship name, open its page, and check the past track. Gaps can mean AIS was switched off."
+    fa: "نام کشتی را جستجو و مسیر قبلی را بررسی کنید. فاصله‌ها ممکن است یعنی AIS خاموش شده."
+- id: vesselfinder
+  name: VesselFinder
+  url: https://www.vesselfinder.com
+  category: maritime
+  cost: freemium
+  inputTypes: [vessel]
+  queryTemplate: https://www.vesselfinder.com/vessels?name={q}
+  description:
+    en: "Free AIS ship tracking with vessel photos and particulars."
+    fa: "ردیابی رایگان کشتی با AIS به‌همراه عکس و مشخصات کشتی."
+- id: myshiptracking
+  name: MyShipTracking
+  url: https://www.myshiptracking.com
+  category: maritime
+  cost: free
+  inputTypes: [vessel]
+  queryTemplate: https://www.myshiptracking.com/vessels?name={q}
+  description:
+    en: "Lightweight free AIS map with history of recent positions."
+    fa: "نقشه‌ی سبک و رایگان AIS با تاریخچه‌ی موقعیت‌های اخیر."
+- id: global-fishing-watch
+  name: Global Fishing Watch
+  url: https://globalfishingwatch.org/map
+  category: maritime
+  cost: free
+  difficulty: intermediate
+  description:
+    en: "Vessel activity map that also uses satellite radar to detect \"dark\" ships with AIS off."
+    fa: "نقشه‌ی فعالیت کشتی‌ها که با رادار ماهواره‌ای کشتی‌های «تاریک» با AIS خاموش را هم پیدا می‌کند."
+- id: equasis
+  name: Equasis
+  url: https://www.equasis.org
+  category: maritime
+  cost: free
+  signup: true
+  inputTypes: [vessel]
+  description:
+    en: "Official ship ownership, management, flag history and inspection records by IMO number."
+    fa: "مالکیت رسمی کشتی، شرکت مدیریت، سابقه‌ی پرچم و بازرسی‌ها با شماره‌ی IMO."
+- id: tankertrackers
+  name: TankerTrackers
+  url: https://tankertrackers.com
+  category: maritime
+  cost: paid
+  description:
+    en: "Tracks oil tankers and sanctions-evading shipments, including Iranian crude."
+    fa: "ردیابی نفت‌کش‌ها و محموله‌های دورزننده‌ی تحریم، از جمله نفت ایران."
+- id: unitedagainstnucleariran-tankers
+  name: UANI Tanker Tracker
+  url: https://www.unitedagainstnucleariran.com/tanker-tracker
+  category: maritime
+  cost: free
+  region: iran
+  description:
+    en: "Lists tankers suspected of carrying Iranian oil, with names and IMO numbers."
+    fa: "فهرست نفت‌کش‌های مظنون به حمل نفت ایران، با نام و شماره‌ی IMO."
+- id: submarine-cable-map
+  name: Submarine Cable Map
+  url: https://www.submarinecablemap.com
+  category: maritime
+  cost: free
+  description:
+    en: "Map of undersea internet cables and landing points — context for cable cuts and outages."
+    fa: "نقشه‌ی کابل‌های اینترنت زیردریایی و نقاط فرود؛ برای فهم قطع کابل و قطعی‌ها."

@@ -1,0 +1,62 @@
+- id: wayback
+  name: Wayback Machine
+  url: https://web.archive.org
+  category: archives
+  cost: free
+  api: true
+  inputTypes: [url, domain]
+  queryTemplate: https://web.archive.org/web/*/{q}
+  description:
+    en: "Snapshots of web pages since 1996 — see deleted pages and save evidence."
+    fa: "نسخه‌های ذخیره‌شده‌ی صفحات وب از ۱۹۹۶؛ صفحات حذف‌شده را ببینید و شواهد را ثبت کنید."
+  howTo:
+    en: "Paste a URL to see past versions. Use \"Save Page Now\" to preserve something before it disappears."
+    fa: "لینک را وارد کنید تا نسخه‌های قبلی را ببینید. با «Save Page Now» قبل از حذف ذخیره‌اش کنید."
+- id: archive-today
+  name: archive.today
+  url: https://archive.ph
+  category: archives
+  cost: free
+  inputTypes: [url]
+  queryTemplate: https://archive.ph/newest/{q}
+  description:
+    en: "On-demand page archive that handles social media posts well."
+    fa: "آرشیو صفحات بر اساس درخواست که پست‌های شبکه‌های اجتماعی را خوب ذخیره می‌کند."
+- id: cachedview
+  name: CachedView
+  url: https://cachedview.nl
+  category: archives
+  cost: free
+  inputTypes: [url]
+  description:
+    en: "Checks several caches and archives for a page at once."
+    fa: "هم‌زمان چند کش و آرشیو را برای یک صفحه بررسی می‌کند."
+- id: ghostarchive
+  name: Ghostarchive
+  url: https://ghostarchive.org
+  category: archives
+  cost: free
+  inputTypes: [url, video]
+  description:
+    en: "Archives web pages and YouTube videos."
+    fa: "صفحات وب و ویدیوهای یوتیوب را آرشیو می‌کند."
+- id: commoncrawl
+  name: Common Crawl Index
+  url: https://index.commoncrawl.org
+  category: archives
+  cost: free
+  difficulty: expert
+  inputTypes: [domain]
+  description:
+    en: "Petabytes of crawled web data; query the index for all URLs of a domain."
+    fa: "پتابایت‌ها داده‌ی خزش‌شده‌ی وب؛ همه‌ی لینک‌های یک دامنه را از ایندکس بگیرید."
+- id: hunchly
+  name: Hunchly
+  url: https://www.hunch.ly
+  category: archives
+  cost: paid
+  kind: extension
+  difficulty: intermediate
+  description:
+    en: "Automatically captures every page you visit during an investigation, with hashes for evidence."
+    fa: "هر صفحه‌ای را که در طول تحقیق باز می‌کنید خودکار با هش برای مستندسازی ذخیره می‌کند."

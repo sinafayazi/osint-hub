@@ -1,0 +1,174 @@
+- id: whois-icann
+  name: ICANN Lookup
+  url: https://lookup.icann.org
+  category: domain-ip
+  cost: free
+  inputTypes: [domain]
+  queryTemplate: https://lookup.icann.org/en/lookup?name={q}
+  description:
+    en: "Official registration data (RDAP) for a domain — registrar, dates and sometimes the owner."
+    fa: "اطلاعات رسمی ثبت دامنه (RDAP)؛ ثبت‌کننده، تاریخ‌ها و گاهی مالک."
+- id: whoxy
+  name: Whoxy (reverse WHOIS)
+  url: https://www.whoxy.com
+  category: domain-ip
+  cost: freemium
+  api: true
+  difficulty: intermediate
+  inputTypes: [domain, email, name, company]
+  queryTemplate: https://www.whoxy.com/{q}
+  description:
+    en: "Current and historical WHOIS, plus reverse search to find all domains owned by a name or email."
+    fa: "WHOIS فعلی و تاریخی، به‌همراه جستجوی معکوس برای یافتن همه‌ی دامنه‌های یک نام یا ایمیل."
+- id: viewdns
+  name: ViewDNS.info
+  url: https://viewdns.info
+  category: domain-ip
+  cost: free
+  difficulty: intermediate
+  inputTypes: [domain, ip]
+  queryTemplate: https://viewdns.info/reverseip/?host={q}&t=1
+  description:
+    en: "Swiss-army knife for DNS — reverse IP (other sites on the same server), DNS history, port scan."
+    fa: "جعبه‌ابزار DNS؛ IP معکوس (سایت‌های دیگر روی همان سرور)، تاریخچه‌ی DNS و اسکن پورت."
+- id: securitytrails
+  name: SecurityTrails
+  url: https://securitytrails.com
+  category: domain-ip
+  cost: freemium
+  signup: true
+  api: true
+  difficulty: intermediate
+  inputTypes: [domain, ip]
+  queryTemplate: https://securitytrails.com/domain/{q}/dns
+  description:
+    en: "Historical DNS records and subdomains — find a site's real IP before it moved behind Cloudflare."
+    fa: "سوابق تاریخی DNS و زیردامنه‌ها؛ پیدا کردن IP واقعی سایت قبل از رفتن پشت کلادفلر."
+- id: crtsh
+  name: crt.sh
+  url: https://crt.sh
+  category: domain-ip
+  cost: free
+  difficulty: intermediate
+  inputTypes: [domain]
+  queryTemplate: https://crt.sh/?q={q}
+  description:
+    en: "Certificate Transparency search — reveals subdomains from every TLS certificate ever issued."
+    fa: "جستجو در شفافیت گواهی‌ها؛ زیردامنه‌ها را از روی همه‌ی گواهی‌های TLS صادرشده نشان می‌دهد."
+- id: shodan
+  name: Shodan
+  url: https://www.shodan.io
+  category: domain-ip
+  cost: freemium
+  signup: true
+  api: true
+  difficulty: intermediate
+  inputTypes: [ip, domain, keyword]
+  queryTemplate: https://www.shodan.io/search?query={q}
+  description:
+    en: "Search engine for internet-connected devices — open ports, cameras, industrial systems, banners."
+    fa: "موتور جستجوی دستگاه‌های متصل به اینترنت؛ پورت‌های باز، دوربین‌ها، سیستم‌های صنعتی."
+- id: censys
+  name: Censys Search
+  url: https://search.censys.io
+  category: domain-ip
+  cost: freemium
+  signup: true
+  api: true
+  difficulty: intermediate
+  inputTypes: [ip, domain]
+  queryTemplate: https://search.censys.io/search?resource=hosts&q={q}
+  description:
+    en: "Internet-wide scan data on hosts and certificates; great for mapping infrastructure."
+    fa: "داده‌ی اسکن کل اینترنت روی میزبان‌ها و گواهی‌ها؛ عالی برای نقشه‌برداری زیرساخت."
+- id: ipinfo
+  name: IPinfo
+  url: https://ipinfo.io
+  category: domain-ip
+  cost: freemium
+  api: true
+  inputTypes: [ip]
+  queryTemplate: https://ipinfo.io/{q}
+  description:
+    en: "Location, ISP/ASN and hosting/VPN detection for an IP address."
+    fa: "موقعیت، ISP/ASN و تشخیص هاستینگ یا VPN برای یک آدرس IP."
+- id: bgp-he
+  name: Hurricane Electric BGP Toolkit
+  url: https://bgp.he.net
+  category: domain-ip
+  cost: free
+  difficulty: intermediate
+  inputTypes: [ip, domain, company]
+  queryTemplate: https://bgp.he.net/search?search%5Bsearch%5D={q}
+  description:
+    en: "Who owns an IP range (ASN), its prefixes and peers — key for mapping networks of a country or company."
+    fa: "مالک یک بازه‌ی IP (ASN)، پیشوندها و همتاهایش؛ برای نقشه‌ی شبکه‌ی یک کشور یا شرکت کلیدی است."
+- id: urlscan
+  name: urlscan.io
+  url: https://urlscan.io
+  category: domain-ip
+  cost: freemium
+  api: true
+  inputTypes: [url, domain, ip]
+  queryTemplate: https://urlscan.io/search/#{q}
+  description:
+    en: "Safely visits a URL and records screenshots, requests, IPs and trackers — ideal for suspicious links."
+    fa: "یک لینک را با امنیت باز می‌کند و اسکرین‌شات، درخواست‌ها، IPها و ردیاب‌ها را ثبت می‌کند."
+- id: virustotal
+  name: VirusTotal
+  url: https://www.virustotal.com
+  category: domain-ip
+  cost: freemium
+  api: true
+  inputTypes: [url, domain, ip]
+  queryTemplate: https://www.virustotal.com/gui/search/{q}
+  description:
+    en: "Scans URLs, domains, IPs and files with 70+ security engines and shows relations between them."
+    fa: "لینک، دامنه، IP و فایل را با بیش از ۷۰ موتور امنیتی بررسی و ارتباط‌هایشان را نشان می‌دهد."
+- id: builtwith
+  name: BuiltWith
+  url: https://builtwith.com
+  category: domain-ip
+  cost: freemium
+  inputTypes: [domain]
+  queryTemplate: https://builtwith.com/{q}
+  description:
+    en: "Technologies a site uses, including analytics IDs that can link sites with the same owner."
+    fa: "فناوری‌های یک سایت، از جمله شناسه‌های آنالیتیکس که سایت‌های یک مالک را به هم وصل می‌کند."
+- id: dnsdumpster
+  name: DNSDumpster
+  url: https://dnsdumpster.com
+  category: domain-ip
+  cost: free
+  difficulty: intermediate
+  inputTypes: [domain]
+  description:
+    en: "Maps a domain's DNS, mail servers and subdomains into a visual graph."
+    fa: "DNS، سرورهای ایمیل و زیردامنه‌های یک دامنه را به‌صورت نمودار نشان می‌دهد."
+- id: dnslytics
+  name: DNSlytics
+  url: https://dnslytics.com
+  category: domain-ip
+  cost: freemium
+  difficulty: intermediate
+  inputTypes: [domain, ip]
+  description:
+    en: "Reverse lookups by IP, Google Analytics/AdSense ID and nameserver to find connected sites."
+    fa: "جستجوی معکوس با IP، شناسه‌ی آنالیتیکس/ادسنس و نیم‌سرور برای پیدا کردن سایت‌های مرتبط."
+- id: ioda
+  name: IODA (Internet Outage Detection)
+  url: https://ioda.inetintel.cc.gatech.edu
+  category: domain-ip
+  cost: free
+  region: global
+  description:
+    en: "Detects country- and region-level internet outages in near real time — essential during shutdowns."
+    fa: "قطعی اینترنت در سطح کشور و منطقه را تقریباً زنده تشخیص می‌دهد؛ در زمان قطعی‌ها ضروری است."
+- id: cloudflare-radar
+  name: Cloudflare Radar
+  url: https://radar.cloudflare.com
+  category: domain-ip
+  cost: free
+  description:
+    en: "Internet traffic trends, outages and attacks by country, plus domain rankings."
+    fa: "روند ترافیک اینترنت، قطعی‌ها و حملات به تفکیک کشور، به‌همراه رتبه‌بندی دامنه‌ها."

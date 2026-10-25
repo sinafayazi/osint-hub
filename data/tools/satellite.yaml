@@ -1,0 +1,90 @@
+- id: sentinel-eo-browser
+  name: Copernicus Browser (Sentinel)
+  url: https://browser.dataspace.copernicus.eu
+  category: satellite
+  cost: free
+  signup: true
+  difficulty: intermediate
+  inputTypes: [coordinates]
+  description:
+    en: "Free Sentinel-1/2 imagery every few days for anywhere on Earth — watch changes at a site over time."
+    fa: "تصاویر رایگان سنتینل ۱ و ۲ هر چند روز برای هر نقطه‌ی زمین؛ تغییرات یک محل را در طول زمان ببینید."
+  howTo:
+    en: "Search a place, pick Sentinel-2 L2A, set max cloud cover to ~20% and compare dates side by side."
+    fa: "مکان را جستجو کنید، Sentinel-2 L2A را انتخاب کنید، ابر را حداکثر ۲۰٪ بگذارید و تاریخ‌ها را مقایسه کنید."
+- id: nasa-worldview
+  name: NASA Worldview
+  url: https://worldview.earthdata.nasa.gov
+  category: satellite
+  cost: free
+  description:
+    en: "Daily global satellite imagery and layers (fires, smoke, night lights) going back decades."
+    fa: "تصاویر ماهواره‌ای روزانه‌ی کل جهان و لایه‌ها (آتش، دود، نور شب) از چند دهه پیش."
+- id: nasa-firms
+  name: NASA FIRMS
+  url: https://firms.modaps.eosdis.nasa.gov/map/
+  category: satellite
+  cost: free
+  api: true
+  description:
+    en: "Near-real-time fire and heat detections — often the first sign of strikes, explosions or refinery fires."
+    fa: "شناسایی آتش و گرما تقریباً زنده؛ اغلب اولین نشانه‌ی حمله، انفجار یا آتش‌سوزی پالایشگاه."
+- id: planet-explorer
+  name: Planet Explorer
+  url: https://www.planet.com/explorer/
+  category: satellite
+  cost: paid
+  signup: true
+  difficulty: expert
+  description:
+    en: "Daily 3–5m imagery of the whole planet; free access exists for researchers and journalists."
+    fa: "تصاویر روزانه با وضوح ۳ تا ۵ متر از کل زمین؛ برای محققان و خبرنگاران دسترسی رایگان هم هست."
+- id: maxar-opendata
+  name: Maxar Open Data
+  url: https://www.maxar.com/open-data
+  category: satellite
+  cost: free
+  description:
+    en: "Free high-resolution imagery released for disasters and crises."
+    fa: "تصاویر رایگان با وضوح بالا که برای بلایا و بحران‌ها منتشر می‌شود."
+- id: soar
+  name: Soar.earth
+  url: https://soar.earth
+  category: satellite
+  cost: freemium
+  description:
+    en: "Browse and compare satellite and drone imagery, including recent high-res captures."
+    fa: "مرور و مقایسه‌ی تصاویر ماهواره‌ای و پهپادی، از جمله تصاویر جدید با وضوح بالا."
+- id: zoom-earth
+  name: Zoom Earth
+  url: https://zoom.earth
+  category: satellite
+  cost: free
+  description:
+    en: "Live weather satellite imagery, fires and storms — easy for beginners."
+    fa: "تصاویر ماهواره‌ای زنده‌ی هوا، آتش‌سوزی و طوفان؛ برای مبتدی‌ها ساده است."
+- id: sentinel-hub-playground
+  name: EO Browser custom scripts
+  url: https://custom-scripts.sentinel-hub.com
+  category: satellite
+  cost: free
+  difficulty: expert
+  description:
+    en: "Ready-made band combinations (burn scars, moisture, SWIR) to reveal what true colour can't."
+    fa: "ترکیب باندهای آماده (ردپای آتش، رطوبت، SWIR) برای دیدن چیزهایی که رنگ طبیعی نشان نمی‌دهد."
+- id: earth-engine-timelapse
+  name: Google Earth Timelapse
+  url: https://earthengine.google.com/timelapse/
+  category: satellite
+  cost: free
+  description:
+    en: "Decades of yearly imagery as a timelapse — see bases and cities grow."
+    fa: "تصاویر سالانه‌ی چند دهه به‌صورت تایم‌لپس؛ رشد پایگاه‌ها و شهرها را ببینید."
+- id: gpsjam
+  name: GPSJam
+  url: https://gpsjam.org
+  category: satellite
+  cost: free
+  description:
+    en: "Daily map of GPS interference from aircraft data — shows jamming around conflict zones, including Iran and the Gulf."
+    fa: "نقشه‌ی روزانه‌ی اختلال GPS از روی داده‌ی هواپیماها؛ پارازیت اطراف مناطق درگیری از جمله ایران و خلیج فارس."

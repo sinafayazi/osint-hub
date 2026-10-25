@@ -1,0 +1,107 @@
+- id: opencorporates
+  name: OpenCorporates
+  url: https://opencorporates.com
+  category: companies
+  cost: freemium
+  api: true
+  inputTypes: [company, name]
+  queryTemplate: https://opencorporates.com/companies?q={q}
+  description:
+    en: "The largest open database of companies — 200M+ entities from 140+ registries."
+    fa: "بزرگ‌ترین پایگاه داده‌ی باز شرکت‌ها؛ بیش از ۲۰۰ میلیون شرکت از ۱۴۰ ثبت رسمی."
+  howTo:
+    en: "Search the company name, then open officers to find directors, and search those names for other companies."
+    fa: "نام شرکت را جستجو کنید، مدیران را ببینید و نام آن‌ها را برای پیدا کردن شرکت‌های دیگر جستجو کنید."
+- id: opensanctions
+  name: OpenSanctions
+  url: https://www.opensanctions.org
+  category: companies
+  cost: freemium
+  api: true
+  inputTypes: [company, name, vessel, crypto]
+  queryTemplate: https://www.opensanctions.org/search/?q={q}
+  description:
+    en: "Sanctions lists, politically exposed persons and criminal watchlists merged into one search — strong Iran coverage."
+    fa: "فهرست‌های تحریم، افراد سیاسی و فهرست‌های تحت نظر در یک جستجو؛ پوشش قوی برای ایران."
+- id: icij-offshore
+  name: ICIJ Offshore Leaks
+  url: https://offshoreleaks.icij.org
+  category: companies
+  cost: free
+  inputTypes: [company, name]
+  queryTemplate: https://offshoreleaks.icij.org/search?q={q}
+  description:
+    en: "Panama, Paradise and Pandora Papers entities — offshore companies and their owners."
+    fa: "نهادهای اسناد پاناما، پارادایس و پاندورا؛ شرکت‌های فراساحلی و مالکانشان."
+- id: occrp-aleph
+  name: OCCRP Aleph
+  url: https://aleph.occrp.org
+  category: companies
+  cost: free
+  signup: true
+  difficulty: intermediate
+  inputTypes: [company, name]
+  queryTemplate: https://aleph.occrp.org/search?q={q}
+  description:
+    en: "Billions of leaked and public records (company registries, court files) for investigative journalists."
+    fa: "میلیاردها سند افشاشده و عمومی (ثبت شرکت‌ها، پرونده‌های دادگاه) برای روزنامه‌نگاران تحقیقی."
+- id: uk-companies-house
+  name: UK Companies House
+  url: https://find-and-update.company-information.service.gov.uk
+  category: companies
+  cost: free
+  api: true
+  inputTypes: [company, name]
+  queryTemplate: https://find-and-update.company-information.service.gov.uk/search?q={q}
+  description:
+    en: "Free UK company filings, directors and beneficial owners."
+    fa: "اسناد ثبتی رایگان شرکت‌های بریتانیا، مدیران و مالکان ذی‌نفع."
+- id: sec-edgar
+  name: SEC EDGAR
+  url: https://www.sec.gov/edgar/search/
+  category: companies
+  cost: free
+  api: true
+  inputTypes: [company, name]
+  queryTemplate: https://efts.sec.gov/LATEST/search-index?q={q}
+  description:
+    en: "US public company filings — full-text search across annual reports and disclosures."
+    fa: "اسناد شرکت‌های سهامی عام آمریکا؛ جستجوی متنی در گزارش‌های سالانه و افشاها."
+- id: ofac-search
+  name: OFAC Sanctions Search
+  url: https://sanctionssearch.ofac.treas.gov
+  category: companies
+  cost: free
+  inputTypes: [company, name, vessel]
+  description:
+    en: "Official US Treasury sanctions list search (SDN), including Iranian entities and vessels."
+    fa: "جستجوی رسمی فهرست تحریم خزانه‌داری آمریکا (SDN)، شامل نهادها و کشتی‌های ایرانی."
+- id: littlesis
+  name: LittleSis
+  url: https://littlesis.org
+  category: companies
+  cost: free
+  inputTypes: [name, company]
+  queryTemplate: https://littlesis.org/search?q={q}
+  description:
+    en: "Map of connections between powerful people and organisations."
+    fa: "نقشه‌ی ارتباط بین افراد و سازمان‌های قدرتمند."
+- id: importyeti
+  name: ImportYeti
+  url: https://www.importyeti.com
+  category: companies
+  cost: free
+  inputTypes: [company]
+  description:
+    en: "US customs bill-of-lading data — see who a company ships with."
+    fa: "داده‌ی گمرکی بارنامه‌های آمریکا؛ ببینید یک شرکت با چه کسانی کالا جابه‌جا می‌کند."
+- id: gleif
+  name: GLEIF LEI Search
+  url: https://search.gleif.org
+  category: companies
+  cost: free
+  api: true
+  inputTypes: [company]
+  description:
+    en: "Legal Entity Identifiers with parent/child ownership relationships."
+    fa: "شناسه‌های اشخاص حقوقی به‌همراه روابط مالکیت شرکت مادر و زیرمجموعه."

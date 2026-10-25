@@ -1,0 +1,85 @@
+- id: whatsmyname
+  name: WhatsMyName
+  url: https://whatsmyname.app
+  category: username
+  cost: free
+  inputTypes: [username]
+  queryTemplate: https://whatsmyname.app/?q={q}
+  description:
+    en: "Checks a username across 600+ sites in your browser and lists where accounts exist."
+    fa: "یک نام کاربری را در بیش از ۶۰۰ سایت بررسی می‌کند و نشان می‌دهد کجا حساب وجود دارد."
+  howTo:
+    en: "Type the username and wait for the list to fill. Always open the hits — some are false positives."
+    fa: "نام کاربری را وارد کنید و صبر کنید فهرست کامل شود. نتایج را باز کنید؛ برخی اشتباه‌اند."
+- id: sherlock
+  name: Sherlock
+  url: https://github.com/sherlock-project/sherlock
+  category: username
+  cost: free
+  kind: cli
+  difficulty: intermediate
+  inputTypes: [username]
+  description:
+    en: "Command-line tool that hunts a username across hundreds of social networks."
+    fa: "ابزار خط فرمان که یک نام کاربری را در صدها شبکه‌ی اجتماعی جستجو می‌کند."
+- id: maigret
+  name: Maigret
+  url: https://github.com/soxoj/maigret
+  category: username
+  cost: free
+  kind: cli
+  difficulty: intermediate
+  inputTypes: [username]
+  description:
+    en: "Sherlock fork that checks 3,000+ sites and builds a report with extracted profile data."
+    fa: "نسخه‌ی پیشرفته‌ی شرلوک که بیش از ۳۰۰۰ سایت را بررسی و گزارشی با اطلاعات پروفایل تهیه می‌کند."
+- id: namechk
+  name: Namechk
+  url: https://namechk.com
+  category: username
+  cost: free
+  inputTypes: [username]
+  description:
+    en: "Quick availability check for a username across popular platforms and domains."
+    fa: "بررسی سریع وجود یک نام کاربری در پلتفرم‌ها و دامنه‌های پرکاربرد."
+- id: instantusername
+  name: Instant Username Search
+  url: https://instantusername.com
+  category: username
+  cost: free
+  inputTypes: [username]
+  queryTemplate: https://instantusername.com/?q={q}
+  description:
+    en: "Live check of a username on 100+ sites as you type."
+    fa: "بررسی زنده‌ی نام کاربری در بیش از ۱۰۰ سایت هم‌زمان با تایپ."
+- id: user-searcher
+  name: User Searcher
+  url: https://www.user-searcher.com
+  category: username
+  cost: free
+  inputTypes: [username]
+  description:
+    en: "Searches 2,000+ sites for a username, including many niche forums."
+    fa: "یک نام کاربری را در بیش از ۲۰۰۰ سایت، از جمله انجمن‌های تخصصی، جستجو می‌کند."
+- id: socialscan
+  name: socialscan
+  url: https://github.com/iojw/socialscan
+  category: username
+  cost: free
+  kind: cli
+  difficulty: intermediate
+  inputTypes: [username, email]
+  description:
+    en: "Accurately checks whether a username or email is registered on major platforms."
+    fa: "به‌دقت بررسی می‌کند که یک نام کاربری یا ایمیل در پلتفرم‌های بزرگ ثبت شده یا نه."
+- id: blackbird
+  name: Blackbird
+  url: https://github.com/p1ngul1n0/blackbird
+  category: username
+  cost: free
+  kind: cli
+  difficulty: intermediate
+  inputTypes: [username, email]
+  description:
+    en: "Fast username and email search across 600+ sites with PDF/CSV export."
+    fa: "جستجوی سریع نام کاربری و ایمیل در بیش از ۶۰۰ سایت با خروجی PDF و CSV."
