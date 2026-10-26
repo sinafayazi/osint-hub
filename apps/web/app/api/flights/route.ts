@@ -29,7 +29,9 @@ export async function GET(req: Request) {
     const [w, s, e, n] = ["w", "s", "e", "n"].map((k) => Number(p.get(k)));
     if ([w, s, e, n].some((v) => !Number.isFinite(v))) return Response.json({ error: "bbox required" }, { status: 400 });
     const f = parseFilters(p);
-    const latPad = PAD_DEG, lonPad = Math.min(10, PAD_DEG / Math.max(0.2, Math.cos((((s + n) / 2) * Math.PI) / 180)));
+    // fetched live, nothing is drawn ahead of its position: no padding, so zoomed-in views stay small enough for adsb.lol/adsb.fi
+    const pad = DIRECT ? 0 : PAD_DEG;
+    const latPad = pad, lonPad = Math.min(10, pad / Math.max(0.2, Math.cos((((s + n) / 2) * Math.PI) / 180)));
     const all = (DIRECT ? await inBoxDirect(w - lonPad, s - latPad, e + lonPad, n + latPad) : (await liveAircraftInBox(w - lonPad, s - latPad, e + lonPad, n + latPad)).map(fromRow))
       .filter((a) => inBox(a.lat, a.lon, w, s, e, n, VIEW_MARGIN_DEG));
     return Response.json(flightsView(all, f));
