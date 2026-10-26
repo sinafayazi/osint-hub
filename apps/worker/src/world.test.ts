@@ -20,13 +20,13 @@ describe("world (GDELT)", () => {
     const s = stamps(Date.parse("2026-10-21T12:07:00Z"), 1);
     expect(s).toEqual(["20261021120000", "20261021114500", "20261021113000", "20261021111500"]);
   });
-  it("merges the same event at the same place and day, adding counts and keeping one link per site", () => {
+  it("merges the same event at the same place and day, adding counts and keeping one link per site", async () => {
     const r = { day: "2026-10-21", kind: "clash" as const, code: "193", lat: 15.5881, lon: 32.5342, place: "Khartoum, Sudan", country: "SU",
       actor1: "SUDAN", actor2: "RSF", mentions: 4, sources: 2, articles: 4, precise: true };
-    storeWorld([{ ...r, url: "https://a.com/x" }, { ...r, url: "https://a.com/y" }, { ...r, url: "https://b.org/z", lat: 15.5879 }], "2026-10-21T12:00:00Z");
-    const [e] = worldEvents("2026-10-20", 1);
+    await storeWorld([{ ...r, url: "https://a.com/x" }, { ...r, url: "https://a.com/y" }, { ...r, url: "https://b.org/z", lat: 15.5879 }], "2026-10-21T12:00:00Z");
+    const [e] = await worldEvents("2026-10-20", 1);
     expect(e).toMatchObject({ kind: "clash", articles: 12, mentions: 12 });
     expect(JSON.parse(e.urls)).toEqual(["https://a.com/x", "https://b.org/z"]);
-    expect(worldEvents("2026-10-20", 13)).toHaveLength(0);
+    expect(await worldEvents("2026-10-20", 13)).toHaveLength(0);
   });
 });

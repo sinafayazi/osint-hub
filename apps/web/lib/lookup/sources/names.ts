@@ -10,7 +10,7 @@ const hitItem = (h: SanctionHit): Item => ({
 });
 
 export const nameSanctions: Source = { id: "name.sanctions", async run(q) {
-  const hits = searchSanctions(q);
+  const hits = await searchSanctions(q);
   return {
     found: hits.length > 0, items: hits.map(hitItem), raw: hits,
     headline: hits.length
@@ -36,7 +36,7 @@ export const nameCompanies: Source = { id: "name.companies", async run(q) {
 }};
 
 export const cryptoSanctions: Source = { id: "crypto.sanctions", async run(q) {
-  const hits = sanctionsByIdentifier(q.trim());
+  const hits = await sanctionsByIdentifier(q.trim());
   return {
     found: hits.length > 0, items: hits.map(hitItem), raw: hits,
     headline: hits.length ? tx("⚠ This exact address is on a sanctions list.", "⚠ همین آدرس در فهرست تحریم است.")

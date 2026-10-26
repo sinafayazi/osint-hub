@@ -95,6 +95,6 @@ docker compose start web worker
 | See what the worker is doing | `docker compose logs -f worker` |
 | Update after changes | rsync again from the Mac, then `docker compose up -d --build` |
 | Restart | `docker compose restart` |
-| Back up the database | `docker compose exec web node -e "require('better-sqlite3')('/data/osint.sqlite').backup('/data/backup.sqlite')"` then `docker compose cp web:/data/backup.sqlite .` |
+| Back up the database | `docker compose stop worker && docker compose cp web:/data/osint.sqlite ./backup.sqlite && docker compose start worker` |
 
 Keys go in `.env` (see `.env.example`): `OPENSKY_CLIENT_ID/SECRET` for worldwide aircraft every ~90 s, `FIRMS_MAP_KEY` for fires, `AISSTREAM_API_KEY` for ships, `ANTHROPIC_API_KEY` for reading Telegram posts. After editing `.env`: `docker compose up -d`.

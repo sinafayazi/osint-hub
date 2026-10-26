@@ -1,0 +1,50 @@
+# Scheduled data jobs for hosting without the long-running worker (Vercel + Turso).
+# Repo secrets: TURSO_DATABASE_URL, TURSO_AUTH_TOKEN; optional OPENSKY_CLIENT_ID/SECRET, ANTHROPIC_API_KEY.
+# Every 2 hours keeps a private repo inside GitHub's free 2,000 minutes a month; a public repo can run hourly.
+name: jobs
+on:
+  schedule:
+    - cron: "17 */2 * * *"  # Telegram events, world events, GPS jamming
+    - cron: "41 3 * * *"    # satellites, link check
+    - cron: "11 4 * * 1"    # sanctions
+    - cron: "31 5 1 * *"    # ports, aircraft registrations
+  workflow_dispatch:
+    inputs:
+      jobs: { description: "Worker commands, space-separated", required: true, default: "ingest world jam" }
+concurrency: { group: jobs, cancel-in-progress: false }
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      TURSO_DATABASE_URL: ${{ secrets.TURSO_DATABASE_URL }}
+      TURSO_AUTH_TOKEN: ${{ secrets.TURSO_AUTH_TOKEN }}
+      OPENSKY_CLIENT_ID: ${{ secrets.OPENSKY_CLIENT_ID }}
+      OPENSKY_CLIENT_SECRET: ${{ secrets.OPENSKY_CLIENT_SECRET }}
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      SKY_SWEEP: middleeast
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: pnpm }
+      - run: pnpm install --frozen-lockfile --filter worker...
+      - name: Run
+        env:
+          PICK: ${{ inputs.jobs || github.event.schedule }}
+        run: |
+          case "$PICK" in
+            "17 */2 * * *") jobs="ingest world jam" ;;
+            "41 3 * * *")   jobs="satellites links" ;;
+            "11 4 * * 1")   jobs="sanctions" ;;
+            "31 5 1 * *")   jobs="ports aircraft-db" ;;
+            *)              jobs="$PICK" ;;
+          esac
+          status=0
+          for j in $jobs; do
+            case "$j" in ingest|world|jam|satellites|links|sanctions|ports|aircraft-db) ;; *) echo "unknown job $j"; exit 1 ;; esac
+            echo "::group::$j"
+            pnpm --filter worker exec tsx src/main.ts "$j" || status=1
+            echo "::endgroup::"
+          done
+          exit $status

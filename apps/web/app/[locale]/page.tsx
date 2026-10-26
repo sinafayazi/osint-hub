@@ -23,9 +23,9 @@ const TOOL_INPUT: Record<LookupType, InputType[]> = {
 };
 
 /** Outside sites that take this value in their address: the ones we can't query from here */
-function elsewhere(q: string, type: LookupType) {
+async function elsewhere(q: string, type: LookupType) {
   const want = TOOL_INPUT[type];
-  return toolViews().filter((x) => x.queryTemplate && x.inputTypes.some((i) => want.includes(i)) && (x.status?.ok ?? true))
+  return (await toolViews()).filter((x) => x.queryTemplate && x.inputTypes.some((i) => want.includes(i)) && (x.status?.ok ?? true))
     .slice(0, 20).map((x) => ({ name: x.name, url: fillTemplate(x.queryTemplate!, q) }));
 }
 
@@ -60,7 +60,7 @@ export default async function Home({ params, searchParams }: {
     return (
       <div className="flex flex-col gap-6">
         <InvestigateBox key={`${q}:${type}`} t={t} locale={locale} q={q} type={type} />
-        <InvestigateResults key={`r:${q}:${type}`} q={q} type={type} t={t} locale={locale} more={elsewhere(q, type)}
+        <InvestigateResults key={`r:${q}:${type}`} q={q} type={type} t={t} locale={locale} more={await elsewhere(q, type)}
           keys={["HIBP_API_KEY", "ETHERSCAN_API_KEY"].filter((k) => process.env[k])} />
       </div>
     );
@@ -70,9 +70,10 @@ export default async function Home({ params, searchParams }: {
   let stats = { aircraft: 0, military: 0, worldToday: 0 }, jammed = 0;
   let world: { key: string; kind: WorldKind; title: string; place: string; articles: number; lat: number; lon: number }[] = [];
   try {
-    stats = liveStats();
-    jammed = jamCells(new Date(Date.now() - 5 * 3_600_000).toISOString().slice(0, 13)).filter((c) => c.total >= 5 && c.bad / c.total >= 0.1).length;
-    world = worldEvents(new Date().toISOString().slice(0, 10), 10, 60).filter((e) => gdeltKind(e.code)).slice(0, 6).map((e) => ({
+    let jam, events;
+    [stats, jam, events] = await Promise.all([liveStats(), jamCells(new Date(Date.now() - 5 * 3_600_000).toISOString().slice(0, 13)), worldEvents(new Date().toISOString().slice(0, 10), 10, 60)]);
+    jammed = jam.filter((c) => c.total >= 5 && c.bad / c.total >= 0.1).length;
+    world = events.filter((e) => gdeltKind(e.code)).slice(0, 6).map((e) => ({
       key: e.key, kind: e.kind as WorldKind, title: titleFromUrl((JSON.parse(e.urls) as string[])[0] ?? ""), place: e.place, articles: e.articles, lat: e.lat, lon: e.lon,
     }));
   } catch { /* no database yet */ }

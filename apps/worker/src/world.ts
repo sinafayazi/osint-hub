@@ -1,5 +1,5 @@
 import { inflateRawSync } from "node:zlib";
-import { getDb } from "@osint/db";
+import { all, run, batch, batchChunked } from "@osint/db";
 import { parseGdelt, type WorldRow } from "@osint/schema/world";
 
 // GDELT 2.0 publishes a new events file every 15 minutes (free, no key)
@@ -29,26 +29,30 @@ export function stamps(now: number, hours: number): string[] {
 const host = (u: string) => { try { return new URL(u).hostname; } catch { return ""; } };
 
 /** Merge a file's rows into world_events: one row per day, kind and place, with counts added up */
-export function storeWorld(rows: WorldRow[], seenAt: string) {
-  const db = getDb();
-  const get = db.prepare("SELECT urls, actors FROM world_events WHERE key = ?");
-  const ins = db.prepare(`INSERT INTO world_events (key, day, kind, code, lat, lon, place, country, actors, mentions, sources, articles, urls, precise, first_seen, last_seen)
-    VALUES (@key, @day, @kind, @code, @lat, @lon, @place, @country, @actors, @mentions, @sources, @articles, @urls, @precise, @seenAt, @seenAt)
-    ON CONFLICT(key) DO UPDATE SET mentions = mentions + @mentions, sources = sources + @sources, articles = articles + @articles,
-      urls = @urls, actors = @actors, last_seen = @seenAt`);
-  // immediate: take the write lock up front; a read-then-write transaction fails at once (no waiting) if another process wrote meanwhile
-  db.transaction(() => {
-    for (const r of rows) {
-      const key = `${r.day}|${r.kind}|${r.lat.toFixed(2)},${r.lon.toFixed(2)}`;
-      const prev = get.get(key) as { urls: string; actors: string } | undefined;
-      // up to five links, one per news site
-      const urls: string[] = prev ? JSON.parse(prev.urls) : [];
-      if (r.url && urls.length < MAX_URLS && !urls.some((u) => host(u) === host(r.url))) urls.push(r.url);
-      const actors = new Set<string>(prev ? JSON.parse(prev.actors) : []);
-      for (const a of [r.actor1, r.actor2]) if (a && actors.size < 6) actors.add(a);
-      ins.run({ ...r, key, urls: JSON.stringify(urls), actors: JSON.stringify([...actors]), precise: r.precise ? 1 : 0, seenAt });
-    }
-  }).immediate();
+export async function storeWorld(rows: WorldRow[], seenAt: string) {
+  if (!rows.length) return;
+  const keyOf = (r: WorldRow) => `${r.day}|${r.kind}|${r.lat.toFixed(2)},${r.lon.toFixed(2)}`;
+  // what's stored for these keys, read once; then merged in memory (a file can repeat a key)
+  const prev = new Map((await all<{ key: string; urls: string; actors: string }>(
+    "SELECT key, urls, actors FROM world_events WHERE key IN (SELECT value FROM json_each(?))", [JSON.stringify([...new Set(rows.map(keyOf))])]))
+    .map((p) => [p.key, { urls: JSON.parse(p.urls) as string[], actors: new Set<string>(JSON.parse(p.actors)) }]));
+  const UPSERT = `INSERT INTO world_events (key, day, kind, code, lat, lon, place, country, actors, mentions, sources, articles, urls, precise, first_seen, last_seen)
+    VALUES (:key, :day, :kind, :code, :lat, :lon, :place, :country, :actors, :mentions, :sources, :articles, :urls, :precise, :seenAt, :seenAt)
+    ON CONFLICT(key) DO UPDATE SET mentions = mentions + :mentions, sources = sources + :sources, articles = articles + :articles,
+      urls = :urls, actors = :actors, last_seen = :seenAt`;
+  await batchChunked(rows.map((r) => {
+    const key = keyOf(r);
+    const p = prev.get(key) ?? { urls: [], actors: new Set<string>() };
+    prev.set(key, p);
+    // up to five links, one per news site
+    if (r.url && p.urls.length < MAX_URLS && !p.urls.some((u) => host(u) === host(r.url))) p.urls.push(r.url);
+    for (const a of [r.actor1, r.actor2]) if (a && p.actors.size < 6) p.actors.add(a);
+    return { sql: UPSERT, args: {
+      key, day: r.day, kind: r.kind, code: r.code, lat: r.lat, lon: r.lon, place: r.place, country: r.country,
+      mentions: r.mentions, sources: r.sources, articles: r.articles, urls: JSON.stringify(p.urls), actors: JSON.stringify([...p.actors]),
+      precise: r.precise ? 1 : 0, seenAt,
+    } };
+  }));
 }
 
 async function processFile(stamp: string): Promise<number> {
@@ -58,25 +62,22 @@ async function processFile(stamp: string): Promise<number> {
   if (!res.ok) throw new Error(`GDELT HTTP ${res.status}`);
   const text = unzipFirst(Buffer.from(await res.arrayBuffer())).toString("utf8");
   const rows = text.split("\n").map((l) => parseGdelt(l.split("\t"))).filter((r): r is WorldRow => !!r);
-  storeWorld(rows, new Date().toISOString());
+  await storeWorld(rows, new Date().toISOString());
   return rows.length;
 }
 
 /** Fetch every 15-minute file of the last 24 h we haven't processed yet, then drop old events */
 export async function updateWorld(log = console.log) {
-  const db = getDb();
-  const done = db.prepare("SELECT 1 FROM world_files WHERE name = ?");
-  const mark = db.prepare("INSERT OR IGNORE INTO world_files (name, at) VALUES (?, ?)");
+  const done = new Set((await all<{ name: string }>("SELECT name FROM world_files")).map((r) => r.name));
   let files = 0, events = 0;
   // the newest file appears a few minutes after its quarter-hour: start one step back
   for (const s of stamps(Date.now() - 5 * 60_000, 24)) {
-    if (done.get(s)) continue;
+    if (done.has(s)) continue;
     events += await processFile(s);
-    mark.run(s, new Date().toISOString());
+    await run("INSERT OR IGNORE INTO world_files (name, at) VALUES (?, ?)", [s, new Date().toISOString()]);
     files++;
   }
   const cutoff = new Date(Date.now() - KEEP_DAYS * 86_400_000).toISOString();
-  db.prepare("DELETE FROM world_events WHERE day < ?").run(cutoff.slice(0, 10));
-  db.prepare("DELETE FROM world_files WHERE at < ?").run(cutoff);
+  await batch([{ sql: "DELETE FROM world_events WHERE day < ?", args: [cutoff.slice(0, 10)] }, { sql: "DELETE FROM world_files WHERE at < ?", args: [cutoff] }]);
   if (files) log(`world: ${files} GDELT files, ${events} conflict/protest rows`);
 }

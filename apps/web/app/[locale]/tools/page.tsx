@@ -15,7 +15,7 @@ export default async function ToolsPage({ params, searchParams }: {
   return (
     <div className="flex flex-col gap-4">
       <h1 className="text-2xl font-semibold">{t.nav.tools}</h1>
-      <Directory tools={toolViews()} t={t} locale={locale} initial={sp} />
+      <Directory tools={await toolViews()} t={t} locale={locale} initial={sp} />
     </div>
   );
 }

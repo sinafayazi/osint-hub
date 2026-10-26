@@ -1,4 +1,4 @@
-import { getDb } from "@osint/db";
+import { batchChunked, getDb } from "@osint/db";
 
 const URL = "https://data.opensanctions.org/datasets/latest/sanctions/targets.simple.csv";
 
@@ -31,15 +31,14 @@ export async function updateSanctions(log = console.log) {
   const idx = ["id", "schema", "name", "aliases", "birth_date", "countries", "identifiers", "sanctions", "dataset"].map(col);
   if (idx.includes(-1) || rows.length < 10_000) throw new Error(`unexpected file (${rows.length} rows, header ${header.join(",")})`);
 
-  const db = getDb();
-  db.exec(`DROP TABLE IF EXISTS sanctions_new;
+  const db = await getDb();
+  await db.executeMultiple(`DROP TABLE IF EXISTS sanctions_new;
     CREATE VIRTUAL TABLE sanctions_new USING fts5(name, aliases, identifiers, id UNINDEXED, schema UNINDEXED, birth_date UNINDEXED,
       countries UNINDEXED, programs UNINDEXED, dataset UNINDEXED, tokenize = 'unicode61 remove_diacritics 2');`);
-  const ins = db.prepare(`INSERT INTO sanctions_new (id, schema, name, aliases, birth_date, countries, identifiers, programs, dataset)
-    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`);
-  db.transaction(() => {
-    for (const r of rows) if (r.length >= header.length) ins.run(...idx.map((i) => r[i]));
-  })();
-  db.transaction(() => db.exec("DROP TABLE IF EXISTS sanctions; ALTER TABLE sanctions_new RENAME TO sanctions;"))();
+  await batchChunked(rows.filter((r) => r.length >= header.length).map((r) => ({
+    sql: `INSERT INTO sanctions_new (id, schema, name, aliases, birth_date, countries, identifiers, programs, dataset) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+    args: idx.map((i) => r[i]),
+  })));
+  await db.batch(["DROP TABLE IF EXISTS sanctions", "ALTER TABLE sanctions_new RENAME TO sanctions"], "write");
   log(`sanctions: indexed ${rows.length} entries`);
 }

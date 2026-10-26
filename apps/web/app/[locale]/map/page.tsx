@@ -17,9 +17,9 @@ export default async function MapPage({ params }: { params: Promise<{ locale: st
   if (!isLocale(locale)) notFound();
   const t = getDict(locale);
   let shipsTotal = 0;
-  try { shipsTotal = shipStats().total; } catch { /* no db yet */ }
+  try { shipsTotal = (await shipStats()).total; } catch { /* no db yet */ }
   return (
-    <LiveMap t={t} locale={locale} events={eventViews(30)} shipsConfigured={!!process.env.AISSTREAM_API_KEY || shipsTotal > 0}
+    <LiveMap t={t} locale={locale} events={await eventViews(30)} shipsConfigured={!!process.env.AISSTREAM_API_KEY || shipsTotal > 0}
         channels={channels().filter((c) => c.enabled).map((c) => ({ handle: c.handle, name: c.name[locale] }))} />
   );
 }

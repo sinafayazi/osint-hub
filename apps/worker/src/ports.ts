@@ -1,4 +1,4 @@
-import { getDb } from "@osint/db";
+import { batchChunked } from "@osint/db";
 import { normPort, parseLocodeCoords } from "@osint/schema/ports";
 import { parseCsv } from "./sanctions";
 
@@ -12,20 +12,15 @@ export async function updatePorts(log = console.log) {
   const col = (n: string) => header.indexOf(n);
   const [ci, li, ni, fi, gi] = ["Country", "Location", "NameWoDiacritics", "Function", "Coordinates"].map(col);
   if ([ci, li, ni, fi, gi].includes(-1)) throw new Error(`unexpected UN/LOCODE header: ${header.join(",")}`);
-  const db = getDb();
-  const ins = db.prepare("INSERT OR REPLACE INTO ports (code, name, country, lat, lon, norm) VALUES (?, ?, ?, ?, ?, ?)");
-  let n = 0;
-  db.transaction(() => {
-    db.exec("DELETE FROM ports");
-    for (const r of rows) {
-      // function digit 1 = port; only places with coordinates are usable on a map
-      if (r[fi]?.[0] !== "1" || !r[li]) continue;
-      const c = parseLocodeCoords(r[gi] ?? "");
-      if (!c) continue;
-      ins.run(`${r[ci]}${r[li]}`, r[ni], r[ci], c.lat, c.lon, normPort(r[ni]));
-      n++;
-    }
-  })();
+  const inserts = rows.flatMap((r) => {
+    // function digit 1 = port; only places with coordinates are usable on a map
+    if (r[fi]?.[0] !== "1" || !r[li]) return [];
+    const c = parseLocodeCoords(r[gi] ?? "");
+    return c ? [{ sql: "INSERT OR REPLACE INTO ports (code, name, country, lat, lon, norm) VALUES (?, ?, ?, ?, ?, ?)",
+      args: [`${r[ci]}${r[li]}`, r[ni], r[ci], c.lat, c.lon, normPort(r[ni])] }] : [];
+  });
+  const n = inserts.length;
   if (n < 1000) throw new Error(`only ${n} ports parsed`);
+  await batchChunked(["DELETE FROM ports", ...inserts]);
   log(`ports: ${n}`);
 }

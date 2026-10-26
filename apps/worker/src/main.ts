@@ -9,7 +9,7 @@ import { startAisStream } from "./ais";
 import { updateSanctions } from "./sanctions";
 import { updateWmn } from "./wmn";
 import { updateAircraftTypes } from "./aircraftTypes";
-import { startSky, updateAircraftDb } from "./sky";
+import { startSky, sweepJam, updateAircraftDb } from "./sky";
 import { updatePorts } from "./ports";
 import { updateSatellites } from "./satellites";
 import { updateWorld } from "./world";
@@ -29,6 +29,7 @@ else if (cmd === "wmn") await updateWmn();
 else if (cmd === "aircraft-types") await updateAircraftTypes();
 else if (cmd === "aircraft-db") await updateAircraftDb();
 else if (cmd === "sky") startSky();
+else if (cmd === "jam") await sweepJam();
 else if (cmd === "ports") await updatePorts();
 else if (cmd === "satellites") await updateSatellites();
 else if (cmd === "world") await updateWorld();
@@ -36,7 +37,7 @@ else if (cmd === "ais") {
   if (!process.env.AISSTREAM_API_KEY) { console.error("Set AISSTREAM_API_KEY in .env (free at aisstream.io)"); process.exit(1); }
   startAisStream(process.env.AISSTREAM_API_KEY);
 }
-else if (cmd === "reextract") { console.log(`reset ${resetRuleEvents()} keyword-matched posts`); await ingestAll(); }
+else if (cmd === "reextract") { console.log(`reset ${await resetRuleEvents()} keyword-matched posts`); await ingestAll(); }
 else {
   // long-running mode: ingest every 5 min, link check daily
   console.log("worker started");

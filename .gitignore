@@ -3,6 +3,7 @@ node_modules
 db/*.sqlite*
 .env
 .env.local
+.env.turso
 *.log
 public/maplibre-gl-worker.mjs
 data/aircraft/

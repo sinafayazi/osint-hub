@@ -1,13 +1,14 @@
-import { readFileSync, readdirSync, statSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { join, resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parse } from "yaml";
 import { z } from "zod";
 import { Tool, Recipe, Channel } from "./index";
 
-// Repo root /data, overridable for Docker
+// Repo root /data, overridable for Docker. Bundled (Vercel), this file's own path says nothing, so the working directory is tried too.
 export const DATA_DIR = process.env.DATA_DIR
-  ?? resolve(dirname(fileURLToPath(import.meta.url)), "../../../data");
+  ?? [resolve(dirname(fileURLToPath(import.meta.url)), "../../../data"), resolve(process.cwd(), "../../data"), resolve(process.cwd(), "data")]
+    .find((d) => existsSync(join(d, "channels.yaml"))) ?? resolve(process.cwd(), "../../data");
 
 function yamlFiles(dir: string): string[] {
   return readdirSync(dir).flatMap((f) => {

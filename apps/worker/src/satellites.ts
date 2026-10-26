@@ -24,7 +24,7 @@ async function owners(): Promise<Map<number, string>> {
 
 export async function updateSatellites(log = console.log) {
   // a restarted worker must not download again: CelesTrak blocks repeat downloads for hours
-  const last = satellitesFetched();
+  const last = await satellitesFetched();
   if (last && Date.now() - Date.parse(last.at) < (last.source === "celestrak" ? 6 : 2) * 3600_000) return log(`satellites: fresh (${last.source}, ${last.at})`);
   let tles: Tle[], source = "celestrak";
   const groups = new Map<number, Set<string>>();
@@ -51,6 +51,6 @@ export async function updateSatellites(log = console.log) {
     rows.push({ ...t, cat: satCategory(t.name, groups.get(t.norad) ?? new Set()), owner: ownerOf(own.get(t.norad), t.name), source });
   }
   if (rows.length < 500) throw new Error(`only ${rows.length} satellites parsed`);
-  replaceSatellites(rows);
+  await replaceSatellites(rows);
   log(`satellites: ${rows.length} from ${source}`);
 }

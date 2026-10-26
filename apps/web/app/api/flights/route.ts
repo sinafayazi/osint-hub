@@ -1,5 +1,5 @@
 import { liveAircraftInBox, liveAircraftByHex } from "@osint/db";
-import { search, fromRow, flightsView, BusyError } from "@/lib/flights";
+import { search, fromRow, flightsView, BusyError, DIRECT, inBoxDirect } from "@/lib/flights";
 import { parseFilters } from "@/lib/flightFilters";
 import { inBox, travelDeg } from "@/lib/bbox";
 
@@ -15,8 +15,14 @@ export async function GET(req: Request) {
   const p = new URL(req.url).searchParams;
   try {
     if (p.get("q")) return Response.json(await search(p.get("q")!));
+    if (p.get("hex") && DIRECT) {
+      // no stored path without the worker: the live position only
+      const [aircraft] = await search(p.get("hex")!.replace(/[^0-9a-fA-F]/g, "").slice(0, 6));
+      if (!aircraft) return Response.json({ error: "not found" }, { status: 404 });
+      return Response.json({ aircraft, track: [] });
+    }
     if (p.get("hex")) {
-      const { aircraft, track } = liveAircraftByHex(p.get("hex")!.replace(/[^0-9a-fA-F]/g, "").slice(0, 6));
+      const { aircraft, track } = await liveAircraftByHex(p.get("hex")!.replace(/[^0-9a-fA-F]/g, "").slice(0, 6));
       if (!aircraft) return Response.json({ error: "not found" }, { status: 404 });
       return Response.json({ aircraft: fromRow(aircraft), track });
     }
@@ -24,7 +30,7 @@ export async function GET(req: Request) {
     if ([w, s, e, n].some((v) => !Number.isFinite(v))) return Response.json({ error: "bbox required" }, { status: 400 });
     const f = parseFilters(p);
     const latPad = PAD_DEG, lonPad = Math.min(10, PAD_DEG / Math.max(0.2, Math.cos((((s + n) / 2) * Math.PI) / 180)));
-    const all = liveAircraftInBox(w - lonPad, s - latPad, e + lonPad, n + latPad).map(fromRow)
+    const all = (DIRECT ? await inBoxDirect(w - lonPad, s - latPad, e + lonPad, n + latPad) : (await liveAircraftInBox(w - lonPad, s - latPad, e + lonPad, n + latPad)).map(fromRow))
       .filter((a) => inBox(a.lat, a.lon, w, s, e, n, VIEW_MARGIN_DEG));
     return Response.json(flightsView(all, f));
   } catch (err) {

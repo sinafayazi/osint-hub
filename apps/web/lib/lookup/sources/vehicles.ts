@@ -1,5 +1,5 @@
 import "server-only";
-import { aircraftMeta, liveAircraftByHex, searchShips, searchSanctions, getDb } from "@osint/db";
+import { aircraftMeta, liveAircraftByHex, searchShips, searchSanctions, all } from "@osint/db";
 import { icaoCountry } from "@osint/schema/aircraft";
 import { search as searchAircraft } from "@/lib/flights";
 import { tx, type Fact, type Item } from "../types";
@@ -8,28 +8,29 @@ import { getJson, type Source } from "../run";
 const clean = (q: string) => q.trim().toUpperCase().replace(/^(ICAO|HEX|REG|CALLSIGN)\s*:?\s*/, "").replace(/\s+/g, "");
 
 /** ICAO hex codes that match a registration, callsign or hex: live data first, then the registration database */
-function hexesFor(v: string): string[] {
+async function hexesFor(v: string): Promise<string[]> {
   if (/^[0-9A-F]{6}$/.test(v)) return [v.toLowerCase()];
-  const db = getDb();
-  const live = db.prepare("SELECT hex FROM aircraft_live WHERE upper(callsign) = ? OR upper(reg) = ? LIMIT 10").all(v, v) as { hex: string }[];
-  const reg = db.prepare("SELECT lower(hex) AS hex FROM aircraft_db WHERE upper(reg) = ? OR upper(replace(reg, '-', '')) = ? LIMIT 10").all(v, v.replace(/-/g, "")) as { hex: string }[];
+  const [live, reg] = await Promise.all([
+    all<{ hex: string }>("SELECT hex FROM aircraft_live WHERE upper(callsign) = ? OR upper(reg) = ? LIMIT 10", [v, v]),
+    all<{ hex: string }>("SELECT lower(hex) AS hex FROM aircraft_db WHERE upper(reg) = ? OR upper(replace(reg, '-', '')) = ? LIMIT 10", [v, v.replace(/-/g, "")]),
+  ]);
   return [...new Set([...live, ...reg].map((r) => r.hex))];
 }
 
 /** An aircraft by registration, callsign or ICAO hex: who it is and, if it's flying, where */
 export const aircraftInfo: Source = { id: "aircraft.info", async run(q) {
   const v = clean(q);
-  let hexes = hexesFor(v);
+  let hexes = await hexesFor(v);
   // not in our data: ask adsb.lol, which searches its whole live network
   const remote = hexes.length ? [] : await searchAircraft(v).catch(() => []);
   hexes = [...new Set([...hexes, ...remote.map((a) => a.hex)])];
   if (!hexes.length) return { found: false, headline: tx("No aircraft with this registration, callsign or code is known to us or flying now.", "هواپیمایی با این ثبت، کال‌ساین یا کد نمی‌شناسیم و الان در پرواز نیست."), raw: null };
-  const meta = aircraftMeta(hexes);
+  const meta = await aircraftMeta(hexes);
   const facts: Fact[] = [];
   const items: Item[] = [];
   const points = [];
   for (const m of meta) {
-    const live = liveAircraftByHex(m.hex).aircraft;
+    const live = (await liveAircraftByHex(m.hex)).aircraft;
     const country = icaoCountry(m.hex);
     facts.push(
       { label: tx("ICAO code", "کد ICAO"), value: m.hex.toUpperCase() },
@@ -60,7 +61,7 @@ type Photo = { thumbnail_large: { src: string }; link: string; photographer: str
 export const aircraftPhotos: Source = { id: "aircraft.photos", async run(q) {
   const v = clean(q);
   // Planespotters answers by registration (its by-code endpoint is refused), so turn a code or callsign into one first
-  const reg = /^[A-Z0-9]{1,2}-[A-Z0-9]{2,5}$/.test(v) ? v : aircraftMeta(hexesFor(v)).find((m) => m.reg)?.reg;
+  const reg = /^[A-Z0-9]{1,2}-[A-Z0-9]{2,5}$/.test(v) ? v : (await aircraftMeta(await hexesFor(v))).find((m) => m.reg)?.reg;
   if (!reg) return { found: false, raw: null, headline: tx("No registration known for this aircraft, so no photos to look up.", "ثبتی برای این هواپیما نمی‌شناسیم، پس عکسی برای جست‌وجو نیست.") };
   const url = `https://api.planespotters.net/pub/photos/reg/${encodeURIComponent(reg)}`;
   // Planespotters refuses browser-like agents on its API; it wants an app name
@@ -78,8 +79,8 @@ export const aircraftPhotos: Source = { id: "aircraft.photos", async run(q) {
 /** A ship by name, MMSI or IMO: our AIS data, and whether it is under sanctions */
 export const shipInfo: Source = { id: "ship.info", async run(q) {
   const v = q.trim().replace(/^(MMSI|IMO)\s*:?\s*/i, "");
-  const ships = searchShips(v).slice(0, 10);
-  const sanctioned = searchSanctions(/^\d{7}$/.test(v) ? `IMO ${v}` : v).filter((h) => h.schema === "Vessel");
+  const ships = (await searchShips(v)).slice(0, 10);
+  const sanctioned = (await searchSanctions(/^\d{7}$/.test(v) ? `IMO ${v}` : v)).filter((h) => h.schema === "Vessel");
   const items: Item[] = [
     ...ships.map((s) => ({ title: s.name ?? `MMSI ${s.mmsi}`, sub: [`MMSI ${s.mmsi}`, s.imo && `IMO ${s.imo}`, s.destination && `→ ${s.destination}`, s.last_seen?.slice(0, 16)].filter(Boolean).join(" · "),
       url: s.lat != null ? `/en/map?l=ships&v=${s.lat},${s.lon},9` : undefined })),

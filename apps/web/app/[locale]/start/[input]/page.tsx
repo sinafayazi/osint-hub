@@ -21,7 +21,7 @@ export default async function StartPage({ params }: { params: Promise<{ locale: 
         <span className="rounded-xl bg-accent-soft p-2.5 text-accent"><Icon size={24} /></span>
         {fmt(t.recipe.guides, { input: t.input[type] })}
       </h1>
-      <RecipeRunner input={type} recipes={catalog().recipes.filter((r) => r.input === type)} tools={toolViews()} t={t} locale={locale} />
+      <RecipeRunner input={type} recipes={catalog().recipes.filter((r) => r.input === type)} tools={await toolViews()} t={t} locale={locale} />
     </div>
   );
 }

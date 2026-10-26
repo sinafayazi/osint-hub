@@ -2,7 +2,7 @@ import "server-only";
 import { aircraftTrackBetween, aircraftMeta, shipTrackBetween, shipsByMmsi } from "@osint/db";
 import { fromRow, type Aircraft } from "./flights";
 import { shipView, type ShipView } from "./ships";
-import { withDestination } from "./portIndex";
+import { withDestination, loadPorts } from "./portIndex";
 import { inBox } from "./bbox";
 import { positionAt, groupTracks, AIRCRAFT_GAPS, SHIP_GAPS } from "./replay";
 
@@ -11,13 +11,13 @@ const iso = (t: number) => new Date(t).toISOString();
 const PAD_DEG = 1, VIEW_MARGIN_DEG = 0.5;
 
 /** Every aircraft in the box at moment `t`, placed between its recorded track points */
-export function aircraftAt(t: number, w: number, s: number, e: number, n: number): Aircraft[] {
-  const rows = aircraftTrackBetween(iso(t - AIRCRAFT_GAPS.maxGapMs), iso(t + AIRCRAFT_GAPS.maxGapMs), w - PAD_DEG, s - PAD_DEG, e + PAD_DEG, n + PAD_DEG);
+export async function aircraftAt(t: number, w: number, s: number, e: number, n: number): Promise<Aircraft[]> {
+  const rows = await aircraftTrackBetween(iso(t - AIRCRAFT_GAPS.maxGapMs), iso(t + AIRCRAFT_GAPS.maxGapMs), w - PAD_DEG, s - PAD_DEG, e + PAD_DEG, n + PAD_DEG);
   const placed = [...groupTracks(rows, (r) => r.hex)].flatMap(([hex, track]) => {
     const p = positionAt(track, t, AIRCRAFT_GAPS);
     return p && inBox(p.lat, p.lon, w, s, e, n, VIEW_MARGIN_DEG) ? [{ hex, p, first: track[0].ts }] : [];
   });
-  const meta = new Map(aircraftMeta(placed.map((x) => x.hex)).map((m) => [m.hex, m]));
+  const meta = new Map((await aircraftMeta(placed.map((x) => x.hex))).map((m) => [m.hex, m]));
   const now = new Date().toISOString();
   return placed.map(({ hex, p, first }) => {
     const m = meta.get(hex);
@@ -35,13 +35,14 @@ export function aircraftAt(t: number, w: number, s: number, e: number, n: number
 }
 
 /** Every ship in the box at moment `t`, placed between its recorded track points */
-export function shipsAt(t: number, w: number, s: number, e: number, n: number): ShipView[] {
-  const rows = shipTrackBetween(iso(t - SHIP_GAPS.maxGapMs), iso(t + SHIP_GAPS.maxGapMs), w - PAD_DEG, s - PAD_DEG, e + PAD_DEG, n + PAD_DEG);
+export async function shipsAt(t: number, w: number, s: number, e: number, n: number): Promise<ShipView[]> {
+  const rows = await shipTrackBetween(iso(t - SHIP_GAPS.maxGapMs), iso(t + SHIP_GAPS.maxGapMs), w - PAD_DEG, s - PAD_DEG, e + PAD_DEG, n + PAD_DEG);
   const placed = new Map([...groupTracks(rows, (r) => r.mmsi)].flatMap(([mmsi, track]) => {
     const p = positionAt(track, t, SHIP_GAPS);
     return p && inBox(p.lat, p.lon, w, s, e, n, VIEW_MARGIN_DEG) ? [[mmsi, p] as const] : [];
   }));
-  return shipsByMmsi([...placed.keys()]).map((r) => {
+  await loadPorts();
+  return (await shipsByMmsi([...placed.keys()])).map((r) => {
     const p = placed.get(r.mmsi)!, kt = Math.round(p.speedKt * 10) / 10;
     return withDestination(shipView({ ...r, lat: p.lat, lon: p.lon, sog: kt, cog: p.heading, heading: p.heading, nav_status: kt < 0.5 ? r.nav_status : null, last_seen: iso(t) }));
   });

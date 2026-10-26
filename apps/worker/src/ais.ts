@@ -1,5 +1,5 @@
 import WebSocket from "ws";
-import { getDb } from "@osint/db";
+import { batch, type InStatement } from "@osint/db";
 
 // aisstream.io live AIS feed. Docs: https://aisstream.io/documentation
 const URL = "wss://stream.aisstream.io/v0/stream";
@@ -80,44 +80,43 @@ export function parseAis(msg: Obj): ShipUpdate | null {
 }
 
 /** Merge updates per ship and write them in one transaction */
-export function flush(updates: Map<number, ShipUpdate>, lastTrack: Map<number, number>) {
+export async function flush(updates: Map<number, ShipUpdate>, lastTrack: Map<number, number>) {
   if (updates.size === 0) return 0;
-  const db = getDb();
   const now = new Date().toISOString();
-  const upsert = db.prepare(`INSERT INTO ships (mmsi, name, imo, callsign, type, destination, length, width, draught, eta, lat, lon, sog, cog, heading, nav_status, first_seen, last_seen)
-    VALUES (@mmsi, @name, @imo, @callsign, @type, @destination, @length, @width, @draught, @eta, @lat, @lon, @sog, @cog, @heading, @nav, @now, @seen)
+  const UPSERT = `INSERT INTO ships (mmsi, name, imo, callsign, type, destination, length, width, draught, eta, lat, lon, sog, cog, heading, nav_status, first_seen, last_seen)
+    VALUES (:mmsi, :name, :imo, :callsign, :type, :destination, :length, :width, :draught, :eta, :lat, :lon, :sog, :cog, :heading, :nav, :now, :seen)
     ON CONFLICT(mmsi) DO UPDATE SET
-      name = coalesce(@name, name), imo = coalesce(@imo, imo), callsign = coalesce(@callsign, callsign),
-      type = coalesce(@type, type), destination = coalesce(@destination, destination), length = coalesce(@length, length),
-      width = coalesce(@width, width), draught = coalesce(@draught, draught), eta = coalesce(@eta, eta),
-      lat = coalesce(@lat, lat), lon = coalesce(@lon, lon), sog = CASE WHEN @lat IS NULL THEN sog ELSE @sog END,
-      cog = CASE WHEN @lat IS NULL THEN cog ELSE @cog END, heading = CASE WHEN @lat IS NULL THEN heading ELSE @heading END,
-      nav_status = coalesce(@nav, nav_status), last_seen = coalesce(@seen, last_seen)`);
-  const track = db.prepare("INSERT INTO ship_track (mmsi, ts, lat, lon) VALUES (?, ?, ?, ?)");
-  db.transaction(() => {
-    for (const u of updates.values()) {
-      const p = u.pos;
-      upsert.run({
-        mmsi: u.mmsi, name: u.name ?? null, imo: u.imo ?? null, callsign: u.callsign ?? null, type: u.type ?? null,
-        destination: u.destination ?? null, length: u.length ?? null, width: u.width ?? null, draught: u.draught ?? null, eta: u.eta ?? null,
-        lat: p?.lat ?? null, lon: p?.lon ?? null, sog: p?.sog ?? null, cog: p?.cog ?? null, heading: p?.heading ?? null,
-        nav: p?.nav ?? null, now, seen: p ? now : null,
-      });
-      if (p && Date.now() - (lastTrack.get(u.mmsi) ?? 0) >= TRACK_EVERY_MS) {
-        track.run(u.mmsi, now, p.lat, p.lon);
-        lastTrack.set(u.mmsi, Date.now());
-      }
+      name = coalesce(:name, name), imo = coalesce(:imo, imo), callsign = coalesce(:callsign, callsign),
+      type = coalesce(:type, type), destination = coalesce(:destination, destination), length = coalesce(:length, length),
+      width = coalesce(:width, width), draught = coalesce(:draught, draught), eta = coalesce(:eta, eta),
+      lat = coalesce(:lat, lat), lon = coalesce(:lon, lon), sog = CASE WHEN :lat IS NULL THEN sog ELSE :sog END,
+      cog = CASE WHEN :lat IS NULL THEN cog ELSE :cog END, heading = CASE WHEN :lat IS NULL THEN heading ELSE :heading END,
+      nav_status = coalesce(:nav, nav_status), last_seen = coalesce(:seen, last_seen)`;
+  const statements: InStatement[] = [];
+  for (const u of updates.values()) {
+    const p = u.pos;
+    statements.push({ sql: UPSERT, args: {
+      mmsi: u.mmsi, name: u.name ?? null, imo: u.imo ?? null, callsign: u.callsign ?? null, type: u.type ?? null,
+      destination: u.destination ?? null, length: u.length ?? null, width: u.width ?? null, draught: u.draught ?? null, eta: u.eta ?? null,
+      lat: p?.lat ?? null, lon: p?.lon ?? null, sog: p?.sog ?? null, cog: p?.cog ?? null, heading: p?.heading ?? null,
+      nav: p?.nav ?? null, now, seen: p ? now : null,
+    } });
+    if (p && Date.now() - (lastTrack.get(u.mmsi) ?? 0) >= TRACK_EVERY_MS) {
+      statements.push({ sql: "INSERT INTO ship_track (mmsi, ts, lat, lon) VALUES (?, ?, ?, ?)", args: [u.mmsi, now, p.lat, p.lon] });
+      lastTrack.set(u.mmsi, Date.now());
     }
-  })();
+  }
   const n = updates.size;
   updates.clear();
+  await batch(statements);
   return n;
 }
 
-export function pruneShips() {
-  const db = getDb();
-  db.prepare("DELETE FROM ship_track WHERE ts < ?").run(new Date(Date.now() - 48 * 3_600_000).toISOString());
-  db.prepare("DELETE FROM ships WHERE coalesce(last_seen, first_seen) < ?").run(new Date(Date.now() - 7 * 86_400_000).toISOString());
+export async function pruneShips() {
+  await batch([
+    { sql: "DELETE FROM ship_track WHERE ts < ?", args: [new Date(Date.now() - 48 * 3_600_000).toISOString()] },
+    { sql: "DELETE FROM ships WHERE coalesce(last_seen, first_seen) < ?", args: [new Date(Date.now() - 7 * 86_400_000).toISOString()] },
+  ]);
 }
 
 /** Boxes to subscribe to: AIS_BBOX if valid, else the chokepoints */
@@ -136,10 +135,10 @@ export function startAisStream(apiKey: string, log = console.log): () => void {
   let stopped = false, attempt = 0, received = 0, loggedSample = false;
 
   const flushTimer = setInterval(() => {
-    try { const n = flush(updates, lastTrack); if (n) log(`ais: wrote ${n} ships (${received} messages so far)`); }
-    catch (e) { log(`ais: write failed: ${(e as Error).message}`); }
+    flush(updates, lastTrack).then((n) => { if (n) log(`ais: wrote ${n} ships (${received} messages so far)`); })
+      .catch((e) => log(`ais: write failed: ${(e as Error).message}`));
   }, FLUSH_MS);
-  const pruneTimer = setInterval(() => { try { pruneShips(); } catch { /* next hour */ } }, 3_600_000);
+  const pruneTimer = setInterval(() => { pruneShips().catch(() => { /* next hour */ }); }, 3_600_000);
 
   const connect = () => {
     if (stopped) return;
@@ -178,5 +177,5 @@ export function startAisStream(apiKey: string, log = console.log): () => void {
   };
   connect();
 
-  return () => { stopped = true; clearInterval(flushTimer); clearInterval(pruneTimer); ws?.close(); flush(updates, lastTrack); };
+  return () => { stopped = true; clearInterval(flushTimer); clearInterval(pruneTimer); ws?.close(); void flush(updates, lastTrack); };
 }

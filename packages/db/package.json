@@ -4,7 +4,11 @@
   "private": true,
   "type": "module",
   "main": "src/index.ts",
-  "exports": { ".": "./src/index.ts" },
-  "dependencies": { "better-sqlite3": "^13.0.3" },
-  "devDependencies": { "@types/better-sqlite3": "^7.6.13" }
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@libsql/client": "0.18.0"
+  },
+  "devDependencies": {}
 }

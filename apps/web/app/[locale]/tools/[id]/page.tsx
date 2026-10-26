@@ -12,14 +12,14 @@ export const dynamic = "force-dynamic";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string; id: string }> }) {
   const { id } = await params;
-  const tool = toolViews().find((t) => t.id === id);
+  const tool = (await toolViews()).find((t) => t.id === id);
   return tool ? { title: tool.name } : {};
 }
 
 export default async function ToolPage({ params }: { params: Promise<{ locale: string; id: string }> }) {
   const { locale, id } = await params;
   if (!isLocale(locale)) notFound();
-  const all = toolViews();
+  const all = await toolViews();
   const tool = all.find((x) => x.id === id);
   if (!tool) notFound();
   const t = getDict(locale);

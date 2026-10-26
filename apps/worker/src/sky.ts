@@ -1,4 +1,4 @@
-import { getDb } from "@osint/db";
+import { getDb, all, batch, batchChunked, type InStatement } from "@osint/db";
 import { icaoCountry, cleanCallsign, jamCell, gpsDegraded } from "@osint/schema/aircraft";
 
 // Collects aircraft from several free sources into aircraft_live / aircraft_track.
@@ -56,45 +56,63 @@ export function parseReadsb(a: Readsb, source: string, now: number): LiveAircraf
 
 const TRACK_EVERY_MS = 30_000;
 
+/** One aircraft's GPS quality in its jamming cell and hour (counted once per cell and hour) */
+const jamRow = (a: LiveAircraft): InStatement => ({ sql: "INSERT OR IGNORE INTO jam (cell, hour, hex, bad) VALUES (?, ?, ?, ?)",
+  args: [jamCell(a.lat, a.lon), new Date(a.seenAt).toISOString().slice(0, 13), a.hex, gpsDegraded(a.nic!) ? 1 : 0] });
+
 /** Upsert a batch; an older position never overwrites a newer one. Returns how many rows changed. */
-export function store(list: LiveAircraft[]) {
-  const db = getDb();
-  const lookup = db.prepare("SELECT reg, type, mil FROM aircraft_db WHERE hex = ?");
-  const last = db.prepare("SELECT ts FROM aircraft_track WHERE hex = ? ORDER BY ts DESC LIMIT 1");
-  const track = db.prepare("INSERT INTO aircraft_track (hex, ts, lat, lon, alt) VALUES (?, ?, ?, ?, ?)");
-  const jam = db.prepare("INSERT OR IGNORE INTO jam (cell, hour, hex, bad) VALUES (?, ?, ?, ?)");
-  const upsert = db.prepare(`INSERT INTO aircraft_live (hex, callsign, reg, type, mil, country, lat, lon, alt, on_ground, gs, track, vrate, squawk, category, extra, source, seen_at, first_seen)
-    VALUES (@hex, @callsign, @reg, @type, @mil, @country, @lat, @lon, @alt, @onGround, @gs, @track, @vrate, @squawk, @category, @extra, @source, @seenAt, @seenAt)
+export async function store(list: LiveAircraft[]) {
+  if (!list.length) return 0;
+  const db = await getDb();
+  const hexes = JSON.stringify([...new Set(list.map((a) => a.hex))]);
+  // what we need to know before writing, fetched in two queries instead of two per aircraft
+  const [known, last] = await Promise.all([
+    all<{ hex: string; reg: string | null; type: string | null; mil: number }>(
+      "SELECT lower(hex) hex, reg, type, mil FROM aircraft_db WHERE hex IN (SELECT upper(value) FROM json_each(?))", [hexes]),
+    all<{ hex: string; ts: string }>("SELECT hex, MAX(ts) ts FROM aircraft_track WHERE hex IN (SELECT value FROM json_each(?)) GROUP BY hex", [hexes]),
+  ]);
+  const knownBy = new Map(known.map((k) => [k.hex, k])), lastBy = new Map(last.map((l) => [l.hex, Date.parse(l.ts)]));
+  const UPSERT = `INSERT INTO aircraft_live (hex, callsign, reg, type, mil, country, lat, lon, alt, on_ground, gs, track, vrate, squawk, category, extra, source, seen_at, first_seen)
+    VALUES (:hex, :callsign, :reg, :type, :mil, :country, :lat, :lon, :alt, :onGround, :gs, :track, :vrate, :squawk, :category, :extra, :source, :seenAt, :seenAt)
     ON CONFLICT(hex) DO UPDATE SET
-      callsign = coalesce(@callsign, callsign), reg = coalesce(@reg, reg), type = coalesce(@type, type), mil = max(mil, @mil),
-      country = coalesce(@country, country), lat = @lat, lon = @lon, alt = @alt, on_ground = @onGround, gs = @gs, track = @track,
-      vrate = @vrate, squawk = coalesce(@squawk, squawk), category = coalesce(@category, category), extra = coalesce(@extra, extra),
-      source = @source, seen_at = @seenAt
-    WHERE @seenAt > aircraft_live.seen_at`);
-  let changed = 0;
-  db.transaction(() => {
-    for (const a of list) {
-      const known = (!a.reg || !a.type) ? lookup.get(a.hex.toUpperCase()) as { reg: string; type: string; mil: number } | undefined : undefined;
-      const seenAt = new Date(a.seenAt).toISOString();
-      changed += upsert.run({
-        hex: a.hex, callsign: a.callsign, reg: a.reg ?? known?.reg ?? null, type: a.type ?? known?.type ?? null, mil: a.mil || known?.mil ? 1 : 0,
-        // ISO code from the ICAO address block; OpenSky's country name when the block is unknown
-        country: icaoCountry(a.hex)?.iso ?? a.country, lat: a.lat, lon: a.lon, alt: a.alt, onGround: a.onGround ? 1 : 0, gs: a.gs, track: a.track, vrate: a.vrate,
-        squawk: a.squawk, category: a.category, extra: a.extra ? JSON.stringify(a.extra) : null, source: a.source, seenAt,
-      }).changes;
-      const prev = last.get(a.hex) as { ts: string } | undefined;
-      if (!prev || a.seenAt - Date.parse(prev.ts) >= TRACK_EVERY_MS) track.run(a.hex, seenAt, a.lat, a.lon, a.onGround ? 0 : a.alt);
-      if (a.nic != null && !a.onGround) jam.run(jamCell(a.lat, a.lon), seenAt.slice(0, 13), a.hex, gpsDegraded(a.nic) ? 1 : 0);
+      callsign = coalesce(:callsign, callsign), reg = coalesce(:reg, reg), type = coalesce(:type, type), mil = max(mil, :mil),
+      country = coalesce(:country, country), lat = :lat, lon = :lon, alt = :alt, on_ground = :onGround, gs = :gs, track = :track,
+      vrate = :vrate, squawk = coalesce(:squawk, squawk), category = coalesce(:category, category), extra = coalesce(:extra, extra),
+      source = :source, seen_at = :seenAt
+    WHERE :seenAt > aircraft_live.seen_at`;
+  const statements: InStatement[] = [];
+  const isUpsert: boolean[] = [];
+  for (const a of list) {
+    const k = (!a.reg || !a.type) ? knownBy.get(a.hex) : undefined;
+    const seenAt = new Date(a.seenAt).toISOString();
+    statements.push({ sql: UPSERT, args: {
+      hex: a.hex, callsign: a.callsign, reg: a.reg ?? k?.reg ?? null, type: a.type ?? k?.type ?? null, mil: a.mil || k?.mil ? 1 : 0,
+      // ISO code from the ICAO address block; OpenSky's country name when the block is unknown
+      country: icaoCountry(a.hex)?.iso ?? a.country, lat: a.lat, lon: a.lon, alt: a.alt, onGround: a.onGround ? 1 : 0, gs: a.gs, track: a.track, vrate: a.vrate,
+      squawk: a.squawk, category: a.category, extra: a.extra ? JSON.stringify(a.extra) : null, source: a.source, seenAt,
+    } });
+    isUpsert.push(true);
+    const prev = lastBy.get(a.hex);
+    if (prev == null || a.seenAt - prev >= TRACK_EVERY_MS) {
+      statements.push({ sql: "INSERT INTO aircraft_track (hex, ts, lat, lon, alt) VALUES (?, ?, ?, ?, ?)", args: [a.hex, seenAt, a.lat, a.lon, a.onGround ? 0 : a.alt] });
+      isUpsert.push(false);
+      lastBy.set(a.hex, a.seenAt);
     }
-  }).immediate(); // write lock up front, so a concurrent job makes this wait instead of failing
-  return changed;
+    if (a.nic != null && !a.onGround) {
+      statements.push(jamRow(a));
+      isUpsert.push(false);
+    }
+  }
+  const results = await db.batch(statements, "write");
+  return results.reduce((n, r, i) => n + (isUpsert[i] ? r.rowsAffected : 0), 0);
 }
 
-export function pruneSky() {
-  const db = getDb();
-  db.prepare("DELETE FROM aircraft_live WHERE seen_at < ?").run(new Date(Date.now() - 20 * 60_000).toISOString());
-  db.prepare("DELETE FROM aircraft_track WHERE ts < ?").run(new Date(Date.now() - 24 * 3_600_000).toISOString());
-  db.prepare("DELETE FROM jam WHERE hour < ?").run(new Date(Date.now() - 48 * 3_600_000).toISOString().slice(0, 13));
+export async function pruneSky() {
+  await batch([
+    { sql: "DELETE FROM aircraft_live WHERE seen_at < ?", args: [new Date(Date.now() - 20 * 60_000).toISOString()] },
+    { sql: "DELETE FROM aircraft_track WHERE ts < ?", args: [new Date(Date.now() - 24 * 3_600_000).toISOString()] },
+    { sql: "DELETE FROM jam WHERE hour < ?", args: [new Date(Date.now() - 48 * 3_600_000).toISOString().slice(0, 13)] },
+  ]);
 }
 
 // ---- sources ----
@@ -144,7 +162,7 @@ export async function pollOpenSky() {
   if (Number.isFinite(remaining) && r.headers.has("x-rate-limit-remaining")) openSkyNextMs = openSkyGap(remaining);
   if (!r.ok) throw new Error(`OpenSky HTTP ${r.status}`);
   const j = (await r.json()) as { states: (string | number | boolean | null)[][] | null };
-  return store((j.states ?? []).map(parseOpenSky).filter((x): x is LiveAircraft => x !== null));
+  return await store((j.states ?? []).map(parseOpenSky).filter((x): x is LiveAircraft => x !== null));
 }
 
 async function readsb(url: string, source: string) {
@@ -197,11 +215,24 @@ export async function sweepRegion(log: (s: string) => void) {
     try {
       const list = await readsb(`https://opendata.adsb.fi/api/v2/lat/${lat}/lon/${lon}/dist/250`, "adsb.fi");
       emptyStreak.set(`${lat},${lon}`, list.length ? 0 : (emptyStreak.get(`${lat},${lon}`) ?? 0) + 1);
-      n += store(list);
+      n += await store(list);
     } catch (e) { log(`sky: adsb.fi ${lat},${lon}: ${(e as Error).message}`); }
     await new Promise((r) => setTimeout(r, 1100));
   }
   return n;
+}
+
+/** For hosting without the collector (a scheduled job): one sweep that keeps only the GPS-quality counts */
+export async function sweepJam(log = console.log) {
+  const rows: InStatement[] = [];
+  for (const [lat, lon] of sweepCentres()) {
+    try {
+      for (const a of await readsb(`https://opendata.adsb.fi/api/v2/lat/${lat}/lon/${lon}/dist/250`, "adsb.fi")) if (a.nic != null && !a.onGround) rows.push(jamRow(a));
+    } catch (e) { log(`jam: adsb.fi ${lat},${lon}: ${(e as Error).message}`); }
+    await new Promise((r) => setTimeout(r, 1100));
+  }
+  await batchChunked([...rows, { sql: "DELETE FROM jam WHERE hour < ?", args: [new Date(Date.now() - 48 * 3_600_000).toISOString().slice(0, 13)] }]);
+  log(`jam: ${rows.length} aircraft reports`);
 }
 
 /** Long-running collector; returns a stop function */
@@ -224,7 +255,7 @@ export function startSky(log = console.log) {
   }, keyed ? openSkyDelay : 15 * 60_000);
   loop("adsb.lol (military)", pollMilitary, 30_000);
   loop("adsb.fi (Middle East)", () => sweepRegion(log), 0);
-  const prune = setInterval(() => { try { pruneSky(); } catch { /* next round */ } }, 60_000);
+  const prune = setInterval(() => { pruneSky().catch(() => { /* next round */ }); }, 60_000);
   return () => { stopped = true; clearInterval(prune); };
 }
 
@@ -234,8 +265,8 @@ export async function updateAircraftDb(log = console.log) {
   const d = (await r.json()) as Record<string, [string, string, string]>;
   const n = Object.keys(d).length;
   if (n < 100_000) throw new Error(`unexpected aircraft database (${n} entries)`);
-  const db = getDb();
-  const ins = db.prepare("INSERT OR REPLACE INTO aircraft_db (hex, reg, type, mil) VALUES (?, ?, ?, ?)");
-  db.transaction(() => { for (const [hex, [reg, type, flags]] of Object.entries(d)) ins.run(hex.toUpperCase(), reg || null, type || null, flags?.[0] === "1" ? 1 : 0); })();
+  await batchChunked(Object.entries(d).map(([hex, [reg, type, flags]]) => ({
+    sql: "INSERT OR REPLACE INTO aircraft_db (hex, reg, type, mil) VALUES (?, ?, ?, ?)", args: [hex.toUpperCase(), reg || null, type || null, flags?.[0] === "1" ? 1 : 0],
+  })), 5000);
   log(`aircraft db: ${n} aircraft`);
 }

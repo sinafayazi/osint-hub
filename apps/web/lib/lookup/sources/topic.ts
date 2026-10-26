@@ -77,8 +77,8 @@ export const topicWiki: Source = { id: "topic.wiki", async run(q) {
 export const topicEvents: Source = { id: "topic.events", async run(q) {
   const term = q.toLowerCase();
   const since = new Date(Date.now() - 30 * 86_400_000).toISOString().slice(0, 10);
-  const iran = recentEvents(since).filter((e) => [e.summary_en, e.summary_fa, e.city, e.province].some((s) => s?.toLowerCase().includes(term)));
-  const world = worldEvents(new Date(Date.now() - 7 * 86_400_000).toISOString().slice(0, 10), 3).filter((e) => gdeltKind(e.code)).filter((e) => {
+  const iran = (await recentEvents(since)).filter((e) => [e.summary_en, e.summary_fa, e.city, e.province].some((s) => s?.toLowerCase().includes(term)));
+  const world = (await worldEvents(new Date(Date.now() - 7 * 86_400_000).toISOString().slice(0, 10), 3)).filter((e) => gdeltKind(e.code)).filter((e) => {
     const urls = JSON.parse(e.urls) as string[];
     return [e.place, e.actors, ...urls.map(titleFromUrl)].some((s) => s.toLowerCase().includes(term));
   });

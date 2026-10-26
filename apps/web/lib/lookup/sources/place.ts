@@ -117,7 +117,7 @@ const km = (a: { lat: number; lon: number }, b: { lat: number; lon: number }) =>
 
 export const placeEvents: Source = { id: "place.events", async run(q) {
   const c = await coordsOf(q);
-  const near = recentEvents(new Date(Date.now() - 30 * 86_400_000).toISOString().slice(0, 10))
+  const near = (await recentEvents(new Date(Date.now() - 30 * 86_400_000).toISOString().slice(0, 10)))
     .filter((e) => e.lat != null && km(c, { lat: e.lat, lon: e.lon! }) < 75);
   return {
     found: near.length > 0, raw: near,

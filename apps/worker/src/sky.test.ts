@@ -5,7 +5,7 @@ import { describe, expect, it } from "vitest";
 
 process.env.DB_PATH = join(mkdtempSync(join(tmpdir(), "osint-sky-")), "test.sqlite");
 const { parseOpenSky, parseReadsb, store, sweepCentres, openSkyGap, circlesThisRound } = await import("./sky");
-const { getDb, jamCells } = await import("@osint/db");
+const { run, get, jamCells } = await import("@osint/db");
 
 describe("parsers", () => {
   it("converts an OpenSky row from metric units", () => {
@@ -27,26 +27,26 @@ describe("parsers", () => {
 
 describe("store", () => {
   const base = { callsign: "TEST1", reg: null, type: null, mil: false, country: null, lat: 26, lon: 55, alt: 30000, onGround: false, gs: 450, track: 90, vrate: 0, squawk: null, category: null, extra: null };
-  it("keeps the freshest position and fills type from the aircraft database", () => {
-    getDb().prepare("INSERT INTO aircraft_db (hex, reg, type, mil) VALUES ('ABC123', 'EP-TST', 'A320', 0)").run();
-    store([{ ...base, hex: "abc123", source: "adsb.fi", seenAt: 2_000_000_000_000 }]);
-    store([{ ...base, hex: "abc123", lat: 10, source: "opensky", seenAt: 1_999_999_000_000 }]); // older: ignored
-    const row = getDb().prepare("SELECT * FROM aircraft_live WHERE hex = 'abc123'").get() as Record<string, unknown>;
+  it("keeps the freshest position and fills type from the aircraft database", async () => {
+    await run("INSERT INTO aircraft_db (hex, reg, type, mil) VALUES ('ABC123', 'EP-TST', 'A320', 0)");
+    await store([{ ...base, hex: "abc123", source: "adsb.fi", seenAt: 2_000_000_000_000 }]);
+    await store([{ ...base, hex: "abc123", lat: 10, source: "opensky", seenAt: 1_999_999_000_000 }]); // older: ignored
+    const row = await get<Record<string, unknown>>("SELECT * FROM aircraft_live WHERE hex = 'abc123'");
     expect(row).toMatchObject({ lat: 26, reg: "EP-TST", type: "A320", source: "adsb.fi" });
   });
-  it("records a path point at most every 30 seconds", () => {
-    for (let i = 0; i < 5; i++) store([{ ...base, hex: "def456", lon: 55 + i * 0.01, source: "adsb.fi", seenAt: 2_000_000_000_000 + i * 10_000 }]);
-    const n = (getDb().prepare("SELECT COUNT(*) n FROM aircraft_track WHERE hex = 'def456'").get() as { n: number }).n;
+  it("records a path point at most every 30 seconds", async () => {
+    for (let i = 0; i < 5; i++) await store([{ ...base, hex: "def456", lon: 55 + i * 0.01, source: "adsb.fi", seenAt: 2_000_000_000_000 + i * 10_000 }]);
+    const n = (await get<{ n: number }>("SELECT COUNT(*) n FROM aircraft_track WHERE hex = 'def456'"))!.n;
     expect(n).toBe(2); // points every 10 s: kept at t=0 and t=30 s
   });
-  it("counts each aircraft once per jamming cell and hour, degraded if any report was", () => {
+  it("counts each aircraft once per jamming cell and hour, degraded if any report was", async () => {
     const t = Date.parse("2026-10-20T10:05:00Z");
-    store([{ ...base, hex: "aaa001", lat: 33.2, lon: 35.7, nic: 8, source: "adsb.fi", seenAt: t }]);
-    store([{ ...base, hex: "aaa001", lat: 33.3, lon: 35.8, nic: 0, source: "adsb.fi", seenAt: t + 60_000 }]);
-    store([{ ...base, hex: "aaa002", lat: 33.4, lon: 35.6, nic: 8, source: "adsb.fi", seenAt: t + 60_000 }]);
-    store([{ ...base, hex: "aaa003", lat: 33.4, lon: 35.6, source: "opensky", seenAt: t + 60_000 }]); // no NIC: not counted
-    store([{ ...base, hex: "aaa004", lat: 33.4, lon: 35.6, nic: 0, source: "adsb.fi", seenAt: t + 60_000 }]); // never good: faulty, not counted
-    const cell = jamCells("2026-10-20T10").find((c) => c.cell === "33,35.5");
+    await store([{ ...base, hex: "aaa001", lat: 33.2, lon: 35.7, nic: 8, source: "adsb.fi", seenAt: t }]);
+    await store([{ ...base, hex: "aaa001", lat: 33.3, lon: 35.8, nic: 0, source: "adsb.fi", seenAt: t + 60_000 }]);
+    await store([{ ...base, hex: "aaa002", lat: 33.4, lon: 35.6, nic: 8, source: "adsb.fi", seenAt: t + 60_000 }]);
+    await store([{ ...base, hex: "aaa003", lat: 33.4, lon: 35.6, source: "opensky", seenAt: t + 60_000 }]); // no NIC: not counted
+    await store([{ ...base, hex: "aaa004", lat: 33.4, lon: 35.6, nic: 0, source: "adsb.fi", seenAt: t + 60_000 }]); // never good: faulty, not counted
+    const cell = (await jamCells("2026-10-20T10")).find((c) => c.cell === "33,35.5");
     expect(cell).toEqual({ cell: "33,35.5", total: 2, bad: 1 });
   });
 });

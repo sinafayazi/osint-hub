@@ -147,3 +147,63 @@ export async function search(q: string): Promise<Aircraft[]> {
   const seen = new Set<string>();
   return results.flat().filter((a) => !seen.has(a.hex) && seen.add(a.hex));
 }
+
+// ---- without the worker (serverless hosting): aircraft come straight from the sources ----
+
+/** True when no worker fills aircraft_live, e.g. on Vercel */
+export const DIRECT = !!process.env.VERCEL || process.env.FLIGHTS_DIRECT === "1";
+
+const NM_PER_DEG = 60, MAX_POINT_NM = 250;
+const OS_CAT = ["", "", "A1", "A2", "A3", "A4", "A5", "A6", "A7", "B1", "B2", "B3", "B4", "", "B6", "B7", "C1", "C2", "C3", "C4", "C5"];
+
+let osToken: { value: string; until: number } | null = null;
+async function openSkyAuth(): Promise<Record<string, string>> {
+  const id = process.env.OPENSKY_CLIENT_ID, secret = process.env.OPENSKY_CLIENT_SECRET;
+  if (!id || !secret) return {};
+  if (!osToken || Date.now() > osToken.until) {
+    const r = await fetch("https://auth.opensky-network.org/auth/realms/opensky-network/protocol/openid-connect/token", {
+      method: "POST", headers: { "content-type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams({ grant_type: "client_credentials", client_id: id, client_secret: secret }), signal: AbortSignal.timeout(15_000),
+    });
+    if (!r.ok) throw new Error(`OpenSky auth HTTP ${r.status}`);
+    const j = (await r.json()) as { access_token: string; expires_in: number };
+    osToken = { value: j.access_token, until: Date.now() + (j.expires_in - 60) * 1000 };
+  }
+  return { authorization: `Bearer ${osToken.value}` };
+}
+
+/** OpenSky /states/all for a box (whole degrees, so nearby views share the cache) */
+async function openSkyBox(w: number, s: number, e: number, n: number): Promise<Aircraft[]> {
+  const [lomin, lamin, lomax, lamax] = [Math.floor(Math.max(-180, w)), Math.floor(Math.max(-90, s)), Math.ceil(Math.min(180, e)), Math.ceil(Math.min(90, n))];
+  return cached(`os:${lomin},${lamin},${lomax},${lamax}`, 90_000, async () => {
+    const q = lomax - lomin >= 360 && lamax - lamin >= 180 ? "" : `&lamin=${lamin}&lomin=${lomin}&lamax=${lamax}&lomax=${lomax}`;
+    const r = await fetch(`https://opensky-network.org/api/states/all?extended=1${q}`, { headers: { "user-agent": UA, ...(await openSkyAuth()) }, signal: AbortSignal.timeout(25_000) });
+    if (!r.ok) throw new Error(`OpenSky HTTP ${r.status}`);
+    const j = (await r.json()) as { states: (string | number | boolean | null)[][] | null };
+    return (j.states ?? []).flatMap(([hex, callsign, country, timePos, lastContact, lon, lat, baroAlt, onGround, velocity, track, vrate, , geoAlt, squawk, , , category]) => {
+      if (typeof lat !== "number" || typeof lon !== "number" || typeof hex !== "string") return [];
+      const alt = typeof baroAlt === "number" ? baroAlt : typeof geoAlt === "number" ? geoAlt : null;
+      const seen = ((typeof timePos === "number" ? timePos : lastContact) as number) * 1000;
+      return [fromRow({
+        hex, callsign: typeof callsign === "string" ? callsign : null, reg: null, type: null, mil: 0, country: typeof country === "string" ? country : null,
+        lat, lon, alt: alt == null ? null : Math.round(alt * 3.28084), on_ground: onGround ? 1 : 0,
+        gs: typeof velocity === "number" ? Math.round(velocity * 1.94384) : null, track: typeof track === "number" ? track : null,
+        vrate: typeof vrate === "number" ? Math.round(vrate * 3.28084 * 60) : null, squawk: typeof squawk === "string" ? squawk : null,
+        category: typeof category === "number" ? OS_CAT[category] || null : null, extra: null, source: "opensky",
+        seen_at: new Date(seen).toISOString(), first_seen: new Date(seen).toISOString(),
+      })];
+    });
+  });
+}
+
+/** Aircraft in the box: adsb.lol around the centre for small views, OpenSky for wide ones (or when adsb.lol is busy) */
+export async function inBoxDirect(w: number, s: number, e: number, n: number): Promise<Aircraft[]> {
+  const lat = (s + n) / 2, lon = (w + e) / 2;
+  const nm = Math.hypot((n - s) / 2, ((e - w) / 2) * Math.cos((lat * Math.PI) / 180)) * NM_PER_DEG;
+  if (nm <= MAX_POINT_NM) {
+    // rounded so nearby views share one upstream call
+    const r = Math.min(MAX_POINT_NM, Math.ceil(nm / 25) * 25);
+    try { return await get(`/point/${lat.toFixed(1)}/${lon.toFixed(1)}/${r}`); } catch { /* busy: try OpenSky */ }
+  }
+  return openSkyBox(w, s, e, n);
+}

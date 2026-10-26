@@ -13,6 +13,6 @@ export async function POST(req: Request) {
   const clip = (v: unknown, n: number) => (typeof v === "string" ? v.slice(0, n) : undefined);
   const url = clip(body.url, 500);
   if (kind === "suggest" && !/^https?:\/\//.test(url ?? "")) return Response.json({ error: "url required" }, { status: 400 });
-  addSubmission({ kind, tool_id: clip(body.toolId, 80), url, note: clip(body.note, 1000) });
+  await addSubmission({ kind, tool_id: clip(body.toolId, 80), url, note: clip(body.note, 1000) });
   return Response.json({ ok: true });
 }

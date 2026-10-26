@@ -21,11 +21,11 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
   async function close(formData: FormData) {
     "use server";
     if (!authorized(String(formData.get("token")))) return;
-    closeSubmission(Number(formData.get("id")));
+    await closeSubmission(Number(formData.get("id")));
     revalidatePath("/en/admin");
   }
 
-  const items = openSubmissions();
+  const items = await openSubmissions();
   return (
     <div className="flex flex-col gap-4">
       <h1 className="text-2xl font-semibold">Moderation queue ({items.length})</h1>
