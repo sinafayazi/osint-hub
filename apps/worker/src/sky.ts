@@ -107,6 +107,9 @@ export async function store(list: LiveAircraft[]) {
   return results.reduce((n, r, i) => n + (isUpsert[i] ? r.rowsAffected : 0), 0);
 }
 
+/** Where collected aircraft go: the database, or memory for the standalone service (skyServer.ts) */
+export const sink: { store: (list: LiveAircraft[]) => Promise<number>; prune: () => Promise<void> } = { store: (l) => store(l), prune: () => pruneSky() };
+
 export async function pruneSky() {
   await batch([
     { sql: "DELETE FROM aircraft_live WHERE seen_at < ?", args: [new Date(Date.now() - 20 * 60_000).toISOString()] },
@@ -162,7 +165,7 @@ export async function pollOpenSky() {
   if (Number.isFinite(remaining) && r.headers.has("x-rate-limit-remaining")) openSkyNextMs = openSkyGap(remaining);
   if (!r.ok) throw new Error(`OpenSky HTTP ${r.status}`);
   const j = (await r.json()) as { states: (string | number | boolean | null)[][] | null };
-  return await store((j.states ?? []).map(parseOpenSky).filter((x): x is LiveAircraft => x !== null));
+  return await sink.store((j.states ?? []).map(parseOpenSky).filter((x): x is LiveAircraft => x !== null));
 }
 
 async function readsb(url: string, source: string) {
@@ -173,7 +176,7 @@ async function readsb(url: string, source: string) {
   return (j.ac ?? j.aircraft ?? []).map((a) => parseReadsb(a, source, now)).filter((x): x is LiveAircraft => x !== null);
 }
 
-export const pollMilitary = async () => store(await readsb("https://api.adsb.lol/v2/mil", "adsb.lol"));
+export const pollMilitary = async () => sink.store(await readsb("https://api.adsb.lol/v2/mil", "adsb.lol"));
 
 // Areas swept circle by circle on adsb.fi for fresh, detailed data (and GPS accuracy, which feeds the jamming map).
 // OpenSky covers the whole world anyway; these add detail where it matters. Pick with SKY_SWEEP="middleeast,europe,…".
@@ -215,7 +218,7 @@ export async function sweepRegion(log: (s: string) => void) {
     try {
       const list = await readsb(`https://opendata.adsb.fi/api/v2/lat/${lat}/lon/${lon}/dist/250`, "adsb.fi");
       emptyStreak.set(`${lat},${lon}`, list.length ? 0 : (emptyStreak.get(`${lat},${lon}`) ?? 0) + 1);
-      n += await store(list);
+      n += await sink.store(list);
     } catch (e) { log(`sky: adsb.fi ${lat},${lon}: ${(e as Error).message}`); }
     await new Promise((r) => setTimeout(r, 1100));
   }
@@ -255,7 +258,7 @@ export function startSky(log = console.log) {
   }, keyed ? openSkyDelay : 15 * 60_000);
   loop("adsb.lol (military)", pollMilitary, 30_000);
   loop("adsb.fi (Middle East)", () => sweepRegion(log), 0);
-  const prune = setInterval(() => { pruneSky().catch(() => { /* next round */ }); }, 60_000);
+  const prune = setInterval(() => { sink.prune().catch(() => { /* next round */ }); }, 60_000);
   return () => { stopped = true; clearInterval(prune); };
 }
 

@@ -1,0 +1,15 @@
+# Render blueprint: the always-on aircraft collector the Vercel site asks for live aircraft (see DEPLOY-render.md)
+services:
+  - type: web
+    name: osint-sky
+    runtime: node
+    plan: free
+    region: frankfurt
+    buildCommand: npm install -g pnpm@10 && pnpm install --frozen-lockfile
+    startCommand: pnpm --filter worker exec tsx src/main.ts sky-server
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: SKY_SWEEP
+        value: middleeast,europe

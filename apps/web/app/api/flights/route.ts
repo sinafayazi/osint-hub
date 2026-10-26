@@ -1,5 +1,6 @@
 import { liveAircraftInBox, liveAircraftByHex } from "@osint/db";
-import { search, fromRow, flightsView, BusyError, DIRECT, inBoxDirect } from "@/lib/flights";
+import { search, fromRow, flightsView, BusyError, DIRECT, inBoxDirect, fromSkyService } from "@/lib/flights";
+import type { LiveAircraftRow } from "@osint/db";
 import { parseFilters } from "@/lib/flightFilters";
 import { inBox, travelDeg } from "@/lib/bbox";
 
@@ -15,6 +16,12 @@ export async function GET(req: Request) {
   const p = new URL(req.url).searchParams;
   try {
     if (p.get("q")) return Response.json(await search(p.get("q")!));
+    const sky = !!process.env.SKY_URL;
+    if (p.get("hex") && sky) {
+      const { aircraft, track } = await fromSkyService<{ aircraft: LiveAircraftRow | null; track: unknown[] }>(`hex=${p.get("hex")!.replace(/[^0-9a-fA-F]/g, "").slice(0, 6)}`);
+      if (!aircraft) return Response.json({ error: "not found" }, { status: 404 });
+      return Response.json({ aircraft: fromRow(aircraft), track });
+    }
     if (p.get("hex") && DIRECT) {
       // no stored path without the worker: the live position only
       const [aircraft] = await search(p.get("hex")!.replace(/[^0-9a-fA-F]/g, "").slice(0, 6));
@@ -30,10 +37,14 @@ export async function GET(req: Request) {
     if ([w, s, e, n].some((v) => !Number.isFinite(v))) return Response.json({ error: "bbox required" }, { status: 400 });
     const f = parseFilters(p);
     // fetched live, nothing is drawn ahead of its position: no padding, so zoomed-in views stay small enough for adsb.lol/adsb.fi
-    const pad = DIRECT ? 0 : PAD_DEG;
+    const pad = DIRECT && !sky ? 0 : PAD_DEG;
     const latPad = pad, lonPad = Math.min(10, pad / Math.max(0.2, Math.cos((((s + n) / 2) * Math.PI) / 180)));
-    const { list, militaryOnly } = DIRECT ? await inBoxDirect(w - lonPad, s - latPad, e + lonPad, n + latPad)
-      : { list: (await liveAircraftInBox(w - lonPad, s - latPad, e + lonPad, n + latPad)).map(fromRow), militaryOnly: false };
+    const box = [w - lonPad, s - latPad, e + lonPad, n + latPad] as const;
+    const direct = () => DIRECT ? inBoxDirect(...box) : liveAircraftInBox(...box).then((rows) => ({ list: rows.map(fromRow), militaryOnly: false }));
+    // the service sleeps on free hosting and takes a while to wake: meanwhile fetch directly
+    const { list, militaryOnly } = sky
+      ? await fromSkyService<LiveAircraftRow[]>(`w=${box[0]}&s=${box[1]}&e=${box[2]}&n=${box[3]}`).then((rows) => ({ list: rows.map(fromRow), militaryOnly: false }), direct)
+      : await direct();
     const all = list.filter((a) => inBox(a.lat, a.lon, w, s, e, n, VIEW_MARGIN_DEG));
     return Response.json({ ...flightsView(all, f), militaryOnly });
   } catch (err) {

@@ -157,6 +157,13 @@ export async function search(q: string): Promise<Aircraft[]> {
 // ---- without the worker (serverless hosting): aircraft come straight from the sources ----
 // OpenSky refuses cloud servers (Vercel, Cloudflare), so only the readsb networks are used: one 250 nm circle per request.
 
+/** The standalone aircraft service (worker `sky-server`, e.g. on Render), when there is one */
+export async function fromSkyService<T>(query: string): Promise<T> {
+  const r = await fetch(`${process.env.SKY_URL}/aircraft?${query}`, { signal: AbortSignal.timeout(8_000), cache: "no-store" });
+  if (!r.ok) throw new Error(`aircraft service HTTP ${r.status}`);
+  return (await r.json()) as T;
+}
+
 /** True when no worker fills aircraft_live, e.g. on Vercel */
 export const DIRECT = !!process.env.VERCEL || process.env.FLIGHTS_DIRECT === "1";
 
