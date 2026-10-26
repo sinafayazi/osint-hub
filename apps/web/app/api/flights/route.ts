@@ -35,6 +35,7 @@ export async function GET(req: Request) {
     return Response.json(flightsView(all, f));
   } catch (err) {
     if (err instanceof BusyError) return Response.json({ error: "busy" }, { status: 429, headers: { "retry-after": "30" } });
-    return Response.json({ error: (err as Error).message }, { status: 502 });
+    const c = (err as { cause?: { code?: string } }).cause;
+    return Response.json({ error: [(err as Error).message, c?.code].filter(Boolean).join() }, { status: 502 });
   }
 }

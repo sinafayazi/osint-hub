@@ -113,8 +113,8 @@ const lastGood = new Map<string, Aircraft[]>();
 
 export class BusyError extends Error {}
 
-async function get(path: string): Promise<Aircraft[]> {
-  return cached(`adsb:${path}`, 30_000, async () => {
+async function get(path: string, base = BASE): Promise<Aircraft[]> {
+  return cached(`adsb:${base}${path}`, 30_000, async () => {
     const now = Date.now();
     calls = calls.filter((t) => now - t < 60_000);
     if (calls.length >= BUDGET) {
@@ -123,14 +123,14 @@ async function get(path: string): Promise<Aircraft[]> {
       throw new BusyError("busy");
     }
     calls.push(now);
-    const res = await fetch(`${BASE}${path}`, { headers: { "user-agent": UA }, signal: AbortSignal.timeout(20_000) });
+    const res = await fetch(`${base}${path}`, { headers: { "user-agent": UA }, signal: AbortSignal.timeout(20_000) });
     if (!res.ok) {
       const stale = lastGood.get(path);
       if (stale) return stale;
-      throw new Error(`adsb.lol HTTP ${res.status}`);
+      throw new Error(`${new URL(base).host} HTTP ${res.status}`);
     }
-    const json = (await res.json()) as { ac?: RawAircraft[] };
-    const list = (json.ac ?? []).map(normalize).filter((x): x is Aircraft => x !== null);
+    const json = (await res.json()) as { ac?: RawAircraft[]; aircraft?: RawAircraft[] };
+    const list = (json.ac ?? json.aircraft ?? []).map(normalize).filter((x): x is Aircraft => x !== null);
     lastGood.set(path, list);
     if (lastGood.size > 200) lastGood.delete(lastGood.keys().next().value!);
     return list;
@@ -196,6 +196,9 @@ async function openSkyBox(w: number, s: number, e: number, n: number): Promise<A
   });
 }
 
+/** "fetch failed" hides the reason (refused, timeout, DNS) in its cause */
+const why = (e: unknown) => { const c = (e as { cause?: { code?: string; message?: string } }).cause; return [(e as Error).message, c?.code ?? c?.message].filter(Boolean).join(" "); };
+
 /** Aircraft in the box: adsb.lol around the centre for small views, OpenSky for wide ones (or when adsb.lol is busy) */
 export async function inBoxDirect(w: number, s: number, e: number, n: number): Promise<Aircraft[]> {
   const lat = (s + n) / 2, lon = (w + e) / 2;
@@ -203,7 +206,13 @@ export async function inBoxDirect(w: number, s: number, e: number, n: number): P
   if (nm <= MAX_POINT_NM) {
     // rounded so nearby views share one upstream call
     const r = Math.min(MAX_POINT_NM, Math.ceil(nm / 25) * 25);
-    try { return await get(`/point/${lat.toFixed(1)}/${lon.toFixed(1)}/${r}`); } catch { /* busy: try OpenSky */ }
+    const at = [lat.toFixed(1), lon.toFixed(1)];
+    // some networks refuse cloud-hosting addresses: try the next one, keeping the reason for the error
+    const errors: string[] = [];
+    for (const [base, path] of [[BASE, `/point/${at[0]}/${at[1]}/${r}`], ["https://opendata.adsb.fi/api/v2", `/lat/${at[0]}/lon/${at[1]}/dist/${r}`]]) {
+      try { return await get(path, base); } catch (e) { errors.push(`${new URL(base).host}: ${why(e)}`); }
+    }
+    return openSkyBox(w, s, e, n).catch((e) => { throw new Error([...errors, `opensky: ${why(e)}`].join("; ")); });
   }
   return openSkyBox(w, s, e, n);
 }

@@ -184,6 +184,8 @@ export function getDb(): Promise<Client> {
   ready ??= (async () => {
     if (REMOTE) client = createClient({ url: process.env.TURSO_DATABASE_URL!, authToken: process.env.TURSO_AUTH_TOKEN });
     else {
+      // serverless hosts have no lasting disk: a missing setting must say so, not fail on mkdir
+      if (process.env.VERCEL) throw new Error("TURSO_DATABASE_URL is not set");
       mkdirSync(dirname(DB_PATH), { recursive: true });
       client = createClient({ url: `file:${DB_PATH}` });
       await client.execute("PRAGMA journal_mode = WAL");
