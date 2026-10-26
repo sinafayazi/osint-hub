@@ -105,10 +105,12 @@ function normalize(a: RawAircraft): Aircraft | null {
   };
 }
 
-// adsb.lol allows 10 requests/minute per IP, shared by every visitor of this server:
-// spend at most 8, cache 30 s, and fall back to the last good answer when the budget is gone.
-const BUDGET = 8;
-let calls: number[] = [];
+// Limits per IP, shared by every visitor of this server: adsb.lol 4/s and 60/min (its x-ratelimit header), adsb.fi 1/s.
+// Requests to each source are spaced out, a minute's budget is kept under the limit, answers are cached 30 s,
+// and the last good answer is used when the budget is gone.
+const FI = "https://opendata.adsb.fi/api/v2";
+const LIMITS: Record<string, { gapMs: number; perMin: number }> = { [BASE]: { gapMs: 260, perMin: 50 }, [FI]: { gapMs: 1100, perMin: 40 } };
+const calls = new Map<string, number[]>(), nextSlot = new Map<string, number>();
 const lastGood = new Map<string, Aircraft[]>();
 
 export class BusyError extends Error {}
@@ -116,22 +118,26 @@ export class BusyError extends Error {}
 async function get(path: string, base = BASE): Promise<Aircraft[]> {
   return cached(`adsb:${base}${path}`, 30_000, async () => {
     const now = Date.now();
-    calls = calls.filter((t) => now - t < 60_000);
-    if (calls.length >= BUDGET) {
-      const stale = lastGood.get(path);
+    const recent = (calls.get(base) ?? []).filter((t) => now - t < 60_000);
+    calls.set(base, recent);
+    if (recent.length >= LIMITS[base].perMin) {
+      const stale = lastGood.get(base + path);
       if (stale) return stale;
       throw new BusyError("busy");
     }
-    calls.push(now);
+    recent.push(now);
+    const at = Math.max(now, nextSlot.get(base) ?? 0);
+    nextSlot.set(base, at + LIMITS[base].gapMs);
+    if (at > now) await new Promise((ok) => setTimeout(ok, at - now));
     const res = await fetch(`${base}${path}`, { headers: { "user-agent": UA }, signal: AbortSignal.timeout(20_000) });
     if (!res.ok) {
-      const stale = lastGood.get(path);
+      const stale = lastGood.get(base + path);
       if (stale) return stale;
       throw new Error(`${new URL(base).host} HTTP ${res.status}`);
     }
     const json = (await res.json()) as { ac?: RawAircraft[]; aircraft?: RawAircraft[] };
     const list = (json.ac ?? json.aircraft ?? []).map(normalize).filter((x): x is Aircraft => x !== null);
-    lastGood.set(path, list);
+    lastGood.set(base + path, list);
     if (lastGood.size > 200) lastGood.delete(lastGood.keys().next().value!);
     return list;
   });
@@ -149,74 +155,52 @@ export async function search(q: string): Promise<Aircraft[]> {
 }
 
 // ---- without the worker (serverless hosting): aircraft come straight from the sources ----
+// OpenSky refuses cloud servers (Vercel, Cloudflare), so only the readsb networks are used: one 250 nm circle per request.
 
 /** True when no worker fills aircraft_live, e.g. on Vercel */
 export const DIRECT = !!process.env.VERCEL || process.env.FLIGHTS_DIRECT === "1";
 
-const NM_PER_DEG = 60, MAX_POINT_NM = 250;
-const OS_CAT = ["", "", "A1", "A2", "A3", "A4", "A5", "A6", "A7", "B1", "B2", "B3", "B4", "", "B6", "B7", "C1", "C2", "C3", "C4", "C5"];
-
-let osToken: { value: string; until: number } | null = null;
-async function openSkyAuth(): Promise<Record<string, string>> {
-  const id = process.env.OPENSKY_CLIENT_ID, secret = process.env.OPENSKY_CLIENT_SECRET;
-  if (!id || !secret) return {};
-  if (!osToken || Date.now() > osToken.until) {
-    const r = await fetch("https://auth.opensky-network.org/auth/realms/opensky-network/protocol/openid-connect/token", {
-      method: "POST", headers: { "content-type": "application/x-www-form-urlencoded" },
-      body: new URLSearchParams({ grant_type: "client_credentials", client_id: id, client_secret: secret }), signal: AbortSignal.timeout(15_000),
-    });
-    if (!r.ok) throw new Error(`OpenSky auth HTTP ${r.status}`);
-    const j = (await r.json()) as { access_token: string; expires_in: number };
-    osToken = { value: j.access_token, until: Date.now() + (j.expires_in - 60) * 1000 };
-  }
-  return { authorization: `Bearer ${osToken.value}` };
-}
-
-/** OpenSky /states/all for a box (whole degrees, so nearby views share the cache) */
-async function openSkyBox(w: number, s: number, e: number, n: number): Promise<Aircraft[]> {
-  const [lomin, lamin, lomax, lamax] = [Math.floor(Math.max(-180, w)), Math.floor(Math.max(-90, s)), Math.ceil(Math.min(180, e)), Math.ceil(Math.min(90, n))];
-  return cached(`os:${lomin},${lamin},${lomax},${lamax}`, 90_000, async () => {
-    const q = lomax - lomin >= 360 && lamax - lamin >= 180 ? "" : `&lamin=${lamin}&lomin=${lomin}&lamax=${lamax}&lomax=${lomax}`;
-    // on Vercel through our edge route (see app/api/opensky), which can reach OpenSky
-    const site = process.env.VERCEL_PROJECT_PRODUCTION_URL;
-    const r = site
-      ? await fetch(`https://${site}/api/opensky?x=1${q}`, { signal: AbortSignal.timeout(25_000) })
-      : await fetch(`https://opensky-network.org/api/states/all?extended=1${q}`, { headers: { "user-agent": UA, ...(await openSkyAuth()) }, signal: AbortSignal.timeout(25_000) });
-    if (!r.ok) throw new Error(`OpenSky HTTP ${r.status}`);
-    const j = (await r.json()) as { states: (string | number | boolean | null)[][] | null };
-    return (j.states ?? []).flatMap(([hex, callsign, country, timePos, lastContact, lon, lat, baroAlt, onGround, velocity, track, vrate, , geoAlt, squawk, , , category]) => {
-      if (typeof lat !== "number" || typeof lon !== "number" || typeof hex !== "string") return [];
-      const alt = typeof baroAlt === "number" ? baroAlt : typeof geoAlt === "number" ? geoAlt : null;
-      const seen = ((typeof timePos === "number" ? timePos : lastContact) as number) * 1000;
-      return [fromRow({
-        hex, callsign: typeof callsign === "string" ? callsign : null, reg: null, type: null, mil: 0, country: typeof country === "string" ? country : null,
-        lat, lon, alt: alt == null ? null : Math.round(alt * 3.28084), on_ground: onGround ? 1 : 0,
-        gs: typeof velocity === "number" ? Math.round(velocity * 1.94384) : null, track: typeof track === "number" ? track : null,
-        vrate: typeof vrate === "number" ? Math.round(vrate * 3.28084 * 60) : null, squawk: typeof squawk === "string" ? squawk : null,
-        category: typeof category === "number" ? OS_CAT[category] || null : null, extra: null, source: "opensky",
-        seen_at: new Date(seen).toISOString(), first_seen: new Date(seen).toISOString(),
-      })];
-    });
-  });
-}
+const NM_PER_DEG = 60, CIRCLE_NM = 250, STEP_DEG = 5, MAX_CIRCLES = 16;
 
 /** "fetch failed" hides the reason (refused, timeout, DNS) in its cause */
 const why = (e: unknown) => { const c = (e as { cause?: { code?: string; message?: string } }).cause; return [(e as Error).message, c?.code ?? c?.message].filter(Boolean).join(" "); };
 
-/** Aircraft in the box: adsb.lol around the centre for small views, OpenSky for wide ones (or when adsb.lol is busy) */
-export async function inBoxDirect(w: number, s: number, e: number, n: number): Promise<Aircraft[]> {
+/** One circle from adsb.lol (the faster limit), adsb.fi when that fails */
+async function circle(lat: number, lon: number, nm: number): Promise<Aircraft[]> {
+  const lol = [BASE, `/point/${lat}/${lon}/${nm}`] as const, fi = [FI, `/lat/${lat}/lon/${lon}/dist/${nm}`] as const;
+  const errors: string[] = [];
+  for (const [base, path] of [lol, fi]) {
+    try { return await get(path, base); } catch (e) { errors.push(`${new URL(base).host}: ${why(e)}`); }
+  }
+  throw new Error(errors.join("; "));
+}
+
+/** Centres of the 5° grid cells covering the box (a 250 nm circle covers its cell); null when there are too many */
+export function circleCentres(w: number, s: number, e: number, n: number): [number, number][] | null {
+  const cell = (v: number) => Math.floor(v / STEP_DEG) * STEP_DEG + STEP_DEG / 2;
+  const lats: number[] = [], lons: number[] = [];
+  for (let la = cell(Math.max(-89, s)); la - STEP_DEG / 2 < Math.min(89, n); la += STEP_DEG) lats.push(la);
+  for (let lo = cell(w); lo - STEP_DEG / 2 < e; lo += STEP_DEG) lons.push(((lo + 540) % 360) - 180);
+  if (lats.length * lons.length > MAX_CIRCLES) return null;
+  return lats.flatMap((la) => lons.map((lo) => [la, lo] as [number, number]));
+}
+
+/**
+ * Aircraft in the box: one circle for a zoomed-in view, a few grid circles for a region,
+ * and for anything wider only military aircraft worldwide (`militaryOnly`), so the map can ask to zoom in.
+ */
+export async function inBoxDirect(w: number, s: number, e: number, n: number): Promise<{ list: Aircraft[]; militaryOnly: boolean }> {
   const lat = (s + n) / 2, lon = (w + e) / 2;
   const nm = Math.hypot((n - s) / 2, ((e - w) / 2) * Math.cos((lat * Math.PI) / 180)) * NM_PER_DEG;
-  if (nm <= MAX_POINT_NM) {
-    // rounded so nearby views share one upstream call
-    const r = Math.min(MAX_POINT_NM, Math.ceil(nm / 25) * 25);
-    const at = [lat.toFixed(1), lon.toFixed(1)];
-    // some networks refuse cloud-hosting addresses: try the next one, keeping the reason for the error
-    const errors: string[] = [];
-    for (const [base, path] of [[BASE, `/point/${at[0]}/${at[1]}/${r}`], ["https://opendata.adsb.fi/api/v2", `/lat/${at[0]}/lon/${at[1]}/dist/${r}`]]) {
-      try { return await get(path, base); } catch (e) { errors.push(`${new URL(base).host}: ${why(e)}`); }
-    }
-    return openSkyBox(w, s, e, n).catch((e) => { throw new Error([...errors, `opensky: ${why(e)}`].join("; ")); });
-  }
-  return openSkyBox(w, s, e, n);
+  // rounded so nearby views share one upstream call
+  if (nm <= CIRCLE_NM) return { list: await circle(+lat.toFixed(1), +lon.toFixed(1), Math.min(CIRCLE_NM, Math.ceil(nm / 25) * 25)), militaryOnly: false };
+  const centres = circleCentres(w, s, e, n);
+  if (!centres) return { list: await get("/mil"), militaryOnly: true };
+  const answers = await Promise.allSettled(centres.map(([la, lo]) => circle(la, lo, CIRCLE_NM)));
+  const ok = answers.flatMap((a) => (a.status === "fulfilled" ? [a.value] : []));
+  if (!ok.length) throw (answers[0] as PromiseRejectedResult).reason;
+  // circles overlap: keep the freshest report of each aircraft
+  const best = new Map<string, Aircraft>();
+  for (const a of ok.flat()) if ((best.get(a.hex)?.ageSec ?? Infinity) > a.ageSec) best.set(a.hex, a);
+  return { list: [...best.values()], militaryOnly: false };
 }

@@ -45,6 +45,7 @@ export function AircraftLayer({ map, t, locale, selected, onSelect, slots, view3
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [updated, setUpdated] = useState<string | null>(null);
+  const [militaryOnly, setMilitaryOnly] = useState(false);
   const [follow, setFollow] = useState(true); // keep the selected aircraft centred until the user drags the map
   const [detail, setDetail] = useState<{ aircraft: Aircraft; track: Track } | null>(null);
   const [watch, setWatch] = useState<string[]>([]);
@@ -95,6 +96,7 @@ export function AircraftLayer({ map, t, locale, selected, onSelect, slots, view3
     receivedAt.current = at ?? Date.now();
     setPlanes(body.aircraft);
     setTotal(body.total);
+    setMilitaryOnly(!!body.militaryOnly);
     setCounts(body.counts);
     setUpdated(new Date().toISOString());
   }, [map, filters, f.busy]);
@@ -332,6 +334,7 @@ export function AircraftLayer({ map, t, locale, selected, onSelect, slots, view3
         <span className="inline-flex items-center gap-1.5 text-xs text-muted">
           {loading && <Loader2 size={11} className="animate-spin" />}
           {num(planes.length, locale)}{updated && <> · {fmt(f.updated, { ago: ago(updated, t.common.ago, locale) })}</>}
+          {militaryOnly && !error && <span className="text-warn">· {f.militaryOnly}</span>}
           {error && <span className="inline-flex items-center gap-1 text-warn"><AlertTriangle size={11} /> {error}</span>}
         </span>, slots.status)}
       {createPortal(

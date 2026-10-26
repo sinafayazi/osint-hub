@@ -32,9 +32,10 @@ export async function GET(req: Request) {
     // fetched live, nothing is drawn ahead of its position: no padding, so zoomed-in views stay small enough for adsb.lol/adsb.fi
     const pad = DIRECT ? 0 : PAD_DEG;
     const latPad = pad, lonPad = Math.min(10, pad / Math.max(0.2, Math.cos((((s + n) / 2) * Math.PI) / 180)));
-    const all = (DIRECT ? await inBoxDirect(w - lonPad, s - latPad, e + lonPad, n + latPad) : (await liveAircraftInBox(w - lonPad, s - latPad, e + lonPad, n + latPad)).map(fromRow))
-      .filter((a) => inBox(a.lat, a.lon, w, s, e, n, VIEW_MARGIN_DEG));
-    return Response.json(flightsView(all, f));
+    const { list, militaryOnly } = DIRECT ? await inBoxDirect(w - lonPad, s - latPad, e + lonPad, n + latPad)
+      : { list: (await liveAircraftInBox(w - lonPad, s - latPad, e + lonPad, n + latPad)).map(fromRow), militaryOnly: false };
+    const all = list.filter((a) => inBox(a.lat, a.lon, w, s, e, n, VIEW_MARGIN_DEG));
+    return Response.json({ ...flightsView(all, f), militaryOnly });
   } catch (err) {
     if (err instanceof BusyError) return Response.json({ error: "busy" }, { status: 429, headers: { "retry-after": "30" } });
     const c = (err as { cause?: { code?: string } }).cause;

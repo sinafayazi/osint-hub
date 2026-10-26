@@ -245,6 +245,7 @@
     "operator": "Operator",
     "hex": "ICAO hex",
     "emergency": "Emergency squawk",
+    "militaryOnly": "Military only: zoom in to see all aircraft",
     "updated": "Updated {ago}",
     "busy": "The data source is rate-limited; showing the last update. Try again in a minute.",
     "noResults": "No aircraft found.",
