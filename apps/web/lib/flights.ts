@@ -177,7 +177,11 @@ async function openSkyBox(w: number, s: number, e: number, n: number): Promise<A
   const [lomin, lamin, lomax, lamax] = [Math.floor(Math.max(-180, w)), Math.floor(Math.max(-90, s)), Math.ceil(Math.min(180, e)), Math.ceil(Math.min(90, n))];
   return cached(`os:${lomin},${lamin},${lomax},${lamax}`, 90_000, async () => {
     const q = lomax - lomin >= 360 && lamax - lamin >= 180 ? "" : `&lamin=${lamin}&lomin=${lomin}&lamax=${lamax}&lomax=${lomax}`;
-    const r = await fetch(`https://opensky-network.org/api/states/all?extended=1${q}`, { headers: { "user-agent": UA, ...(await openSkyAuth()) }, signal: AbortSignal.timeout(25_000) });
+    // on Vercel through our edge route (see app/api/opensky), which can reach OpenSky
+    const site = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+    const r = site
+      ? await fetch(`https://${site}/api/opensky?x=1${q}`, { signal: AbortSignal.timeout(25_000) })
+      : await fetch(`https://opensky-network.org/api/states/all?extended=1${q}`, { headers: { "user-agent": UA, ...(await openSkyAuth()) }, signal: AbortSignal.timeout(25_000) });
     if (!r.ok) throw new Error(`OpenSky HTTP ${r.status}`);
     const j = (await r.json()) as { states: (string | number | boolean | null)[][] | null };
     return (j.states ?? []).flatMap(([hex, callsign, country, timePos, lastContact, lon, lat, baroAlt, onGround, velocity, track, vrate, , geoAlt, squawk, , , category]) => {
