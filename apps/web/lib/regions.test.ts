@@ -13,6 +13,7 @@ describe("regions", () => {
     expect(layersFor("ukraine", null, LAYERS).uaalerts).toBe(true);
     expect(layersFor("iran", null, LAYERS).uaalerts).toBe(false);
     expect(layersFor("iran", "aircraft,uaalerts", LAYERS)).toMatchObject({ aircraft: true, uaalerts: false, world: false });
+    expect(layersFor("world", null, LAYERS).events).toBe(true);
   });
   it("knows its regions", () => {
     expect(isRegion("ukraine")).toBe(true);

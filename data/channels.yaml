@@ -5,3 +5,18 @@
 - handle: shin_persian
   name: { en: Shin, fa: شین }
   enabled: true
+- handle: iranintltv
+  name: { en: Iran International, fa: ایران اینترنشنال }
+  enabled: true
+- handle: hranews
+  name: { en: HRANA, fa: خبرگزاری هرانا }
+  enabled: true
+- handle: Tasvir_1500
+  name: { en: 1500tasvir, fa: ۱۵۰۰ تصویر }
+  enabled: true
+- handle: radiofarda
+  name: { en: Radio Farda, fa: رادیو فردا }
+  enabled: true
+- handle: bbcpersian
+  name: { en: BBC Persian, fa: بی‌بی‌سی فارسی }
+  enabled: true

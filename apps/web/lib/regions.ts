@@ -20,7 +20,7 @@ export interface Region {
 export const LOCAL_LAYERS: LayerId[] = ["events", "uaalerts"];
 
 export const REGIONS: Record<RegionId, Region> = {
-  world: { bounds: [-170, -55, 170, 72], layers: ["world", "outages", "jamming", "quakes"], local: [] },
+  world: { bounds: [-170, -55, 170, 72], layers: ["world", "events", "outages", "jamming", "quakes"], local: ["events", "uaalerts"] },
   middleeast: { bounds: [25, 12, 63.5, 42], layers: ["aircraft", "ships", "world", "events", "fires", "jamming", "outages"], local: ["events"] },
   iran: { bounds: [44, 25, 63.5, 39.8], layers: ["aircraft", "world", "events", "fires", "jamming", "outages"], local: ["events"], outages: "IR" },
   levant: { bounds: [33.5, 29.3, 42.5, 37.5], layers: ["aircraft", "ships", "world", "fires", "jamming", "outages"], local: [], outages: "SY" },
