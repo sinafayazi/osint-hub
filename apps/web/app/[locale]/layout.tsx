@@ -5,6 +5,7 @@ import { Inter, Vazirmatn, JetBrains_Mono } from "next/font/google";
 import { LOCALES, isLocale, getDict, dir } from "@/lib/i18n";
 import { Header } from "@/components/Header";
 import { PrefsProvider } from "@/components/Prefs";
+import { SITE_URL } from "@/lib/site";
 import "../globals.css";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
@@ -19,7 +20,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { locale } = await params;
   if (!isLocale(locale)) return {};
   const t = getDict(locale);
-  return { title: { default: t.site.name, template: `%s · ${t.site.name}` }, description: t.site.tagline };
+  return { metadataBase: new URL(SITE_URL), title: { default: t.site.name, template: `%s · ${t.site.name}` }, description: t.site.tagline,
+    openGraph: { siteName: t.site.name, locale, type: "website" } };
 }
 
 export default async function LocaleLayout({ children, params }: { children: React.ReactNode; params: Promise<{ locale: string }> }) {
