@@ -1,7 +1,7 @@
 import type { Map as MlMap } from "maplibre-gl";
 import type { Dict, Locale } from "@/lib/i18n";
 
-export const LAYERS = ["aircraft", "ships", "world", "events", "uaalerts", "fires", "jamming", "outages", "quakes", "radar", "satellites"] as const;
+export const LAYERS = ["aircraft", "ships", "world", "verified", "reports", "events", "uaalerts", "fires", "jamming", "outages", "quakes", "radar", "satellites"] as const;
 export type LayerId = (typeof LAYERS)[number];
 /** where a layer puts its UI on the live map page */
 export type Slot = "status" | "controls" | "detail" | "list";

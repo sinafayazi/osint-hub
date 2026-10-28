@@ -5,6 +5,8 @@ try { process.loadEnvFile(fileURLToPath(new URL("../../../.env", import.meta.url
 
 import { checkAllLinks } from "./links";
 import { ingestAll, resetRuleEvents } from "./ingest";
+import { discoverDeep } from "./discover";
+import { buildPlaces } from "./places";
 import { startAisStream } from "./ais";
 import { updateSanctions } from "./sanctions";
 import { updateWmn } from "./wmn";
@@ -25,6 +27,8 @@ async function safely(name: string, fn: () => Promise<unknown>) {
 const cmd = process.argv[2];
 if (cmd === "links") await checkAllLinks();
 else if (cmd === "ingest") await ingestAll();
+else if (cmd === "discover") await discoverDeep();
+else if (cmd === "places") await buildPlaces();
 else if (cmd === "sanctions") await updateSanctions();
 else if (cmd === "wmn") await updateWmn();
 else if (cmd === "aircraft-types") await updateAircraftTypes();

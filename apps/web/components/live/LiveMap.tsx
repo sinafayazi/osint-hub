@@ -2,7 +2,7 @@
 import { useCallback, useEffect, useState } from "react";
 import {
   Plane, Ship, MapPinned, Flame, Satellite, RadioTower, WifiOff, Activity, CloudRain, Globe2, ExternalLink, MousePointerClick,
-  History, Layers, PanelRight, Box, ChevronDown, X, List, Info, Plus, Minus, Compass, Siren, Earth, Check,
+  History, Layers, PanelRight, Box, ChevronDown, X, List, Info, Plus, Minus, Compass, Siren, Earth, Check, ShieldCheck, Zap,
 } from "lucide-react";
 import type { Dict, Locale } from "@/lib/i18n";
 import type { EventView } from "@/lib/events";
@@ -14,6 +14,8 @@ import { LAYERS, type LayerId, type Slot } from "./types";
 import { AircraftLayer } from "./AircraftLayer";
 import { ShipsLayer } from "./ShipsLayer";
 import { WorldLayer } from "./WorldLayer";
+import { VerifiedLayer } from "./VerifiedLayer";
+import { ReportsLayer } from "./ReportsLayer";
 import { EventsLayer } from "./EventsLayer";
 import { FiresLayer } from "./FiresLayer";
 import { SatellitesLayer } from "./SatellitesLayer";
@@ -32,7 +34,7 @@ const LAYER_UI: Record<LayerId, { icon: typeof Plane; color: string }> = {
   aircraft: { icon: Plane, color: "#3b82f6" }, ships: { icon: Ship, color: "#14b8a6" }, world: { icon: Globe2, color: "#dc2626" },
   events: { icon: MapPinned, color: "#e8590c" }, fires: { icon: Flame, color: "#fd7e14" }, jamming: { icon: RadioTower, color: "#ef4444" },
   outages: { icon: WifiOff, color: "#f43f5e" }, quakes: { icon: Activity, color: "#f97316" }, radar: { icon: CloudRain, color: "#38bdf8" },
-  satellites: { icon: Satellite, color: "#facc15" }, uaalerts: { icon: Siren, color: "#ef4444" },
+  satellites: { icon: Satellite, color: "#facc15" }, verified: { icon: ShieldCheck, color: "#a855f7" }, reports: { icon: Zap, color: "#e11d48" }, uaalerts: { icon: Siren, color: "#ef4444" },
 };
 const SLOTS: Slot[] = ["status", "controls", "detail", "list"];
 
@@ -380,6 +382,8 @@ export function LiveMap({ t, locale, events, channels, shipsConfigured }: {
       </div>
 
       {live("world") && <WorldLayer {...props("world")} />}
+      {live("verified") && <VerifiedLayer {...props("verified")} />}
+      {live("reports") && <ReportsLayer {...props("reports")} />}
       {live("events") && <EventsLayer {...props("events")} events={events} channels={channels} />}
       {live("fires") && <FiresLayer {...props("fires")} />}
       {live("ships") && <ShipsLayer {...props("ships")} />}

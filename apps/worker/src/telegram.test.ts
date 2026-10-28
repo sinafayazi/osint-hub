@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { parseChannelPage, parseChannelInfo } from "./telegram";
+import { parseChannelPage, parseChannelInfo, mentionedHandles } from "./telegram";
 
 const html = readFileSync(new URL("./fixtures/vahidonline.html", import.meta.url), "utf8");
 
@@ -30,9 +30,13 @@ describe("parseChannelInfo", () => {
   });
   it("reads forwards and links inside a post", () => {
     const [p] = parseChannelPage(`<div class="tgme_widget_message" data-post="x/5">
-      <div class="tgme_widget_message_forwarded_from">Forwarded from <a class="tgme_widget_message_forwarded_from_name" href="https://t.me/src">Source Chan</a></div>
+      <div class="tgme_widget_message_forwarded_from">Forwarded from <a class="tgme_widget_message_forwarded_from_name" href="https://t.me/source_chan">Source Chan</a></div>
       <div class="tgme_widget_message_text">see <a href="https://example.com/a">this</a></div>
       <a class="tgme_widget_message_date"><time datetime="2026-10-01T10:00:00+00:00"></time></a></div>`);
-    expect(p).toMatchObject({ forwardedFrom: "Source Chan", links: ["https://example.com/a"] });
+    expect(p).toMatchObject({ forwardedFrom: "Source Chan", links: ["https://example.com/a"], mentions: ["source_chan"] });
+  });
+  it("finds the channels a post points at, but not itself, bots or t.me system paths", () => {
+    expect(mentionedHandles("Me_Chan", "https://t.me/Faytuks/123", ["https://t.me/me_chan/5", "https://t.me/joinchat/abc", "https://t.me/news_bot", "https://t.me/s/osintdefender"],
+      "via @AuroraIntel and @Faytuks, mail a@b.com")).toEqual(["faytuks", "osintdefender", "auroraintel"]);
   });
 });

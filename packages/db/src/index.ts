@@ -174,6 +174,34 @@ CREATE TABLE IF NOT EXISTS submissions (
   created_at TEXT NOT NULL,
   status     TEXT NOT NULL DEFAULT 'open'
 );
+-- Fast, unverified reports from worldwide OSINT channels (keyword rules); kept two weeks
+CREATE TABLE IF NOT EXISTS reports (
+  channel   TEXT NOT NULL,
+  post_id   INTEGER NOT NULL,
+  posted_at TEXT NOT NULL,
+  kind      TEXT NOT NULL,
+  place     TEXT NOT NULL,
+  country   TEXT NOT NULL,
+  lat       REAL NOT NULL,
+  lon       REAL NOT NULL,
+  precise   INTEGER NOT NULL,
+  text      TEXT NOT NULL,
+  PRIMARY KEY (channel, post_id)
+);
+CREATE INDEX IF NOT EXISTS reports_time ON reports(posted_at);
+-- Telegram channels found by following forwards, links and @mentions (handle in lowercase)
+CREATE TABLE IF NOT EXISTS tg_channels (
+  handle      TEXT PRIMARY KEY,
+  status      TEXT NOT NULL DEFAULT 'new', -- new | active | rejected
+  scope       TEXT,                        -- iran | world
+  title       TEXT,
+  subscribers INTEGER,
+  score       REAL,
+  mentions    INTEGER NOT NULL DEFAULT 0,
+  sources     TEXT NOT NULL DEFAULT '[]',  -- channels that pointed here (JSON, capped)
+  first_seen  TEXT NOT NULL,
+  checked_at  TEXT
+);
 `;
 
 let client: Client | undefined;
@@ -390,6 +418,11 @@ export interface WorldEventRow {
 /** World events since `sinceDay` reported by at least `minArticles` articles, most reported first */
 export const worldEvents = (sinceDay: string, minArticles: number, limit = 3000) =>
   all<WorldEventRow>("SELECT * FROM world_events WHERE day >= ? AND articles >= ? ORDER BY articles DESC LIMIT ?", [sinceDay, minArticles, limit]);
+
+export interface ReportRow { channel: string; post_id: number; posted_at: string; kind: string; place: string; country: string; lat: number; lon: number; precise: number; text: string }
+/** Fast reports from worldwide OSINT channels since `sinceIso`, newest first */
+export const recentReports = (sinceIso: string, limit = 3000) =>
+  all<ReportRow>("SELECT * FROM reports WHERE posted_at >= ? ORDER BY posted_at DESC LIMIT ?", [sinceIso, limit]);
 
 /** Headline numbers for the home page */
 export async function liveStats(): Promise<{ aircraft: number; military: number; worldToday: number }> {

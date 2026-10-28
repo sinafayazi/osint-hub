@@ -1,6 +1,7 @@
 {
   "site": {
     "name": "OSINT Hub",
+    "title": "OSINT Hub — Iran live map: protests, flights, ships and internet outages",
     "tagline": "Open-source intelligence tools, workflows and live event maps — in one place."
   },
   "nav": {
@@ -499,6 +500,8 @@
     "satellites": "Satellites",
     "jamming": "GPS jamming",
     "outages": "Internet outages (IODA)",
+    "verified": "Verified events (GeoConfirmed)",
+    "reports": "Fast reports (Telegram OSINT)",
     "quakes": "Earthquakes (USGS)",
     "radar": "Rain radar (RainViewer)",
     "world": "World conflict & protests (GDELT)",
@@ -513,6 +516,8 @@
       "fires": "Fires seen from space by NASA satellites in the last day",
       "jamming": "Where aircraft report broken GPS: jamming or spoofing",
       "outages": "Countries whose internet dropped (IODA); a region opens its provinces",
+      "verified": "Strikes, damage and movements geolocated by OSINT volunteers from photos, video and satellite images",
+      "reports": "Strikes, launches and alerts posted minutes ago by OSINT channels worldwide; unverified",
       "quakes": "Earthquakes from the US Geological Survey",
       "radar": "Rain and snow from weather radars",
       "satellites": "Where satellites are now, what they can see, when they pass over",
@@ -731,5 +736,42 @@
     "alertNow": "Air-raid alert now",
     "clear": "No alert now",
     "since": "Changed {ago}"
+  },
+  "verified": {
+    "range": "Time range",
+    "days": "{n} days",
+    "note": "Each point was geolocated and checked against imagery by GeoConfirmed volunteers. Verification takes time, so the newest events appear hours to days later.",
+    "source": "Source",
+    "geolocation": "Geolocation proof",
+    "origin": {
+      "VID": "Video",
+      "PIC": "Photo",
+      "SAT": "Satellite image",
+      "UAV": "Drone footage"
+    }
+  },
+  "reports": {
+    "range": "Time range",
+    "hours": "{n} h",
+    "note": "Read from OSINT Telegram channels (and channels they lead to) every run, typed and placed by keyword rules. Fast but unverified, and the place is the town named in the post: open the post to check. Town locations: GeoNames (CC BY 4.0).",
+    "unverified": "Unverified: an automatic reading of one channel's post.",
+    "open": "Open the post",
+    "precise": "Coordinates from the post",
+    "town": "Town named in the post",
+    "inView": "{count} reports in view",
+    "kind": {
+      "missile": "Missile",
+      "drone": "Drone",
+      "airstrike": "Airstrike",
+      "shelling": "Shelling",
+      "airdefense": "Air defence",
+      "explosion": "Explosion",
+      "jets": "Jets",
+      "naval": "Naval",
+      "movement": "Troop movement",
+      "clash": "Clashes",
+      "protest": "Protest",
+      "alert": "Alert / sirens"
+    }
   }
 }

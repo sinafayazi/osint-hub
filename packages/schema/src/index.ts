@@ -57,6 +57,8 @@ export const Channel = z.object({
   handle: z.string().regex(/^[A-Za-z0-9_]{4,}$/),
   name: Localized,
   enabled: z.boolean().default(true),
+  /** iran: Persian/Iran channels (keyword rules work); world: anywhere else (needs Claude extraction) */
+  scope: z.enum(["iran", "world"]).default("iran"),
 });
 export type Channel = z.infer<typeof Channel>;
 

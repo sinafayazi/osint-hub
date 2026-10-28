@@ -20,3 +20,22 @@
 - handle: bbcpersian
   name: { en: BBC Persian, fa: بی‌بی‌سی فارسی }
   enabled: true
+# Worldwide OSINT seeds: discovery follows what these forward and mention
+- handle: OSINTdefender
+  name: { en: OSINTdefender, fa: OSINTdefender }
+  scope: world
+- handle: ClashReport
+  name: { en: Clash Report, fa: Clash Report }
+  scope: world
+- handle: warmonitors
+  name: { en: War Monitor, fa: War Monitor }
+  scope: world
+- handle: AuroraIntel
+  name: { en: Aurora Intel, fa: Aurora Intel }
+  scope: world
+- handle: DeepStateUA
+  name: { en: DeepState, fa: DeepState }
+  scope: world
+- handle: wartranslated
+  name: { en: WarTranslated, fa: WarTranslated }
+  scope: world

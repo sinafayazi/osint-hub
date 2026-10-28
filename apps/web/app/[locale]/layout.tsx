@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { locale } = await params;
   if (!isLocale(locale)) return {};
   const t = getDict(locale);
-  return { metadataBase: new URL(SITE_URL), title: { default: t.site.name, template: `%s · ${t.site.name}` }, description: t.site.tagline,
+  return { metadataBase: new URL(SITE_URL), title: { default: t.site.title, template: `%s · ${t.site.name}` }, description: t.site.tagline,
     openGraph: { siteName: t.site.name, locale, type: "website" } };
 }
 

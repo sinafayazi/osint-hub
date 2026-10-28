@@ -20,15 +20,15 @@ export interface Region {
 export const LOCAL_LAYERS: LayerId[] = ["events", "uaalerts"];
 
 export const REGIONS: Record<RegionId, Region> = {
-  world: { bounds: [-170, -55, 170, 72], layers: ["world", "events", "outages", "jamming", "quakes"], local: ["events", "uaalerts"] },
-  middleeast: { bounds: [25, 12, 63.5, 42], layers: ["aircraft", "ships", "world", "events", "fires", "jamming", "outages"], local: ["events"] },
-  iran: { bounds: [44, 25, 63.5, 39.8], layers: ["aircraft", "world", "events", "fires", "jamming", "outages"], local: ["events"], outages: "IR" },
-  levant: { bounds: [33.5, 29.3, 42.5, 37.5], layers: ["aircraft", "ships", "world", "fires", "jamming", "outages"], local: [], outages: "SY" },
-  redsea: { bounds: [32, 11.5, 46, 28.5], layers: ["aircraft", "ships", "world", "fires", "jamming", "outages"], local: [], outages: "YE" },
-  ukraine: { bounds: [22, 43, 41, 53], layers: ["aircraft", "uaalerts", "world", "fires", "jamming", "outages"], local: ["uaalerts"], outages: "UA" },
-  europe: { bounds: [-12, 34, 45, 62], layers: ["aircraft", "ships", "world", "jamming", "outages"], local: ["uaalerts"] },
+  world: { bounds: [-170, -55, 170, 72], layers: ["world", "reports", "verified", "events", "outages", "jamming", "quakes"], local: ["events", "uaalerts"] },
+  middleeast: { bounds: [25, 12, 63.5, 42], layers: ["aircraft", "ships", "world", "reports", "verified", "events", "fires", "jamming", "outages"], local: ["events"] },
+  iran: { bounds: [44, 25, 63.5, 39.8], layers: ["aircraft", "world", "reports", "verified", "events", "fires", "jamming", "outages"], local: ["events"], outages: "IR" },
+  levant: { bounds: [33.5, 29.3, 42.5, 37.5], layers: ["aircraft", "ships", "world", "reports", "verified", "fires", "jamming", "outages"], local: [], outages: "SY" },
+  redsea: { bounds: [32, 11.5, 46, 28.5], layers: ["aircraft", "ships", "world", "reports", "verified", "fires", "jamming", "outages"], local: [], outages: "YE" },
+  ukraine: { bounds: [22, 43, 41, 53], layers: ["aircraft", "uaalerts", "world", "reports", "verified", "fires", "jamming", "outages"], local: ["uaalerts"], outages: "UA" },
+  europe: { bounds: [-12, 34, 45, 62], layers: ["aircraft", "ships", "world", "reports", "jamming", "outages"], local: ["uaalerts"] },
   asia: { bounds: [60, -10, 150, 55], layers: ["aircraft", "ships", "world", "quakes", "outages"], local: [] },
-  africa: { bounds: [-20, -36, 52, 38], layers: ["world", "fires", "outages", "quakes"], local: [] },
+  africa: { bounds: [-20, -36, 52, 38], layers: ["world", "verified", "fires", "outages", "quakes"], local: [] },
   americas: { bounds: [-170, -56, -30, 72], layers: ["aircraft", "world", "quakes", "outages"], local: [] },
 };
 

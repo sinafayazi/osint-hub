@@ -4,6 +4,8 @@ import { fetchChannel, type TgPost } from "./telegram";
 import { extractEvents } from "./extract";
 import { locate } from "./gazetteer";
 import { ruleEvents } from "./rules";
+import { recordMentions, checkCandidates, discoveredChannels } from "./discover";
+import { extractReports } from "./reports";
 
 const BATCH = 10;
 const BACKFILL_PAGES = 3; // first run per channel: ~60 posts
@@ -21,13 +23,15 @@ async function savePosts(posts: TgPost[]) {
   return fresh.length;
 }
 
-async function fetchNew(handle: string) {
-  const known = (await get<{ n: number }>("SELECT COUNT(*) n FROM posts WHERE channel = ?", [handle]))?.n ?? 0;
+async function fetchNew(handle: string, backfill = BACKFILL_PAGES) {
+  const known = (await get<{ n: number }>("SELECT COUNT(*) n FROM posts WHERE lower(channel) = lower(?)", [handle]))?.n ?? 0;
   let page = await fetchChannel(handle);
   let added = await savePosts(page);
+  await recordMentions(page);
   // backfill on first run, or keep paging while every post on the page was new (we fell behind)
-  for (let i = 1; page.length && (known === 0 ? i < BACKFILL_PAGES : added === page.length && i < 10); i++) {
+  for (let i = 1; page.length && (known === 0 ? i < backfill : added === page.length && i < 10); i++) {
     page = await fetchChannel(handle, Math.min(...page.map((p) => p.postId)));
+    await recordMentions(page);
     const n = await savePosts(page);
     added += n;
     if (known > 0 && n < page.length) break;
@@ -44,9 +48,9 @@ function pickExtractor(): Extractor {
   return process.env.ANTHROPIC_API_KEY || process.env.ANTHROPIC_AUTH_TOKEN || process.env.ANTHROPIC_PROFILE ? "ai" : "rules";
 }
 
-async function extractPending(log: (s: string) => void, method: Extractor) {
+async function extractPending(log: (s: string) => void, method: Extractor, channels: string[]) {
   const pending = await all<TgPost>(`SELECT channel, post_id postId, posted_at postedAt, text, has_media hasMedia, views
-    FROM posts WHERE extracted = 0 AND length(text) > 20 ORDER BY posted_at LIMIT 200`);
+    FROM posts WHERE extracted = 0 AND length(text) > 20 AND lower(channel) IN (SELECT lower(value) FROM json_each(?)) ORDER BY posted_at LIMIT 200`, [JSON.stringify(channels)]);
   // posts with no text (media only) never become events
   await batch(["UPDATE posts SET extracted = 1 WHERE extracted = 0 AND length(text) <= 20"]);
 
@@ -108,13 +112,21 @@ async function extractPending(log: (s: string) => void, method: Extractor) {
 }
 
 export async function ingestAll(log = console.log) {
-  for (const ch of loadChannels().filter((c) => c.enabled)) {
-    try { log(`ingest ${ch.handle}: ${await fetchNew(ch.handle)} new posts`); }
+  const listed = loadChannels().filter((c) => c.enabled);
+  const names = new Set(listed.map((c) => c.handle.toLowerCase()));
+  const found = (await discoveredChannels()).filter((c) => !names.has(c.handle));
+  for (const ch of [...listed, ...found]) {
+    // a channel found by discovery starts from its latest page only
+    try { log(`ingest ${ch.handle}: ${await fetchNew(ch.handle, names.has(ch.handle.toLowerCase()) ? BACKFILL_PAGES : 1)} new posts`); }
     catch (e) { log(`ingest ${ch.handle} failed: ${(e as Error).message}`); }
   }
+  try { await checkCandidates(log); } catch (e) { log(`discovery failed: ${(e as Error).message}`); }
+  const channels = [...listed, ...found];
+  try { await extractReports(channels.filter((c) => c.scope === "world").map((c) => c.handle), log); } catch (e) { log(`reports failed: ${(e as Error).message}`); }
   const method = pickExtractor();
+  const iran = channels.filter((c) => c.scope !== "world").map((c) => c.handle);
   let r;
-  try { r = await extractPending(log, method); }
+  try { r = await extractPending(log, method, iran); }
   catch (e) {
     // posts stay stored with extracted = 0 and are retried on the next run
     log(`extraction stopped: ${(e as Error).message}`);
