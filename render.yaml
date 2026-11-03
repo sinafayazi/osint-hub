@@ -1,4 +1,4 @@
-# Render blueprint: the always-on aircraft collector the Vercel site asks for live aircraft (see DEPLOY-render.md)
+# Render blueprint: the always-on aircraft collector and Telegram reader the Vercel site asks for live aircraft (see DEPLOY-render.md)
 services:
   - type: web
     name: osint-sky
@@ -13,3 +13,8 @@ services:
         value: "22"
       - key: SKY_SWEEP
         value: middleeast,europe
+      # set in the Render dashboard: with them, the service also reads Telegram every 5 min
+      - key: TURSO_DATABASE_URL
+        sync: false
+      - key: TURSO_AUTH_TOKEN
+        sync: false

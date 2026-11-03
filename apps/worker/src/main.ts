@@ -35,7 +35,14 @@ else if (cmd === "aircraft-types") await updateAircraftTypes();
 else if (cmd === "aircraft-db") await updateAircraftDb();
 else if (cmd === "sky") startSky();
 else if (cmd === "jam") await sweepJam();
-else if (cmd === "sky-server") startSkyServer();
+else if (cmd === "sky-server") {
+  startSkyServer();
+  // with Turso set, the always-on service also reads Telegram (fast reports, discovery); next run starts after this one ends
+  if (process.env.TURSO_DATABASE_URL) {
+    const loop = async () => { await safely("ingest", () => ingestAll()); setTimeout(loop, Number(process.env.INGEST_EVERY_MIN ?? 5) * 60_000); };
+    void loop();
+  }
+}
 else if (cmd === "ports") await updatePorts();
 else if (cmd === "satellites") await updateSatellites();
 else if (cmd === "world") await updateWorld();
